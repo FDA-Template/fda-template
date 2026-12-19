@@ -1,6 +1,6 @@
 # WP-034 — Recurrencia, reutilización y ahorro por entrega
 
-estado: ready
+estado: in_progress
 prioridad: P0
 agente_responsable: Codex por delegación puntual del operador
 agente_revisor: GPT-6.3 Astra high, contexto nuevo, solo lectura y lente de seguridad

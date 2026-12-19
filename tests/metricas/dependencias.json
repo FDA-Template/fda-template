@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "wp": "WP-034",
+  "riesgo": "alto",
+  "cambios": [
+    "scripts/coste_fases.py"
+  ]
+}

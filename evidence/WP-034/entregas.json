@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "wp": "WP-034",
+  "antecedentes": [
+    "ERR-001",
+    "ERR-002",
+    "ERR-003",
+    "ERR-004",
+    "ERR-005",
+    "ERR-006",
+    "ERR-007"
+  ],
+  "referencia": [
+    {
+      "wp": "WP-028",
+      "origen": "observado",
+      "familia": "cli_python",
+      "alcance": "una_herramienta",
+      "riesgo": "alto",
+      "estado": "integrado",
+      "ciclos": 0,
+      "causas": [],
+      "oportunidades": {
+        "OP-001": true
+      },
+      "minutos": null,
+      "tokens": null,
+      "usd": null,
+      "estado_coste": "no_disponible"
+    },
+    {
+      "wp": "WP-029",
+      "origen": "observado",
+      "familia": "cli_python",
+      "alcance": "una_herramienta",
+      "riesgo": "alto",
+      "estado": "integrado",
+      "ciclos": 1,
+      "causas": [
+        "WP-029-H1",
+        "WP-029-H2"
+      ],
+      "oportunidades": {
+        "OP-001": true,
+        "OP-002": true
+      },
+      "minutos": null,
+      "tokens": null,
+      "usd": null,
+      "estado_coste": "no_disponible"
+    },
+    {
+      "wp": "WP-030",
+      "origen": "observado",
+      "familia": "cli_python",
+      "alcance": "una_herramienta",
+      "riesgo": "alto",
+      "estado": "integrado",
+      "ciclos": 0,
+      "causas": [],
+      "oportunidades": {
+        "OP-001": true,
+        "OP-002": true
+      },
+      "minutos": null,
+      "tokens": null,
+      "usd": null,
+      "estado_coste": "no_disponible"
+    }
+  ],
+  "actual": [
+    {
+      "wp": "WP-031",
+      "origen": "observado",
+      "familia": "cli_python",
+      "alcance": "una_herramienta",
+      "riesgo": "alto",
+      "estado": "integrado",
+      "ciclos": 1,
+      "causas": [
+        "WP-031-H1"
+      ],
+      "oportunidades": {
+        "OP-001": true
+      },
+      "minutos": null,
+      "tokens": null,
+      "usd": null,
+      "estado_coste": "no_disponible"
+    },
+    {
+      "wp": "WP-032",
+      "origen": "observado",
+      "familia": "cli_python",
+      "alcance": "una_herramienta",
+      "riesgo": "alto",
+      "estado": "integrado",
+      "ciclos": 0,
+      "causas": [],
+      "oportunidades": {
+        "OP-001": true,
+        "OP-002": false
+      },
+      "minutos": null,
+      "tokens": null,
+      "usd": null,
+      "estado_coste": "no_disponible"
+    },
+    {
+      "wp": "WP-033",
+      "origen": "observado",
+      "familia": "cli_python",
+      "alcance": "una_herramienta",
+      "riesgo": "alto",
+      "estado": "integrado",
+      "ciclos": 0,
+      "causas": [],
+      "oportunidades": {
+        "OP-001": true,
+        "OP-002": true
+      },
+      "minutos": null,
+      "tokens": null,
+      "usd": null,
+      "estado_coste": "no_disponible"
+    }
+  ]
+}
