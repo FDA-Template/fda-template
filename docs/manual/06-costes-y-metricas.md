@@ -26,6 +26,15 @@ adicional, cuota y tiempo humano; no se afirma ahorro sin datos comparables.
 
 > **Periodo provisional.** F1 y F2 son fuentes admitidas y técnicamente headless, pero hasta WP-010 no están integradas ni validadas como vía operativa normal. Durante este periodo la vía habitual seguirá siendo F3, que exige una lectura humana y, por tanto, sostiene `estimado`; además, ningún `cost.md` se valida automáticamente. El estado se asigna por procedencia y conformidad: F1/F2 conformes → `medido`; F1/F2 incompletas o no conformes → `estimado`; F3 → `estimado`; sin cifra defendible → `no_disponible`. Este capítulo describe el contrato objetivo y el régimen provisional; el sistema no será headless de extremo a extremo hasta WP-010.
 
+## Antes de cerrar cada fase
+
+El [calculador auxiliar](10-coste-por-fase.md) permite localizar consumo y
+comparar perfiles con el mismo volumen. Conserva los justificantes y concilia
+el total al cerrar. Una simulación no acredita una fuente de coste. En WP-022,
+la [autorización puntual](../../work-packages/WP-022-coste-por-fase.md) permite
+verificación técnica y PR con cuota desconocida y sin gasto adicional. No se
+declara cierre económico ni se traslada la excepción al siguiente encargo.
+
 ## Registrar el coste de un WP
 
 Dos normas vinculantes gobiernan este apartado y mandan sobre este capítulo si alguna vez divergen:

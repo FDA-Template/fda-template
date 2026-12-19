@@ -38,6 +38,26 @@ soportar el crecimiento previsto y conservar una vía de ampliación comprobable
 La IA no garantiza la mejor opción universal. Una decisión ya aceptada no se
 reabre por preferencia de un modelo nuevo sin evidencia relevante.
 
+### Comprobación breve antes de implementar
+
+Una consulta de lectura puede terminar con una respuesta. Si hay un cambio,
+convertir la necesidad en un WP verificable, o dividirla por resultados útiles
+si no cabe en uno. El coordinador contrasta el borrador con el problema original.
+Para un cambio pequeño basta justificar qué se reutiliza y con qué prueba se
+verifica. Ante varias vías viables, comparar al menos la más pequeña y una
+alternativa, incluida la de no cambiar si resuelve la necesidad. Valorar con los
+mismos criterios utilidad, riesgo, tiempo de entrega, mantenimiento, consumo de
+IA y reserva para revisar. Si una opción falla la aceptación, descartarla aunque
+parezca más barata. Explicar qué evidencia podría cambiar la elección.
+
+El planificador comprueba que el encargo está listo. El coordinador deja su
+conclusión en el WP antes de programar. Si hay incertidumbre material y el encargo
+lo cubre, una segunda opinión de planificación en lectura puede cuestionar el
+plan y sus pruebas. Consignar el motivo, el perfil y el resultado. No supone
+otra revisión completa de la candidata ni concede permiso de escritura. Sin
+autorización para esa consulta, documentar la comprobación del coordinador y
+elevar las decisiones pendientes según las reglas vigentes.
+
 ## 3. Gates antes de ejecutar
 
 | Gate | Evidencia necesaria |
@@ -77,6 +97,18 @@ pruebas de aceptación se fijan antes de implementar, y el revisor contrasta
 contra esa versión, no contra una modificación propuesta por el autor.
 
 ## 5. Ejecución, revisión y entrega
+
+| Al terminar | Quién comprueba y con qué decide |
+|---|---|
+| Análisis y plan | Coordinación contrasta necesidad, alternativa, aceptación, límites y coste previsto. El operador autoriza el perímetro. |
+| Implementación | El autor reproduce el caso, muestra el cambio y ejecuta las pruebas fijadas. |
+| QA | QA contrasta los criterios, los casos de error y las regresiones. Un fallo queda abierto con pasos para reproducirlo. |
+| Revisión y corrección | La revisora independiente contrasta el contrato fijado, el diff y las evidencias. Tras corregir se repiten pruebas y revalidación enfocada. |
+| Entrega | Coordinación distingue verificación local, controles remotos, fusión y aceptación de uso. La decisión de integración corresponde al humano. |
+
+Al pasar de fase, anotar resultado, referencia de prueba y [consumo acumulado](10-coste-por-fase.md)
+en la evidencia del WP. Aprovechar primero pruebas automáticas. Un paso mecánico
+no requiere otra llamada al modelo. Si falta evidencia, no darlo por verificado.
 
 El implementador desarrolla y prueba dentro del perímetro. Una única revisión
 Astra con contexto nuevo y solo lectura evalúa contrato, corrección y evidencia;
