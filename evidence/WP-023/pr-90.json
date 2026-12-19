@@ -1,0 +1,11 @@
+{
+  "repo": "FDA-Template/fda-template",
+  "number": 90,
+  "base": "main",
+  "head": "wp/WP-022-coste-por-fase",
+  "head_sha": "064092eb2b582359dd49ff87ab847835396b9a0c",
+  "merge_commit_sha": "cf70bddd206f8297a3051d08545c009ea2ee7adb",
+  "state": "closed",
+  "merged": true,
+  "head_repo_full_name": "FDA-Template/fda-template"
+}
