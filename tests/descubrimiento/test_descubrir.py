@@ -140,3 +140,28 @@ class Descubrimiento(unittest.TestCase):
             self.assertEqual(d.main(["WP-029", EJEMPLO]), 2)
             salida.write.assert_not_called()
             self.assertNotIn("PRIVADO", str(error.write.call_args_list))
+
+    def test_definiciones_repetidas_no_se_reparten_la_misma_llamada(self):
+        fuentes = {"src/base.py": "def reservar(): pass\ndef reservar(): pass",
+                   "src/uso.py": "from base import reservar\nreservar()"}
+        r = d.buscar("reservar", fuentes)
+        self.assertEqual(len(r["resultados"]), 2)
+        for c in r["resultados"]:
+            self.assertFalse(c["usos"])
+            self.assertTrue(c["definicion_ambigua"])
+
+    def test_filtro_y_cobertura_antes_de_abrir(self):
+        with patch.object(Path, "is_dir", side_effect=AssertionError):
+            for raices in (["scripts", "scripts"], ["scripts", "WP-029"], ["WP-029", "scripts"]):
+                with self.assertRaises(ValueError):
+                    d.recoger(raices)
+        with patch.object(Path, "iterdir", return_value=iter([Path("scripts/secrets.py"),
+                                                             Path("scripts/regresiones.py")])):
+            fuentes, n = d.recoger(["scripts"])
+            self.assertEqual((list(fuentes), n), (["scripts/regresiones.py"], 1))
+        with patch.object(Path, "iterdir", return_value=iter([Path("scripts/falso.py")])), \
+             patch.object(Path, "is_symlink", side_effect=lambda: next(enlaces)), \
+             patch.object(Path, "open", side_effect=AssertionError):
+            enlaces = iter([False, True])
+            with self.assertRaises(ValueError):
+                d.recoger(["scripts"])
