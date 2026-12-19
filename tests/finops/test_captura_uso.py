@@ -196,3 +196,43 @@ class Captura(unittest.TestCase):
         self.assertIsNone(r["usd_wp"])
         self.assertEqual(r["conciliacion"], "incompleta")
         self.assertIsNone(r["usd_por_entrega_aceptada"])
+
+    def test_c1_unicode_en_jsonl(self):
+        self.inicio[-1]["item"]["text"] = "privado\u2028dato\u2029otra\u0085linea"
+        for separador in ("\n", "\r\n"):
+            for final in ("", separador):
+                datos = separador.join(json.dumps(x, ensure_ascii=False)
+                                       for x in [*self.inicio, self.fin]) + final
+                p = self.cli(self.codex, datos)
+                self.assertEqual(p["modelos"]["base"]["entrada"], 10000)
+                self.assertEqual(p["resultado"], "ok")
+
+    def test_c1_metadatos_claude_incompletos(self):
+        self.control.update(ids=["revision-1"], usd_referencia="0.25", usd_por_eur="1.25",
+                            aceptada=True, minutos_humanos=6)
+        for campo in ("num_turns", "duration_ms"):
+            with self.subTest(campo=campo):
+                dato = {k: v for k, v in self.result.items() if k != campo}
+                fila = self.cli(self.claude, json.dumps(dato))
+                r = self.resumen(fila, estricto=True, code=3)
+                self.assertIn("metadatos_claude_incompletos", r["avisos"])
+                self.assertEqual(Decimal(r["usd_wp"]), Decimal("0.25"))
+                self.assertIsNone(r["usd_por_entrega_aceptada"])
+
+    def test_c1_precio_desconocido_negativo(self):
+        self.result["modelUsage"]["uno"].update(costBasis="unknown", costUSD=-1)
+        self.cli(self.claude, json.dumps(self.result), 2)
+
+    def test_c1_sesion_no_es_modelo_claude(self):
+        self.result["modelUsage"][self.result["session_id"]] = self.result["modelUsage"].pop("uno")
+        self.cli(self.claude, json.dumps(self.result), 2)
+
+    def test_c1_hilo_no_es_modelo_codex(self):
+        self.fin["model"] = self.inicio[0]["thread_id"]
+        self.cli(self.codex[:-2], lineas(*self.inicio, self.fin), 2)
+
+    def test_c1_sesion_no_es_etiqueta(self):
+        self.result["session_id"] = "revision-1"
+        self.cli(self.claude, json.dumps(self.result), 2)
+        self.inicio[0]["thread_id"] = "negocio"
+        self.cli(self.codex, lineas(*self.inicio, self.fin), 2)

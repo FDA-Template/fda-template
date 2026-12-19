@@ -40,10 +40,11 @@ def dinero(n):
     return valor
 
 
-def sesion(identificador):
+def sesion(identificador, etiquetas=()):
     if identificador is None:
         return None
     cf.exigir(isinstance(identificador, str) and identificador)
+    cf.exigir(all(identificador not in nombre for nombre in etiquetas))
     return hashlib.sha256(identificador.encode("utf-8")).hexdigest()
 
 
@@ -52,7 +53,7 @@ def modelo(entrada, cache, creacion, salida, razonamiento, usd):
                 razonamiento=razonamiento, usd=cf.texto(dinero(usd)))
 
 
-def codex(lineas, nombre):
+def codex(lineas, nombre, etiquetas):
     """Un turno de exec. Solo se conserva la telemetría terminal."""
     hilo, iniciado, fin = None, False, None
     for linea in lineas:
@@ -61,8 +62,8 @@ def codex(lineas, nombre):
         cf.exigir(isinstance(tipo, str) and fin is None)
         if tipo == "thread.started":
             cf.exigir(hilo is None and not iniciado)
-            hilo = sesion(evento["thread_id"])
-            cf.exigir(hilo is not None)
+            hilo = evento["thread_id"]
+            cf.exigir(isinstance(hilo, str) and hilo)
         elif tipo == "turn.started":
             cf.exigir(not iniciado)
             iniciado = True
@@ -82,7 +83,8 @@ def codex(lineas, nombre):
         nombre = observado
     m = modelo(uso.get("input_tokens"), uso.get("cached_input_tokens"), 0,
                uso.get("output_tokens"), uso.get("reasoning_output_tokens"), None)
-    return dict(sesion_sha256=hilo, resultado=estado, turnos=1 if fin else None,
+    huella = sesion(hilo, (*etiquetas, nombre))
+    return dict(sesion_sha256=huella, resultado=estado, turnos=1 if fin else None,
                 duracion_ms=None, subtipo=(fin or {}).get("type"), usd=None, parcial=False,
                 modelos={nombre: m})
 
@@ -91,7 +93,7 @@ SUBTIPOS = ("success", "error_during_execution", "error_max_turns", "error_max_b
             "error_max_structured_output_retries", "otro")
 
 
-def claude(dato):
+def claude(dato, etiquetas=()):
     """Un solo result de sesión nueva. usage no abarca todo el árbol."""
     cf.exigir(dato.get("type") == "result" and type(dato["is_error"]) is bool)
     subtipo = dato["subtype"]
@@ -106,14 +108,17 @@ def claude(dato):
         cache = entero(u.get("cacheReadInputTokens"))
         creacion = entero(u.get("cacheCreationInputTokens"))
         entrada = None if None in (base, cache, creacion) else base + cache + creacion
-        coste = None if u.get("costBasis") == "unknown" else u.get("costUSD")
+        coste = dinero(u.get("costUSD"))
+        if u.get("costBasis") == "unknown":
+            coste = None
         modelos[cf.etiqueta(nombre)] = modelo(entrada, cache, creacion, u.get("outputTokens"),
                                              u.get("thinkingTokens"), coste)
     usd = dinero(dato.get("total_cost_usd"))
     parcial = any(u.get("costBasis") == "unknown" for u in (mapa or {}).values())
     if not modelos:
         modelos["sin_desglose"] = modelo(None, None, None, None, None, usd)
-    return dict(sesion_sha256=sesion(dato.get("session_id")), resultado="fallo" if fallo else "ok",
+    huella = sesion(dato.get("session_id"), (*etiquetas, *modelos))
+    return dict(sesion_sha256=huella, resultado="fallo" if fallo else "ok",
                 turnos=entero(dato.get("num_turns")), duracion_ms=entero(dato.get("duration_ms")),
                 subtipo=subtipo if subtipo in SUBTIPOS else "otro", usd=cf.texto(usd),
                 parcial=parcial, modelos=modelos)
@@ -154,6 +159,9 @@ def validar(fila, wp):
     for nombre, datos in modelos.items():
         cf.etiqueta(nombre)
         volumen(datos)
+    if huella is not None:
+        etiquetas = (wp, fila["id"], fila["fase"], fila["capa"], fila["version_cli"], *modelos)
+        cf.exigir(all(sesion(x) != huella for x in etiquetas))
     if fila["instrumento"] == "codex":
         estados = {None: "incompleto", "turn.failed": "fallo", "turn.completed": "ok"}
         cf.exigir(fila["resultado"] == estados[fila["subtipo"]] and fila["usd"] is None)
@@ -217,6 +225,8 @@ def resumen(wp, control, filas):
             cf.exigir(huella not in sesiones)
             sesiones.add(huella)
         fallo = fila["resultado"] == "fallo"
+        if fila["instrumento"] == "claude" and None in (fila["turnos"], fila["duracion_ms"]):
+            avisos.add("metadatos_claude_incompletos")
         if fila["resultado"] == "incompleto":
             avisos.add("sin_final")
         if "sin_desglose" in (fila["fase"], fila["capa"]):
@@ -304,14 +314,17 @@ def argumentos():
 
 
 def ejecutar(args, bruto):
+    # Solo LF delimita registros JSONL. El CR de CRLF es espacio JSON válido.
+    lineas = bruto.removesuffix("\n").split("\n") if bruto else []
     if args.modo == "resumen":
-        entradas = (cargar(s) for s in bruto.splitlines())
+        entradas = (cargar(s) for s in lineas)
         informe = resumen(args.wp, next(entradas), entradas)
         return informe, 3 if args.estricto and informe["avisos"] else 0
+    etiquetas = (args.wp, args.id, args.fase, args.capa, args.version_cli)
     if args.modo == "codex":
-        datos = codex(bruto.splitlines(), args.modelo)
+        datos = codex(lineas, args.modelo, etiquetas)
     else:
-        datos = claude(cargar(bruto))
+        datos = claude(cargar(bruto), etiquetas)
     fila = dict(wp=args.wp, id=args.id, fase=args.fase, capa=args.capa, ciclo=args.ciclo,
                 instrumento=args.modo, version_cli=args.version_cli,
                 fecha_utc=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), **datos)

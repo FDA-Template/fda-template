@@ -84,9 +84,12 @@ ni total económico completo. El modo estricto señalaría esas lagunas.
   caché y salida. Nunca añadir otra vez el agregado `usage` ni el razonamiento.
   Sin desglose compatible queda el importe bajo `sin_desglose`. Un precio de
   modelo marcado como desconocido deja el importe del instrumento en el extracto
-  con `parcial` y lo excluye del total completo.
+  con `parcial` y lo excluye del total completo. Se validan también los importes
+  descartados. Si faltan turnos o duración, conservar el importe y revisar
+  el aviso de metadatos antes de declarar coste por entrega aceptada.
 - El capturador registra hora UTC de captura y versión indicada mediante
   `--version-cli`. Si existe ID de hilo o sesión, solo conserva su SHA-256.
+  Se rechaza una etiqueta de contexto o modelo que contenga ese identificador.
   No versionar material bruto, prompts, resultados de herramientas ni mensajes.
   El capturador no verifica la autenticidad del emisor. Revisar modelos y
   etiquetas antes de publicar. No usar sobre historiales privados.
