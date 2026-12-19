@@ -75,6 +75,7 @@ práctica obligatoria; no demuestra una barrera automática de integración.
 | [14 — Selección de modelos por fase](14-seleccion-modelos.md) | Para ensayar perfiles, límites y reservas sin enviar llamadas reales |
 | [15 — Aprendizaje](15-aprendizaje.md) | Para contrastar una instrucción sobre los mismos casos antes de proponer su adopción |
 | [16 — Memoria de errores](16-memoria-errores.md) | Antes de programar y al decidir qué aprender de una corrección |
+| [17 — Descubrimiento de funciones](17-descubrimiento.md) | Al buscar implementaciones Python, llamadas y pruebas antes de programar |
 
 ## Documentos fundacionales
 

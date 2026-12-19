@@ -64,6 +64,13 @@ La revisión comprueba esas decisiones. Al cerrar, identifica en la ficha los
 fallos corregidos que convendría registrar. Usar el alcance autorizado. Esta
 consulta local no añade una aprobación ni transfiere información entre proyectos.
 
+Si la tarea afecta a funciones Python y el alcance permite la lectura, el
+coordinador usa el [descubrimiento local](17-descubrimiento.md) al preparar
+el plan. Busca en los directorios saneados de código y pruebas, comprueba los
+indicios en las fuentes y deja en el WP la revisión, el alcance y las referencias
+útiles o las lagunas encontradas. Un resultado vacío se limita a ese análisis.
+Los detalles del destino permanecen en su repositorio.
+
 El planificador comprueba que el encargo está listo. El coordinador deja su
 conclusión en el WP antes de programar. Si hay incertidumbre material y el encargo
 lo cubre, una segunda opinión de planificación en lectura puede cuestionar el
@@ -198,8 +205,10 @@ contrato y presupuesto. WP-026 permite [ensayar perfiles por fase](14-seleccion-
 en la FDA con proveedores simulados, sin cambiar el ejecutor ni autorizar gasto.
 WP-027 documenta una [comparación ciega](15-aprendizaje.md) sin instalar la
 instrucción ensayada. Su fusión cerró el primer paréntesis. WP-028 cubre
-la memoria preventiva. Sigue el descubrimiento de funcionalidades, pendiente
-de autorización. Tras la serie y la confirmación humana, recuperar el último
+la memoria preventiva integrada por PR 96. WP-029 incorpora el descubrimiento
+local de funciones Python. El siguiente punto, comprobar la reutilización al
+planificar, queda pendiente de autorización. Tras la serie y la confirmación
+humana, recuperar el último
 compromiso del producto en su repositorio según el balance de la ruta.
 La secuencia histórica que figura a continuación no sustituye ese compromiso.
 

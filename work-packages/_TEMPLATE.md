@@ -38,6 +38,11 @@ CÓMO USAR ESTA PLANTILLA
      ausencia de coincidencias, omisiones o consulta no disponible.
      Usar una descripción saneada del trabajo. -->
 
+<!-- Descubrimiento (manual 17). Para Python y dentro del alcance autorizado,
+     anotar revisión y directorios consultados, candidatas con ruta y línea,
+     usos y pruebas relevantes, dudas y omisiones. Indicar si no se encontró
+     nada o no se pudo analizar. Mantener los detalles privados en destino. -->
+
 ## Alcance (incluido / fuera de alcance)
 
 **Incluido:**
