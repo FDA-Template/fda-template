@@ -12,9 +12,32 @@ AI-Comercial-System y su evolución hacia Agent OS. Reutilizar la fábrica actua
 y mejorarla por necesidades demostradas, sin exigir una reforma por cada función
 ni confundir producto entregado con autonomía o eficiencia probadas de FDA.
 
-## Paréntesis de mejora de la FDA · 19 de diciembre de 2026
+## Prioridad vigente · Segundo paréntesis de la FDA
 
-**Los desarrollos de producto siguen en pausa hasta terminar los seis puntos.**
+**Negocio Belleza y los demás desarrollos de producto siguen en pausa.**
+Tras integrar la [PR 95](https://github.com/FDA-Template/fda-template/pull/95)
+el 19 de diciembre de 2026, el operador pidió completar esta nueva serie antes
+de retomar producto. La excepción a la alternancia de DEC-018 §6 se limita al
+orden de trabajo. Solo se ha autorizado [WP-028](../work-packages/WP-028-memoria-errores.md).
+Cada entrega requiere su propia autorización, contrato, presupuesto y revisión.
+
+| Orden y valor | Resultado buscado | Cómo comprobarlo |
+|---|---|---|
+| 1 · Muy alto · WP-028 | [Memoria estructurada de errores y recuperación preventiva](manual/16-memoria-errores.md). Consultar antes de programar. | Siete consultas recuperan su antecedente, causa, prevención y prueba. Un caso ajeno y uno retirado evitan avisos indebidos. |
+| 2 · Muy alto · Siguiente | Descubrimiento automático de funcionalidades existentes en el repositorio de destino. | Ante «calcular la media», localizar la función existente, sus usos y pruebas, aunque el nombre cambie. Separar coincidencias útiles de homónimos. |
+| 3 · Muy alto | Comprobar la reutilización al planificar. | El WP justifica reutilizar, ampliar, extraer un componente o crear. Comparar contratos, por ejemplo el tratamiento de listas vacías y los redondeos. |
+| 4 · Alto | Detectar duplicaciones automáticamente en cada cambio. | Probar copias exactas, variantes renombradas y similitudes legítimas. Medir falsas alarmas antes de bloquear cambios. |
+| 5 · Alto | Incorporar y seleccionar automáticamente regresiones sobre la [biblioteca existente](manual/13-biblioteca-regresiones.md). | Un fallo corregido aporta una prueba que falla antes y pasa después. Otro cambio afín la selecciona y comunica toda omisión. |
+| 6 · Alto | Transferir entre proyectos solo aprendizajes generalizables. | Probar con dos contextos aislados. Extraer un ejemplo sintético sin datos privados, revisar su procedencia y exigir autorización y PR de adopción en destino. |
+| 7 · Medio-alto | Medir recurrencia, reutilización y ahorro. | Comparar entregas semejantes con una referencia previa. Contar errores que vuelven, oportunidades y reutilizaciones, tiempo humano, tokens y coste. Declarar lagunas y evitar atribuir ahorros sin contraste. |
+
+**Salida.** Al terminar los siete puntos, revisar con el operador qué está
+integrado, qué queda en ensayo y qué falta medir. La vuelta requiere su
+confirmación. Recuperar entonces el contrato y el último compromiso del
+producto en su propio repositorio, según el balance anterior. La pausa y
+estas herramientas no habilitan cambios en el ejecutor ni en productos.
+
+## Primer paréntesis de mejora de la FDA · Completado por PR 95
 El 19 de diciembre, tras integrar la [PR 90](https://github.com/FDA-Template/fda-template/pull/90),
 el operador exceptuó la regla de alternancia de DEC-018 §6 durante este paréntesis
 y autorizó [WP-023](../work-packages/WP-023-diagnostico.md). Se conserva lo ya
@@ -29,7 +52,7 @@ de WP-022 ni se reanuda la operación autónoma.
 | 3 · WP-024 integrado por PR 92 | [Captura por invocación](manual/12-captura-consumo.md) con fase, capa y modelo, incluidos coordinación, fallos y revalidación. Señalar lagunas antes de escoger modelos por precio. | Contrastar identificadores y suma con una fuente admitida por WP. Explicar cualquier diferencia y mostrar cobertura, tiempo humano y coste por entrega aceptada. |
 | 4 · WP-025 integrado por PR 93 | [Biblioteca de regresiones](manual/13-biblioteca-regresiones.md) para repetir las pruebas de fallos conocidos. Ajustar profundidad al riesgo. Para interfaces, probar recarga lenta, error y recuperación, selección, caducidad y revocación durante la sesión. | Comparar tres entregas similares. Buscar mediana de hasta una corrección sin perder defectos conocidos. Registrar omisiones, no solo rapidez. Tres casos orientan, no demuestran ahorro. |
 | 5 · WP-026 integrado por PR 94 | [Ensayar la selección de modelos](manual/14-seleccion-modelos.md) por fase con un límite previo a cada llamada, reserva para la revisión, coste observado y parada ante proveedor no disponible. | En ensayo aislado, modelo y permisos coinciden con la política. Un cambio de perfil es reversible y no eleva privilegios. No cambiar runtime sin la decisión correspondiente. |
-| 6 · WP-027 | [Evaluar una instrucción especializada](manual/15-aprendizaje.md) con y sin ella en los mismos casos, alternando el orden y ocultando la variante al revisor. | Adoptarla por PR solo si mejora detección, tiempo o coste sin empeorar los demás criterios acordados. Vincular cada propuesta a su caso y retirar la que falle. |
+| 6 · WP-027 integrado por PR 95 | [Evaluar una instrucción especializada](manual/15-aprendizaje.md) con y sin ella en los mismos casos, alternando el orden y ocultando la variante al revisor. | Adoptarla por PR solo si mejora detección, tiempo o coste sin empeorar los demás criterios acordados. Vincular cada propuesta a su caso y retirar la que falle. |
 
 **Punto 3.** Tras la [PR 91](https://github.com/FDA-Template/fda-template/pull/91),
 el operador autorizó [WP-024](../work-packages/WP-024-captura-consumo.md). Se
@@ -72,10 +95,10 @@ queda fuera de los agentes. Cualquier adopción posterior exige evidencia y PR p
 | [5 · Selección](../evidence/WP-026/resultado.md) | Tres perfiles y siete fases con límites y revisión protegida en simulación. | No cambia los modelos ni los permisos del ejecutor real. |
 | [6 · Aprendizaje](../evidence/WP-027/ensayo.json) | Ambas variantes acertaron 12 de 12, con seis paradas y seis permisos. | Sin ganancia de detección y sin tiempo ni coste por pase. Mantener la referencia. |
 
-**Salida y vuelta al producto.** La fusión humana de WP-027 completa estas
-seis entregas. La excepción de orden termina ahí. No se reanuda el producto
-hasta confirmar la vuelta con el operador. La siguiente acción tras su
-confirmación es retomar el contrato y el último compromiso del destino, comprobar en lectura
+**Compromiso de producto aplazado.** La fusión humana de WP-027 completó
+estas seis entregas y cerró la primera excepción de orden. Tras el segundo
+paréntesis y la confirmación humana, retomar el contrato y el último compromiso
+del destino, comprobar en lectura
 qué está integrado y resolver primero la prueba de utilidad pendiente con la
 persona usuaria. Preservar el conjunto de referencia, alternar el orden de las
 dos formas de consulta y registrar tiempo, omisiones, correcciones y pasos
@@ -151,7 +174,7 @@ decide utilidad, prioridades y gasto; no sustituye una revisión técnica expert
 
 ## 5. Secuencia de trabajo del piloto
 
-Los primeros hitos tienen su estado en §1. El paréntesis anterior fija la prioridad inmediata.
+Los primeros hitos tienen su estado en §1. El segundo paréntesis fija la prioridad inmediata.
 
 1. **WP-019: concretar el cambio de rumbo.** Una PR documental con revisión
    independiente. Integración humana; no activa por sí sola un piloto.

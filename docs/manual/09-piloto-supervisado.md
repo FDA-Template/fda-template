@@ -56,6 +56,14 @@ mismos criterios utilidad, riesgo, tiempo de entrega, mantenimiento, consumo de
 IA y reserva para revisar. Si una opción falla la aceptación, descartarla aunque
 parezca más barata. Explicar qué evidencia podría cambiar la elección.
 
+En la FDA, al contrastar el borrador y antes de programar, el coordinador
+consulta la [memoria de errores](16-memoria-errores.md) con una descripción
+breve y saneada. Incorpora al plan los avisos aplicables y su prueba o explica
+por qué se descartan. Anota también si faltan coincidencias o la consulta falla.
+La revisión comprueba esas decisiones. Al cerrar, identifica en la ficha los
+fallos corregidos que convendría registrar. Usar el alcance autorizado. Esta
+consulta local no añade una aprobación ni transfiere información entre proyectos.
+
 El planificador comprueba que el encargo está listo. El coordinador deja su
 conclusión en el WP antes de programar. Si hay incertidumbre material y el encargo
 lo cubre, una segunda opinión de planificación en lectura puede cuestionar el
@@ -183,14 +191,16 @@ no bloquean una entrega conforme. Alcance, coste y paradas vigentes se conservan
 ## 7. Primera candidata y siguiente paso
 
 **Prioridad vigente desde el 19-12-2026.** El operador exceptuó la regla de
-alternancia durante el [paréntesis de la FDA](../03-hoja-de-ruta.md).
-Los desarrollos de producto siguen en pausa hasta terminar los seis puntos y
+alternancia durante el [segundo paréntesis de la FDA](../03-hoja-de-ruta.md).
+Los desarrollos de producto siguen en pausa hasta terminar los siete puntos y
 confirmar la vuelta con el operador. Cada entrega necesita su propia autorización,
 contrato y presupuesto. WP-026 permite [ensayar perfiles por fase](14-seleccion-modelos.md)
 en la FDA con proveedores simulados, sin cambiar el ejecutor ni autorizar gasto.
 WP-027 documenta una [comparación ciega](15-aprendizaje.md) sin instalar la
-instrucción ensayada. Tras su fusión y la confirmación del operador, recuperar
-el último compromiso del producto en su repositorio según el balance de la ruta.
+instrucción ensayada. Su fusión cerró el primer paréntesis. WP-028 cubre
+la memoria preventiva. Sigue el descubrimiento de funcionalidades, pendiente
+de autorización. Tras la serie y la confirmación humana, recuperar el último
+compromiso del producto en su repositorio según el balance de la ruta.
 La secuencia histórica que figura a continuación no sustituye ese compromiso.
 
 [La preparación de knowledge-base](../../evidence/WP-019/piloto-kb.md) identifica
