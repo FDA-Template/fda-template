@@ -141,3 +141,31 @@ class Duplicaciones(unittest.TestCase):
             self.assertEqual(dup.main(["WP-031", ANTES, DESPUES, "scripts"]), 2)
             salida.write.assert_not_called()
             self.assertNotIn("PRIVADO", str(error.write.call_args_list))
+
+    def test_literal_atributo_y_orden_de_parametros_con_calculo(self):
+        for fuente in ("def g(a,b): return a.importe * b + 3",
+                       "def g(a,b): return a.coste * b + 2",
+                       "def g(a,b): return b.importe * a + 2"):
+            caso = {"src/base.py": "def f(x,y): return x.importe * y + 2", "src/alta.py": fuente}
+            self.assertFalse(dup.comparar({}, caso)["avisos"])
+
+    def test_inventario_excluye_directorios_y_valida_tamano_real(self):
+        oid = "a"*40
+        fila = f"100644 blob {oid}    18\tscripts/a.py\0"
+        with patch.object(dup, "git", return_value=fila.replace("a.py", "vendor/a.py")) as git:
+            self.assertEqual(dup.fuentes(ANTES, ["scripts"]), ({}, 1))
+            self.assertEqual(git.call_count, 1)
+        with patch.object(dup, "git", side_effect=[fila, "corto"]):
+            with self.assertRaises(ValueError):
+                dup.fuentes(ANTES, ["scripts"])
+
+    def test_raiz_anidada_sustituida_por_enlace_no_es_borrado(self):
+        oid = "a"*40
+        with patch.object(dup, "git", side_effect=["", f"120000 blob {oid}\tsrc\0"]):
+            with self.assertRaises(ValueError):
+                dup.fuentes(ANTES, ["src/ventas"])
+
+    def test_sin_avisos_misma_revision_explicita(self):
+        salida = self.cli("WP-031", DESPUES, DESPUES, "scripts")
+        self.assertEqual((salida["estado"], salida["avisos"]), ("sin_avisos", []))
+        self.assertEqual(salida["funciones_base"], salida["funciones_candidata"])
