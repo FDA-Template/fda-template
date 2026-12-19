@@ -1,0 +1,264 @@
+=== COMANDO: git diff --check 45cba57c08a527debdec483044d8bca2ce2b6626 ===
+=== FECHA: 2026-12-19T18:13:27Z ===
+=== COMMIT: 289c42a2f47980d4c2b776f482192fe614be3087 ===
+
+=== EXIT: 0 ===
+
+=== COMANDO: bash tests/governance/check-active.sh ===
+=== FECHA: 2026-12-19T18:13:27Z ===
+=== COMMIT: 289c42a2f47980d4c2b776f482192fe614be3087 ===
+REPOSO: no hay WP activo.
+
+  Estado VÁLIDO: la fábrica no tiene trabajo en curso.
+  El guard deniega toda escritura ordinaria mientras dure (fail-closed).
+  Para iniciar un WP: escribe su ID en work-packages/ACTIVE.
+
+=== EXIT: 0 ===
+
+=== COMANDO: python3 evidence/WP-000/checks/check-manual.py ===
+=== FECHA: 2026-12-19T18:13:28Z ===
+=== COMMIT: 289c42a2f47980d4c2b776f482192fe614be3087 ===
+=== SALIDA JSON por líneas (se conservan los espacios y saltos) ===
+[
+  "==============================================================\n",
+  " Manual — enlaces internos y placeholders de instalación\n",
+  "==============================================================\n",
+  "\n",
+  "--- Enlaces internos (14 archivos) ---\n",
+  "  OK    docs/manual/01-instalacion.md                \n",
+  "  OK    docs/manual/02-ciclo-de-un-wp.md             \n",
+  "  OK    docs/manual/03-redactar-un-wp.md             \n",
+  "  OK    docs/manual/04-agentes.md                    \n",
+  "  OK    docs/manual/05-bloqueos-y-parada.md          \n",
+  "  OK    docs/manual/06-costes-y-metricas.md          \n",
+  "  OK    docs/manual/07-troubleshooting.md            \n",
+  "  OK    docs/manual/08-productor-alcance-fda-wp018.md \n",
+  "  OK    docs/manual/09-piloto-supervisado.md         \n",
+  "  OK    docs/manual/10-coste-por-fase.md             \n",
+  "  OK    docs/manual/11-diagnostico.md                \n",
+  "  OK    docs/manual/12-captura-consumo.md            \n",
+  "  OK    docs/manual/MANUAL.md                        \n",
+  "  OK    CLAUDE.md                                    \n",
+  "\n",
+  "  Enlaces internos comprobados: 129\n",
+  "\n",
+  "--- Placeholders en docs/manual/01-instalacion.md ---\n",
+  "  OK    {{COMANDOS_VALIDACION}}\n",
+  "  OK    {{PROPIEDAD_COMPONENTES}}\n",
+  "  OK    {{PRESUPUESTOS_Y_MODELOS}}\n",
+  "\n",
+  "--- Estado de los archivos parametrizables (informativo) ---\n",
+  "  instanciado CODEOWNERS                        sin marcador (valor real aplicado)\n",
+  "  plantilla  .github/workflows/ci.yml           conserva {{COMANDOS_VALIDACION}}\n",
+  "  plantilla  .github/workflows/claude.yml       conserva {{PRESUPUESTOS_Y_MODELOS}}\n",
+  "  plantilla  .github/workflows/code-review.yml  conserva {{PRESUPUESTOS_Y_MODELOS}}\n",
+  "\n",
+  "  3 sin instanciar · 1 instanciados\n",
+  "  Nota: instalación parcial. Es lo esperado mientras el repo sirva\n",
+  "        de plantilla y de sandbox a la vez.\n",
+  "\n",
+  "==============================================================\n",
+  " RESULTADO: 0 fallos\n",
+  "==============================================================\n"
+]
+=== EXIT: 0 ===
+
+=== COMANDO: python3 -I -B -m unittest discover -s tests/finops -v ===
+=== FECHA: 2026-12-19T18:13:28Z ===
+=== COMMIT: 289c42a2f47980d4c2b776f482192fe614be3087 ===
+test_claude_error_subagentes_y_conciliacion (test_captura_uso.Captura.test_claude_error_subagentes_y_conciliacion) ... ok
+test_codex_fallo_y_flujo_sin_final (test_captura_uso.Captura.test_codex_fallo_y_flujo_sin_final) ... ok
+test_codex_saneado_y_estimacion_sin_doble_conteo (test_captura_uso.Captura.test_codex_saneado_y_estimacion_sin_doble_conteo) ... ok
+test_cruce_y_modelo_observado (test_captura_uso.Captura.test_cruce_y_modelo_observado) ... ok
+test_duplicados_y_wp_ajeno (test_captura_uso.Captura.test_duplicados_y_wp_ajeno) ... ok
+test_extracto_historico_real (test_captura_uso.Captura.test_extracto_historico_real) ... ok
+test_falta_cache_y_coste_no_atribuible (test_captura_uso.Captura.test_falta_cache_y_coste_no_atribuible) ... ok
+test_fuente_divergente_y_modelos_no_cuadran (test_captura_uso.Captura.test_fuente_divergente_y_modelos_no_cuadran) ... ok
+test_invocacion_ausente_impide_total_del_wp (test_captura_uso.Captura.test_invocacion_ausente_impide_total_del_wp) ... ok
+test_mezcla_y_acumulados (test_captura_uso.Captura.test_mezcla_y_acumulados) ... ok
+test_precio_no_identificado_no_equivale_a_cero (test_captura_uso.Captura.test_precio_no_identificado_no_equivale_a_cero) ... ok
+test_tarifa_ausente_y_contexto_largo (test_captura_uso.Captura.test_tarifa_ausente_y_contexto_largo) ... ok
+test_validacion_de_la_entrada (test_captura_uso.Captura.test_validacion_de_la_entrada) ... ok
+test_clave_wp_repetida_como_unica_diferencia (test_coste_fases.CosteFases.test_clave_wp_repetida_como_unica_diferencia) ... ok
+test_contexto_largo_no_se_cotiza_como_corto (test_coste_fases.CosteFases.test_contexto_largo_no_se_cotiza_como_corto) ... ok
+test_duplicados_y_esquema_cerrado (test_coste_fases.CosteFases.test_duplicados_y_esquema_cerrado) ... ok
+test_historial_acumulado_y_grupos (test_coste_fases.CosteFases.test_historial_acumulado_y_grupos) ... ok
+test_identidad_y_perfil (test_coste_fases.CosteFases.test_identidad_y_perfil) ... ok
+test_importe_ausente_no_se_sustituye_por_estimacion (test_coste_fases.CosteFases.test_importe_ausente_no_se_sustituye_por_estimacion) ... ok
+test_perfiles_cambian_prevision_sin_tocar_historia (test_coste_fases.CosteFases.test_perfiles_cambian_prevision_sin_tocar_historia) ... ok
+test_reserva_limite_exacto_y_exceso_incluso_si_falta_coste (test_coste_fases.CosteFases.test_reserva_limite_exacto_y_exceso_incluso_si_falta_coste) ... ok
+test_sin_eventos_no_es_gratis (test_coste_fases.CosteFases.test_sin_eventos_no_es_gratis) ... ok
+test_sin_tipo_de_cambio (test_coste_fases.CosteFases.test_sin_tipo_de_cambio) ... ok
+test_sin_tokens_o_precio_no_inventa_simulacion (test_coste_fases.CosteFases.test_sin_tokens_o_precio_no_inventa_simulacion) ... ok
+test_valores_invalidos (test_coste_fases.CosteFases.test_valores_invalidos) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 6.452s
+
+OK
+
+=== EXIT: 0 ===
+
+=== COMANDO: python3 -I -B tests/finops/reproducir_f1.py WP-018 < evidence/WP-018/cost-f1.json ===
+=== FECHA: 2026-12-19T18:13:37Z ===
+=== COMMIT: 289c42a2f47980d4c2b776f482192fe614be3087 ===
+{
+  "wp": "WP-018",
+  "esperadas": 2,
+  "faltan": [],
+  "total": {
+    "llamadas": 2,
+    "fallos": 1,
+    "sin_importe": 0,
+    "tokens_conocidos": 10308818,
+    "sin_tokens": 1,
+    "usd_conocido": "5.6754402",
+    "usd_total": "5.6754402",
+    "eur_total": "5.023402549123738714816781731",
+    "cotizadas": 0,
+    "usd_estimado": null
+  },
+  "pasos": [
+    {
+      "id": "R2-C1",
+      "fase": "implementacion",
+      "capa": "alcance",
+      "ciclo": 1,
+      "resultado": "ok",
+      "llamadas": 1,
+      "fallos": 0,
+      "sin_importe": 0,
+      "tokens_conocidos": 7721365,
+      "sin_tokens": 0,
+      "usd_conocido": "4.1209296",
+      "usd_total": "4.1209296",
+      "eur_total": "3.647485926712692511949017525",
+      "cotizadas": 0,
+      "usd_estimado": null
+    },
+    {
+      "id": "R2-C2",
+      "fase": "implementacion",
+      "capa": "alcance",
+      "ciclo": 2,
+      "resultado": "fallo",
+      "llamadas": 2,
+      "fallos": 1,
+      "sin_importe": 0,
+      "tokens_conocidos": 10308818,
+      "sin_tokens": 1,
+      "usd_conocido": "5.6754402",
+      "usd_total": "5.6754402",
+      "eur_total": "5.023402549123738714816781731",
+      "cotizadas": 0,
+      "usd_estimado": null
+    }
+  ],
+  "usd_wp": "5.6754402",
+  "usd_referencia": "5.6754402",
+  "conciliacion": "coincide",
+  "avisos": [
+    "tokens_incompletos"
+  ],
+  "minutos_humanos": null,
+  "aceptada": false,
+  "usd_por_entrega_aceptada": null,
+  "por_fase_capa_modelo": [
+    {
+      "fase": "implementacion",
+      "capa": "alcance",
+      "modelo": "claude-haiku-4-5-20251001",
+      "llamadas": 2,
+      "fallos": 1,
+      "sin_importe": 0,
+      "tokens_conocidos": 2973,
+      "sin_tokens": 1,
+      "usd_conocido": "0.006067",
+      "usd_total": "0.006067",
+      "eur_total": "0.005369976987077358824570720482",
+      "cotizadas": 0,
+      "usd_estimado": null
+    },
+    {
+      "fase": "implementacion",
+      "capa": "alcance",
+      "modelo": "claude-sonnet-5",
+      "llamadas": 2,
+      "fallos": 1,
+      "sin_importe": 0,
+      "tokens_conocidos": 10305845,
+      "sin_tokens": 0,
+      "usd_conocido": "5.6693732",
+      "usd_total": "5.6693732",
+      "eur_total": "5.018032572136661355992211011",
+      "cotizadas": 0,
+      "usd_estimado": null
+    }
+  ],
+  "por_fase": {
+    "implementacion": {
+      "llamadas": 2,
+      "fallos": 1,
+      "sin_importe": 0,
+      "tokens_conocidos": 10308818,
+      "sin_tokens": 1,
+      "usd_conocido": "5.6754402",
+      "usd_total": "5.6754402",
+      "eur_total": "5.023402549123738714816781731",
+      "cotizadas": 0,
+      "usd_estimado": null
+    }
+  },
+  "por_capa": {
+    "alcance": {
+      "llamadas": 2,
+      "fallos": 1,
+      "sin_importe": 0,
+      "tokens_conocidos": 10308818,
+      "sin_tokens": 1,
+      "usd_conocido": "5.6754402",
+      "usd_total": "5.6754402",
+      "eur_total": "5.023402549123738714816781731",
+      "cotizadas": 0,
+      "usd_estimado": null
+    }
+  },
+  "por_modelo": {
+    "claude-haiku-4-5-20251001": {
+      "llamadas": 2,
+      "fallos": 1,
+      "sin_importe": 0,
+      "tokens_conocidos": 2973,
+      "sin_tokens": 1,
+      "usd_conocido": "0.006067",
+      "usd_total": "0.006067",
+      "eur_total": "0.005369976987077358824570720482",
+      "cotizadas": 0,
+      "usd_estimado": null
+    },
+    "claude-sonnet-5": {
+      "llamadas": 2,
+      "fallos": 1,
+      "sin_importe": 0,
+      "tokens_conocidos": 10305845,
+      "sin_tokens": 0,
+      "usd_conocido": "5.6693732",
+      "usd_total": "5.6693732",
+      "eur_total": "5.018032572136661355992211011",
+      "cotizadas": 0,
+      "usd_estimado": null
+    }
+  },
+  "alcance": "WP018-DOR7-PSHA-R2",
+  "atribucion": "retrospectiva"
+}
+
+=== EXIT: 0 ===
+
+=== COMANDO: python3 scripts/check_scope.py WP-024 "${WP024_CONTRACT_BASE:?}...HEAD" ===
+=== FECHA: 2026-12-19T18:13:40Z ===
+=== COMMIT: 289c42a2f47980d4c2b776f482192fe614be3087 ===
+OK
+{"base": "41f6ca681469b1b96cd9418d5837abe15f8e72a4", "contrato": "work-packages/WP-024-captura-consumo.md", "contrato_blob": "098e206055f3a05ca7c8f83cd3676901b62e796c", "head": "HEAD", "merge_base": "41f6ca681469b1b96cd9418d5837abe15f8e72a4", "violaciones": [], "wp": "WP-024"}
+
+=== EXIT: 0 ===
