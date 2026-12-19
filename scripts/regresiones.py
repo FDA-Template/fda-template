@@ -40,8 +40,8 @@ def archivo(ruta):
     return path
 
 
-def metodos(area):
-    ruta, clase, _, _ = SUITES[area]
+def metodos(area, suites=SUITES):
+    ruta, clase, _, _ = suites[area]
     arbol = ast.parse(archivo(ruta).read_text(encoding="utf-8"))
     clases = [n for n in arbol.body if isinstance(n, ast.ClassDef) and n.name == clase]
     exigir(len(clases) == 1)
@@ -95,8 +95,8 @@ def seleccionar(areas, riesgo):
     return [area for area in AREAS if area in elegidas], seleccion
 
 
-def cargar_clase(area):
-    ruta, nombre, _, _ = SUITES[area]
+def cargar_clase(area, suites=SUITES):
+    ruta, nombre, _, _ = suites[area]
     spec = importlib.util.spec_from_file_location("fda_" + area, archivo(ruta))
     modulo = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(modulo)
@@ -117,7 +117,7 @@ def ejecutar_prueba(prueba):
     return "correcta"
 
 
-def ejecutar(casos, trazas):
+def ejecutar(casos, trazas, suites=SUITES):
     clases = {}
     for caso in casos:
         area = caso["area"]
@@ -131,7 +131,7 @@ def ejecutar(casos, trazas):
         try:
             with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
                 if area not in clases:
-                    clases[area] = cargar_clase(area)
+                    clases[area] = cargar_clase(area, suites)
                 prueba = clases[area](caso["prueba"])
                 caso["estado"] = ejecutar_prueba(prueba)
         except Exception:

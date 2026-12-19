@@ -134,6 +134,14 @@ propios. Conservar las expectativas y repetir esa selección tras cada correcci�
 sin retirar casos para lograr un aprobado. Las pruebas obligatorias se mantienen
 con independencia del uso de la biblioteca.
 
+Para la [selección automática](20-regresiones-automaticas.md), declarar en
+el plan las rutas técnicas afectadas y el riesgo. En QA contrastar las rutas
+con el cambio real, ampliar la selección si procede y ejecutar los casos.
+Conservar el plan inicial, comparar identificadores y justificar los huecos
+de cobertura. Repetir tras cada corrección. Si se corrige un fallo, guardar
+la prueba que lo reproduce y sus resultados antes y después, con la revisión
+del ciclo. Revisar la fuente antes de admitirla en la biblioteca.
+
 ## 5. Ejecución, revisión y entrega
 
 | Al terminar | Quién comprueba y con qué decide |
@@ -227,9 +235,10 @@ WP-027 documenta una [comparación ciega](15-aprendizaje.md) sin instalar la
 instrucción ensayada. Su fusión cerró el primer paréntesis. WP-028 cubre
 la memoria preventiva integrada por PR 96. WP-029 incorporó por PR 97 el
 descubrimiento local de funciones Python. WP-030 incorporó por PR 98 la
-comprobación de reutilización al planificar. WP-031 añade los avisos de
-duplicación por candidata. El punto 5, incorporar y seleccionar automáticamente
-regresiones, queda pendiente de autorización. Tras la serie y la confirmación humana,
+comprobación de reutilización al planificar. WP-031 incorporó los avisos de
+duplicación por candidata en PR 99. WP-032 añade la incorporación y selección
+automática de regresiones. El punto 6, transferencia entre proyectos, queda
+pendiente de autorización. Tras la serie y la confirmación humana,
 recuperar el último compromiso del producto según el balance de la ruta.
 La secuencia histórica que figura a continuación no sustituye ese compromiso.
 

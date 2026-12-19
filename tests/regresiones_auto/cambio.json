@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "wp": "WP-032",
+  "riesgo": "alto",
+  "cambios": [
+    "scripts/regresiones.py",
+    "scripts/regresiones_auto.py",
+    "tests/regresiones_auto/test_regresiones_auto.py",
+    "tests/regresiones_auto/cambio.json"
+  ]
+}
