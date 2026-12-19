@@ -144,6 +144,17 @@ con independencia del uso de la biblioteca.
 | Revisión y corrección | La revisora independiente contrasta el contrato fijado, el diff y las evidencias. Tras corregir se repiten pruebas y revalidación enfocada. |
 | Entrega | Coordinación distingue verificación local, controles remotos, fusión y aceptación de uso. La decisión de integración corresponde al humano. |
 
+Para cada cambio Python con acceso autorizado, incluir la
+[comprobación de duplicaciones](19-duplicaciones.md) en los comandos de
+verificación del WP. Comparar la base fijada con cada candidata confirmada
+en Git, incluidas las correcciones. Cubrir las raíces donde podría existir
+la función original, además de las modificadas. QA registra las dos revisiones,
+cobertura y avisos. El revisor contrasta cada coincidencia con la decisión
+de reutilización, documenta copias a resolver, similitudes legítimas o dudas
+y comprueba los resultados omitidos. Un aviso no veta la fusión, ni autoriza
+refactorizar fuera de alcance. Un fallo de análisis no cuenta como revisión
+correcta. En otros lenguajes registrar la cobertura manual.
+
 Al pasar de fase, anotar resultado, referencia de prueba y [consumo acumulado](10-coste-por-fase.md)
 en la evidencia del WP. Aprovechar primero pruebas automáticas. Un paso mecánico
 no requiere otra llamada al modelo. Si falta evidencia, no darlo por verificado.
@@ -215,9 +226,10 @@ en la FDA con proveedores simulados, sin cambiar el ejecutor ni autorizar gasto.
 WP-027 documenta una [comparación ciega](15-aprendizaje.md) sin instalar la
 instrucción ensayada. Su fusión cerró el primer paréntesis. WP-028 cubre
 la memoria preventiva integrada por PR 96. WP-029 incorporó por PR 97 el
-descubrimiento local de funciones Python. WP-030 comprueba la decisión de
-reutilización al planificar. La detección de duplicaciones en cada cambio
-queda pendiente de autorización. Tras la serie y la confirmación humana,
+descubrimiento local de funciones Python. WP-030 incorporó por PR 98 la
+comprobación de reutilización al planificar. WP-031 añade los avisos de
+duplicación por candidata. El punto 5, incorporar y seleccionar automáticamente
+regresiones, queda pendiente de autorización. Tras la serie y la confirmación humana,
 recuperar el último compromiso del producto según el balance de la ruta.
 La secuencia histórica que figura a continuación no sustituye ese compromiso.
 

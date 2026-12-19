@@ -184,6 +184,13 @@ BUENAS PRÁCTICAS
 
 ## Verificación (comandos de validación + criterios de aceptación medibles)
 
+<!-- Manual 19. Cuando se analice Python, incorporar al bloque de comandos
+     la siguiente línea con el WP, SHA completo de base y raíces autorizadas
+     reales. Usar la herramienta de confianza. Repetir tras cada corrección.
+     python3 -I -B scripts/duplicaciones.py WP-XXX SHA_BASE HEAD scripts
+     Cubrir tanto las funciones previas como las nuevas. No usar una copia
+     de trabajo sin confirmar como si fuera HEAD. -->
+
 **Comandos** (ejecutables en headless, sin interacción, código de salida significativo):
 
 ```bash
@@ -204,6 +211,10 @@ BUENAS PRÁCTICAS
      Cierre en una línea de la ficha existente con inicio, demo, decisión,
      esfuerzo humano, coste, aprendizaje o fricción y siguiente paso. Distinguir
      revisión, fusión y aceptación. Sin informe ni aprobación adicionales. -->
+
+<!-- Duplicaciones. Registrar revisiones, raíces, omisiones, avisos y decisión
+     por coincidencia frente al plan. Explicar similitudes legítimas, cobertura
+     manual o límites. Los avisos por sí solos no son un bloqueo. -->
 
 <!-- Al cerrar, indicar la prueba realizada y si alguna corrección merece
      una ficha nueva, revisión o retirada. Respetar el alcance del WP. -->
