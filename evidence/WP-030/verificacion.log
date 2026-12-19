@@ -1,0 +1,601 @@
+=== COMANDO: git diff --check 91f5027279715deec92bf848922e67f29815af8a ===
+=== FECHA: 2026-12-19T20:26:57Z ===
+=== COMMIT: b7b13b59ac1205cc2a4002986bec9dcfa535df98 ===
+
+=== EXIT: 0 ===
+
+=== COMANDO: bash tests/governance/check-active.sh ===
+=== FECHA: 2026-12-19T20:26:57Z ===
+=== COMMIT: b7b13b59ac1205cc2a4002986bec9dcfa535df98 ===
+REPOSO: no hay WP activo.
+
+  Estado VÁLIDO: la fábrica no tiene trabajo en curso.
+  El guard deniega toda escritura ordinaria mientras dure (fail-closed).
+  Para iniciar un WP: escribe su ID en work-packages/ACTIVE.
+
+=== EXIT: 0 ===
+
+=== COMANDO: python3 evidence/WP-000/checks/check-manual.py ===
+=== FECHA: 2026-12-19T20:26:57Z ===
+=== COMMIT: b7b13b59ac1205cc2a4002986bec9dcfa535df98 ===
+=== SALIDA JSON por líneas (se conservan los espacios y saltos) ===
+[
+  "==============================================================\n",
+  " Manual — enlaces internos y placeholders de instalación\n",
+  "==============================================================\n",
+  "\n",
+  "--- Enlaces internos (20 archivos) ---\n",
+  "  OK    docs/manual/01-instalacion.md                \n",
+  "  OK    docs/manual/02-ciclo-de-un-wp.md             \n",
+  "  OK    docs/manual/03-redactar-un-wp.md             \n",
+  "  OK    docs/manual/04-agentes.md                    \n",
+  "  OK    docs/manual/05-bloqueos-y-parada.md          \n",
+  "  OK    docs/manual/06-costes-y-metricas.md          \n",
+  "  OK    docs/manual/07-troubleshooting.md            \n",
+  "  OK    docs/manual/08-productor-alcance-fda-wp018.md \n",
+  "  OK    docs/manual/09-piloto-supervisado.md         \n",
+  "  OK    docs/manual/10-coste-por-fase.md             \n",
+  "  OK    docs/manual/11-diagnostico.md                \n",
+  "  OK    docs/manual/12-captura-consumo.md            \n",
+  "  OK    docs/manual/13-biblioteca-regresiones.md     \n",
+  "  OK    docs/manual/14-seleccion-modelos.md          \n",
+  "  OK    docs/manual/15-aprendizaje.md                \n",
+  "  OK    docs/manual/16-memoria-errores.md            \n",
+  "  OK    docs/manual/17-descubrimiento.md             \n",
+  "  OK    docs/manual/18-reutilizacion.md              \n",
+  "  OK    docs/manual/MANUAL.md                        \n",
+  "  OK    CLAUDE.md                                    \n",
+  "\n",
+  "  Enlaces internos comprobados: 200\n",
+  "\n",
+  "--- Placeholders en docs/manual/01-instalacion.md ---\n",
+  "  OK    {{COMANDOS_VALIDACION}}\n",
+  "  OK    {{PROPIEDAD_COMPONENTES}}\n",
+  "  OK    {{PRESUPUESTOS_Y_MODELOS}}\n",
+  "\n",
+  "--- Estado de los archivos parametrizables (informativo) ---\n",
+  "  instanciado CODEOWNERS                        sin marcador (valor real aplicado)\n",
+  "  plantilla  .github/workflows/ci.yml           conserva {{COMANDOS_VALIDACION}}\n",
+  "  plantilla  .github/workflows/claude.yml       conserva {{PRESUPUESTOS_Y_MODELOS}}\n",
+  "  plantilla  .github/workflows/code-review.yml  conserva {{PRESUPUESTOS_Y_MODELOS}}\n",
+  "\n",
+  "  3 sin instanciar · 1 instanciados\n",
+  "  Nota: instalación parcial. Es lo esperado mientras el repo sirva\n",
+  "        de plantilla y de sandbox a la vez.\n",
+  "\n",
+  "==============================================================\n",
+  " RESULTADO: 0 fallos\n",
+  "==============================================================\n"
+]
+=== EXIT: 0 ===
+
+=== COMANDO: python3 -I -B -m unittest discover -s tests/reutilizacion -v ===
+=== FECHA: 2026-12-19T20:26:58Z ===
+=== COMMIT: b7b13b59ac1205cc2a4002986bec9dcfa535df98 ===
+test_ampliar_exige_cambio_y_proteger_usos (test_reutilizacion.Reutilizacion.test_ampliar_exige_cambio_y_proteger_usos) ... ok
+test_busqueda_vacia_no_justifica_crear (test_reutilizacion.Reutilizacion.test_busqueda_vacia_no_justifica_crear) ... ok
+test_cambio_de_wp_o_nueva_candidata_invalida_el_plan (test_reutilizacion.Reutilizacion.test_cambio_de_wp_o_nueva_candidata_invalida_el_plan) ... ok
+test_cambios_en_alcance_consulta_contrato_y_fuentes (test_reutilizacion.Reutilizacion.test_cambios_en_alcance_consulta_contrato_y_fuentes) ... ok
+test_campos_y_opcionales_sin_eco (test_reutilizacion.Reutilizacion.test_campos_y_opcionales_sin_eco) ... ok
+test_consumidores_no_se_duplican_cambiando_separadores (test_reutilizacion.Reutilizacion.test_consumidores_no_se_duplican_cambiando_separadores) ... ok
+test_control_valido_y_solo_clave_repetida (test_reutilizacion.Reutilizacion.test_control_valido_y_solo_clave_repetida) ... ok
+test_crear_con_contraste_y_descarte_razonado (test_reutilizacion.Reutilizacion.test_crear_con_contraste_y_descarte_razonado) ... ok
+test_extraer_con_dos_consumidores_distintos (test_reutilizacion.Reutilizacion.test_extraer_con_dos_consumidores_distintos) ... ok
+test_fuentes_no_se_ejecutan (test_reutilizacion.Reutilizacion.test_fuentes_no_se_ejecutan) ... ok
+test_identidad_y_directorios (test_reutilizacion.Reutilizacion.test_identidad_y_directorios) ... ok
+test_no_esconder_la_opcion_compatible_tras_una_ampliacion (test_reutilizacion.Reutilizacion.test_no_esconder_la_opcion_compatible_tras_una_ampliacion) ... ok
+test_no_ignorar_candidata_ni_elegir_homonimo_ajeno (test_reutilizacion.Reutilizacion.test_no_ignorar_candidata_ni_elegir_homonimo_ajeno) ... ok
+test_no_reutilizar_si_cambia_vacio_o_redondeo (test_reutilizacion.Reutilizacion.test_no_reutilizar_si_cambia_vacio_o_redondeo) ... ok
+test_preparar_y_ampliar_media (test_reutilizacion.Reutilizacion.test_preparar_y_ampliar_media) ... ok
+test_prueba_ajena_ausente_y_criterio_desconocido (test_reutilizacion.Reutilizacion.test_prueba_ajena_ausente_y_criterio_desconocido) ... ok
+test_razon_alternativa_y_prueba_prevista (test_reutilizacion.Reutilizacion.test_razon_alternativa_y_prueba_prevista) ... ok
+test_referencia_inventada_y_descarte_sin_razon (test_reutilizacion.Reutilizacion.test_referencia_inventada_y_descarte_sin_razon) ... ok
+test_reutilizar_fda_real (test_reutilizacion.Reutilizacion.test_reutilizar_fda_real) ... ok
+test_truncamiento_y_ambiguedad_impiden_cerrar (test_reutilizacion.Reutilizacion.test_truncamiento_y_ambiguedad_impiden_cerrar) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 2.788s
+
+OK
+
+=== EXIT: 0 ===
+
+=== COMANDO: python3 -I -B scripts/reutilizacion.py WP-030 revisar tests/descubrimiento/ejemplo < docs/manual/ejemplos/reutilizacion-media.json ===
+=== FECHA: 2026-12-19T20:27:03Z ===
+=== COMMIT: b7b13b59ac1205cc2a4002986bec9dcfa535df98 ===
+{"wp": "WP-030", "estado": "coherente", "opcion": "ampliar", "comparacion": {"tests/descubrimiento/ejemplo/calculos.py:4": {"relacion": "aplicable", "diferencias": ["redondeo"], "desconocidos": []}, "tests/descubrimiento/ejemplo/calculos.py:10": {"relacion": "ajena"}}, "pendientes": [], "entradas_excluidas": 0, "archivos": 3}
+
+=== EXIT: 0 ===
+
+=== COMANDO: python3 -I -B scripts/reutilizacion.py WP-030 revisar scripts tests/regresiones < docs/manual/ejemplos/reutilizacion-fda.json ===
+=== FECHA: 2026-12-19T20:27:06Z ===
+=== COMMIT: b7b13b59ac1205cc2a4002986bec9dcfa535df98 ===
+{"wp": "WP-030", "estado": "coherente", "opcion": "reutilizar", "comparacion": {"scripts/regresiones.py:54": {"relacion": "aplicable", "diferencias": [], "desconocidos": []}}, "pendientes": [], "entradas_excluidas": 2, "archivos": 13}
+
+=== EXIT: 0 ===
+
+=== COMANDO: python3 -I -B -m unittest discover -s tests/descubrimiento -v ===
+=== FECHA: 2026-12-19T20:27:09Z ===
+=== COMMIT: b7b13b59ac1205cc2a4002986bec9dcfa535df98 ===
+test_acentos_orden_y_limites (test_descubrir.Descubrimiento.test_acentos_orden_y_limites) ... ok
+test_c1_alias_condicional_no_se_atribuye (test_descubrir.Descubrimiento.test_c1_alias_condicional_no_se_atribuye) ... ok
+test_c1_submodulos_de_una_raiz_conservan_llamadas (test_descubrir.Descubrimiento.test_c1_submodulos_de_una_raiz_conservan_llamadas) ... ok
+test_catalogo_fda_real_con_alias (test_descubrir.Descubrimiento.test_catalogo_fda_real_con_alias) ... ok
+test_clave_repetida_como_unica_diferencia (test_descubrir.Descubrimiento.test_clave_repetida_como_unica_diferencia) ... ok
+test_consulta_cerrada_sin_eco (test_descubrir.Descubrimiento.test_consulta_cerrada_sin_eco) ... ok
+test_definiciones_repetidas_no_se_reparten_la_misma_llamada (test_descubrir.Descubrimiento.test_definiciones_repetidas_no_se_reparten_la_misma_llamada) ... ok
+test_error_de_sintaxis_no_da_resultados_parciales (test_descubrir.Descubrimiento.test_error_de_sintaxis_no_da_resultados_parciales) ... ok
+test_filtro_y_cobertura_antes_de_abrir (test_descubrir.Descubrimiento.test_filtro_y_cobertura_antes_de_abrir) ... ok
+test_forma_de_calculo_requiere_misma_serie (test_descubrir.Descubrimiento.test_forma_de_calculo_requiere_misma_serie) ... ok
+test_identidad_y_rutas_antes_de_leer (test_descubrir.Descubrimiento.test_identidad_y_rutas_antes_de_leer) ... ok
+test_media_renombrada_primero_y_homonimo_aparte (test_descubrir.Descubrimiento.test_media_renombrada_primero_y_homonimo_aparte) ... ok
+test_modulos_homonimos_y_sombreado (test_descubrir.Descubrimiento.test_modulos_homonimos_y_sombreado) ... ok
+test_no_importa_ni_ejecuta_ni_reproduce_fuentes (test_descubrir.Descubrimiento.test_no_importa_ni_ejecuta_ni_reproduce_fuentes) ... ok
+test_rechaza_enlaces_y_limita_lectura (test_descubrir.Descubrimiento.test_rechaza_enlaces_y_limita_lectura) ... ok
+test_sinonimos_documentacion_y_palabras_enteras (test_descubrir.Descubrimiento.test_sinonimos_documentacion_y_palabras_enteras) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 1.862s
+
+OK
+
+=== EXIT: 0 ===
+
+=== COMANDO: python3 -I -B -m unittest discover -s tests/memoria -v ===
+=== FECHA: 2026-12-19T20:27:13Z ===
+=== COMMIT: b7b13b59ac1205cc2a4002986bec9dcfa535df98 ===
+test_acentos_forma_descompuesta_y_puntuacion (test_memoria_errores.Memoria.test_acentos_forma_descompuesta_y_puntuacion) ... ok
+test_consulta_cerrada_y_acotada (test_memoria_errores.Memoria.test_consulta_cerrada_y_acotada) ... ok
+test_ejemplo_real_y_clave_duplicada_como_unica_diferencia (test_memoria_errores.Memoria.test_ejemplo_real_y_clave_duplicada_como_unica_diferencia) ... ok
+test_no_refleja_texto_ni_toma_opciones_extra (test_memoria_errores.Memoria.test_no_refleja_texto_ni_toma_opciones_extra) ... ok
+test_orden_relevancia_riesgo_id_limite_y_estabilidad (test_memoria_errores.Memoria.test_orden_relevancia_riesgo_id_limite_y_estabilidad) ... ok
+test_origen_y_prueba_deben_corresponder (test_memoria_errores.Memoria.test_origen_y_prueba_deben_corresponder) ... ok
+test_recuperacion_de_cada_caso_y_trazabilidad (test_memoria_errores.Memoria.test_recuperacion_de_cada_caso_y_trazabilidad) ... ok
+test_registro_ausente_vacio_o_danado (test_memoria_errores.Memoria.test_registro_ausente_vacio_o_danado) ... ok
+test_registro_integro_aunque_no_coincida (test_memoria_errores.Memoria.test_registro_integro_aunque_no_coincida) ... ok
+test_retirar_conserva_historial_sin_recomendar (test_memoria_errores.Memoria.test_retirar_conserva_historial_sin_recomendar) ... ok
+test_sin_coincidencias_ni_subcadenas (test_memoria_errores.Memoria.test_sin_coincidencias_ni_subcadenas) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.297s
+
+OK
+
+=== EXIT: 0 ===
+
+=== COMANDO: python3 -I -B scripts/regresiones.py WP-030 ejecutar --areas costes consumo --riesgo alto ===
+=== FECHA: 2026-12-19T20:27:17Z ===
+=== COMMIT: b7b13b59ac1205cc2a4002986bec9dcfa535df98 ===
+{
+   "wp": "WP-030",
+   "modo": "ejecutar",
+   "riesgo": "alto",
+   "areas": [
+      "costes",
+      "diagnostico",
+      "consumo"
+   ],
+   "origen": null,
+   "revision": null,
+   "estado": "correcta",
+   "resumen": {
+      "seleccionadas": 50,
+      "previstas": 0,
+      "correctas": 50,
+      "omitidas": 0,
+      "fallos": 0,
+      "errores": 0
+   },
+   "casos": [
+      {
+         "id": "COS-01",
+         "area": "costes",
+         "prueba": "test_historial_acumulado_y_grupos",
+         "fuente": "WP-022",
+         "esencial": true,
+         "estado": "correcta"
+      },
+      {
+         "id": "COS-02",
+         "area": "costes",
+         "prueba": "test_perfiles_cambian_prevision_sin_tocar_historia",
+         "fuente": "WP-022",
+         "esencial": false,
+         "estado": "correcta"
+      },
+      {
+         "id": "COS-03",
+         "area": "costes",
+         "prueba": "test_importe_ausente_no_se_sustituye_por_estimacion",
+         "fuente": "WP-022",
+         "esencial": true,
+         "estado": "correcta"
+      },
+      {
+         "id": "COS-04",
+         "area": "costes",
+         "prueba": "test_sin_eventos_no_es_gratis",
+         "fuente": "WP-022",
+         "esencial": false,
+         "estado": "correcta"
+      },
+      {
+         "id": "COS-05",
+         "area": "costes",
+         "prueba": "test_sin_tipo_de_cambio",
+         "fuente": "WP-022",
+         "esencial": false,
+         "estado": "correcta"
+      },
+      {
+         "id": "COS-06",
+         "area": "costes",
+         "prueba": "test_sin_tokens_o_precio_no_inventa_simulacion",
+         "fuente": "WP-022",
+         "esencial": false,
+         "estado": "correcta"
+      },
+      {
+         "id": "COS-07",
+         "area": "costes",
+         "prueba": "test_reserva_limite_exacto_y_exceso_incluso_si_falta_coste",
+         "fuente": "WP-022",
+         "esencial": true,
+         "estado": "correcta"
+      },
+      {
+         "id": "COS-08",
+         "area": "costes",
+         "prueba": "test_identidad_y_perfil",
+         "fuente": "WP-022",
+         "esencial": false,
+         "estado": "correcta"
+      },
+      {
+         "id": "COS-09",
+         "area": "costes",
+         "prueba": "test_duplicados_y_esquema_cerrado",
+         "fuente": "WP-022",
+         "esencial": false,
+         "estado": "correcta"
+      },
+      {
+         "id": "COS-10",
+         "area": "costes",
+         "prueba": "test_valores_invalidos",
+         "fuente": "WP-022",
+         "esencial": false,
+         "estado": "correcta"
+      },
+      {
+         "id": "COS-11",
+         "area": "costes",
+         "prueba": "test_contexto_largo_no_se_cotiza_como_corto",
+         "fuente": "WP-022",
+         "esencial": false,
+         "estado": "correcta"
+      },
+      {
+         "id": "COS-12",
+         "area": "costes",
+         "prueba": "test_clave_wp_repetida_como_unica_diferencia",
+         "fuente": "WP-022/C1",
+         "esencial": true,
+         "estado": "correcta"
+      },
+      {
+         "id": "DIA-01",
+         "area": "diagnostico",
+         "prueba": "test_pr90_real_y_modo_estricto",
+         "fuente": "WP-023",
+         "esencial": true,
+         "estado": "correcta"
+      },
+      {
+         "id": "DIA-02",
+         "area": "diagnostico",
+         "prueba": "test_indicio_git_no_demuestra_fusion",
+         "fuente": "WP-023",
+         "esencial": false,
+         "estado": "correcta"
+      },
+      {
+         "id": "DIA-03",
+         "area": "diagnostico",
+         "prueba": "test_abierta_cerrada_y_ajena",
+         "fuente": "WP-023",
+         "esencial": false,
+         "estado": "correcta"
+      },
+      {
+         "id": "DIA-04",
+         "area": "diagnostico",
+         "prueba": "test_aceptacion_separada_y_vinculada",
+         "fuente": "WP-023",
+         "esencial": true,
+         "estado": "correcta"
+      },
+      {
+         "id": "DIA-05",
+         "area": "diagnostico",
+         "prueba": "test_sin_pruebas_y_sin_active",
+         "fuente": "WP-023",
+         "esencial": false,
+         "estado": "correcta"
+      },
+      {
+         "id": "DIA-06",
+         "area": "diagnostico",
+         "prueba": "test_activo_ya_integrado_y_estado_done_sin_fusion",
+         "fuente": "WP-023",
+         "esencial": false,
+         "estado": "correcta"
+      },
+      {
+         "id": "DIA-07",
+         "area": "diagnostico",
+         "prueba": "test_fallo_truncamiento_y_comando_distinto",
+         "fuente": "WP-023",
+         "esencial": true,
+         "estado": "correcta"
+      },
+      {
+         "id": "DIA-08",
+         "area": "diagnostico",
+         "prueba": "test_ciclo_posterior_sin_prueba_no_hereda_verde",
+         "fuente": "WP-023",
+         "esencial": true,
+         "estado": "correcta"
+      },
+      {
+         "id": "DIA-09",
+         "area": "diagnostico",
+         "prueba": "test_pr_incompatible",
+         "fuente": "WP-023",
+         "esencial": false,
+         "estado": "correcta"
+      },
+      {
+         "id": "DIA-10",
+         "area": "diagnostico",
+         "prueba": "test_contratos_y_estados_ambiguos",
+         "fuente": "WP-023",
+         "esencial": false,
+         "estado": "correcta"
+      },
+      {
+         "id": "DIA-11",
+         "area": "diagnostico",
+         "prueba": "test_entrada_invalida_no_se_refleja",
+         "fuente": "WP-023",
+         "esencial": false,
+         "estado": "correcta"
+      },
+      {
+         "id": "DIA-12",
+         "area": "diagnostico",
+         "prueba": "test_git_rechaza_enlace_sin_leer_su_destino",
+         "fuente": "WP-023",
+         "esencial": false,
+         "estado": "correcta"
+      },
+      {
+         "id": "DIA-13",
+         "area": "diagnostico",
+         "prueba": "test_entrega_conciliada_sin_avisos",
+         "fuente": "WP-023",
+         "esencial": false,
+         "estado": "correcta"
+      },
+      {
+         "id": "DIA-14",
+         "area": "diagnostico",
+         "prueba": "test_contrato_de_otro_wp_y_revision_invalida",
+         "fuente": "WP-023",
+         "esencial": false,
+         "estado": "correcta"
+      },
+      {
+         "id": "DIA-15",
+         "area": "diagnostico",
+         "prueba": "test_sin_pr_en_git_y_base_desconocida",
+         "fuente": "WP-023",
+         "esencial": false,
+         "estado": "correcta"
+      },
+      {
+         "id": "DIA-16",
+         "area": "diagnostico",
+         "prueba": "test_marcadores_incoherentes",
+         "fuente": "WP-023",
+         "esencial": false,
+         "estado": "correcta"
+      },
+      {
+         "id": "DIA-17",
+         "area": "diagnostico",
+         "prueba": "test_c2_con_o_sin_barras_exteriores",
+         "fuente": "WP-023/C1",
+         "esencial": true,
+         "estado": "correcta"
+      },
+      {
+         "id": "DIA-18",
+         "area": "diagnostico",
+         "prueba": "test_opciones_repetidas_en_ambos_ordenes",
+         "fuente": "WP-023/C1",
+         "esencial": true,
+         "estado": "correcta"
+      },
+      {
+         "id": "DIA-19",
+         "area": "diagnostico",
+         "prueba": "test_c2_truncado_rechaza_el_informe_aunque_c1_sea_correcto",
+         "fuente": "WP-023/C2",
+         "esencial": true,
+         "estado": "correcta"
+      },
+      {
+         "id": "USO-01",
+         "area": "consumo",
+         "prueba": "test_codex_saneado_y_estimacion_sin_doble_conteo",
+         "fuente": "WP-024",
+         "esencial": true,
+         "estado": "correcta"
+      },
+      {
+         "id": "USO-02",
+         "area": "consumo",
+         "prueba": "test_claude_error_subagentes_y_conciliacion",
+         "fuente": "WP-024",
+         "esencial": true,
+         "estado": "correcta"
+      },
+      {
+         "id": "USO-03",
+         "area": "consumo",
+         "prueba": "test_mezcla_y_acumulados",
+         "fuente": "WP-024",
+         "esencial": true,
+         "estado": "correcta"
+      },
+      {
+         "id": "USO-04",
+         "area": "consumo",
+         "prueba": "test_codex_fallo_y_flujo_sin_final",
+         "fuente": "WP-024",
+         "esencial": false,
+         "estado": "correcta"
+      },
+      {
+         "id": "USO-05",
+         "area": "consumo",
+         "prueba": "test_falta_cache_y_coste_no_atribuible",
+         "fuente": "WP-024",
+         "esencial": false,
+         "estado": "correcta"
+      },
+      {
+         "id": "USO-06",
+         "area": "consumo",
+         "prueba": "test_fuente_divergente_y_modelos_no_cuadran",
+         "fuente": "WP-024",
+         "esencial": false,
+         "estado": "correcta"
+      },
+      {
+         "id": "USO-07",
+         "area": "consumo",
+         "prueba": "test_duplicados_y_wp_ajeno",
+         "fuente": "WP-024",
+         "esencial": false,
+         "estado": "correcta"
+      },
+      {
+         "id": "USO-08",
+         "area": "consumo",
+         "prueba": "test_validacion_de_la_entrada",
+         "fuente": "WP-024",
+         "esencial": false,
+         "estado": "correcta"
+      },
+      {
+         "id": "USO-09",
+         "area": "consumo",
+         "prueba": "test_tarifa_ausente_y_contexto_largo",
+         "fuente": "WP-024",
+         "esencial": false,
+         "estado": "correcta"
+      },
+      {
+         "id": "USO-10",
+         "area": "consumo",
+         "prueba": "test_extracto_historico_real",
+         "fuente": "WP-024",
+         "esencial": false,
+         "estado": "correcta"
+      },
+      {
+         "id": "USO-11",
+         "area": "consumo",
+         "prueba": "test_cruce_y_modelo_observado",
+         "fuente": "WP-024",
+         "esencial": true,
+         "estado": "correcta"
+      },
+      {
+         "id": "USO-12",
+         "area": "consumo",
+         "prueba": "test_precio_no_identificado_no_equivale_a_cero",
+         "fuente": "WP-024",
+         "esencial": false,
+         "estado": "correcta"
+      },
+      {
+         "id": "USO-13",
+         "area": "consumo",
+         "prueba": "test_invocacion_ausente_impide_total_del_wp",
+         "fuente": "WP-024",
+         "esencial": true,
+         "estado": "correcta"
+      },
+      {
+         "id": "USO-14",
+         "area": "consumo",
+         "prueba": "test_c1_unicode_en_jsonl",
+         "fuente": "WP-024/C1",
+         "esencial": true,
+         "estado": "correcta"
+      },
+      {
+         "id": "USO-15",
+         "area": "consumo",
+         "prueba": "test_c1_metadatos_claude_incompletos",
+         "fuente": "WP-024/C1",
+         "esencial": true,
+         "estado": "correcta"
+      },
+      {
+         "id": "USO-16",
+         "area": "consumo",
+         "prueba": "test_c1_precio_desconocido_negativo",
+         "fuente": "WP-024/C1",
+         "esencial": true,
+         "estado": "correcta"
+      },
+      {
+         "id": "USO-17",
+         "area": "consumo",
+         "prueba": "test_c1_sesion_no_es_modelo_claude",
+         "fuente": "WP-024/C1",
+         "esencial": true,
+         "estado": "correcta"
+      },
+      {
+         "id": "USO-18",
+         "area": "consumo",
+         "prueba": "test_c1_hilo_no_es_modelo_codex",
+         "fuente": "WP-024/C1",
+         "esencial": true,
+         "estado": "correcta"
+      },
+      {
+         "id": "USO-19",
+         "area": "consumo",
+         "prueba": "test_c1_sesion_no_es_etiqueta",
+         "fuente": "WP-024/C1",
+         "esencial": true,
+         "estado": "correcta"
+      }
+   ]
+}
+
+=== EXIT: 0 ===
+
+=== COMANDO: python3 scripts/check_scope.py WP-030 "${WP030_CONTRACT_BASE:?}...HEAD" ===
+=== FECHA: 2026-12-19T20:27:29Z ===
+=== COMMIT: b7b13b59ac1205cc2a4002986bec9dcfa535df98 ===
+OK
+{"base": "436be152626c409388a19936863c34de03fd2d98", "contrato": "work-packages/WP-030-reutilizacion.md", "contrato_blob": "ccf8819751c0905e341d2ee5c3aa5f4e43237e9c", "head": "HEAD", "merge_base": "436be152626c409388a19936863c34de03fd2d98", "violaciones": [], "wp": "WP-030"}
+
+=== EXIT: 0 ===
