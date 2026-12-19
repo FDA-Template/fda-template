@@ -111,6 +111,8 @@ def inventario(archivos):
         with warnings.catch_warnings():
             warnings.simplefilter("error")
             arbol = ast.parse(codigo)
+            # Validar también las reglas de ámbito. Descartar el código sin ejecutarlo.
+            compile(arbol, "<fuente>", "exec", dont_inherit=True)
         definiciones = [("", n) for n in arbol.body if isinstance(n, d.FUNCIONES)]
         for clase in arbol.body:
             if isinstance(clase, ast.ClassDef):
