@@ -100,7 +100,9 @@ casos de su lote. La respuesta usa una letra por caso en el mismo orden.
 `ms` admite milisegundos enteros de 0 a 10¹² y `usd` texto decimal no negativo
 con hasta nueve cifras enteras y doce fraccionarias. El dictamen asocia cada
 código a sus posiciones erróneas sin duplicados. Los dos modos requieren los
-cuatro pases completos. Para cegar no se necesita dictamen.
+cuatro pases completos. Antes de puntuar, usar `dictamen` en `null` únicamente
+con `cegar`. Si se incluye un dictamen, ambos modos comprueban que concuerda
+con las claves y las respuestas antes de emitir la salida.
 
 La salida 0 significa que la operación solicitada fue válida. Una decisión
 de retirar también devuelve 0. La salida 2 señala un expediente o dictamen

@@ -65,8 +65,11 @@ def validar(datos, wp):
 def cegar(datos, wp):
     """Emitir solo campos cerrados, ordenados por código y sin indicar el turno."""
     claves = validar(datos, wp)
-    return {p["codigo"]: dict(clave=claves[p["lote"] - 1], respuesta=p["respuesta"])
-            for p in sorted(datos["pases"], key=lambda p: p["codigo"])}
+    paquete = {p["codigo"]: dict(clave=claves[p["lote"] - 1], respuesta=p["respuesta"])
+               for p in sorted(datos["pases"], key=lambda p: p["codigo"])}
+    if datos["dictamen"] is not None:
+        cotejar(paquete, datos["dictamen"])
+    return paquete
 
 
 def cotejar(paquete, dictamen):
@@ -111,8 +114,8 @@ def decidir(base, nueva, perdidos):
 
 
 def evaluar(datos, wp):
-    paquete = cegar(datos, wp)
-    cotejar(paquete, datos["dictamen"])
+    cegar(datos, wp)
+    cf.exigir(datos["dictamen"] is not None)
     casos, ganados, perdidos = [], [], []
     for n, lote in enumerate(datos["lotes"], 1):
         filas = {p["variante"]: p["respuesta"] for p in datos["pases"] if p["lote"] == n}

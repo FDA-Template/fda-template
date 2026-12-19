@@ -186,3 +186,21 @@ class Aprendizaje(unittest.TestCase):
         for caso in self.d["lotes"][0]:
             caso["esperado"] = "P"
         self.cli("cegar", salida=2)
+
+    def test_c1_cegar_rechaza_dictamen_de_tipo_invalido(self):
+        self.d["dictamen"] = False
+        self.cli("cegar", salida=2)
+
+    def test_c1_cegar_rechaza_codigo_ajeno_sin_reflejarlo(self):
+        self.d["dictamen"] = {"texto-privado": []}
+        self.cli("cegar", salida=2)
+
+    def test_c1_cegar_rechaza_dictamen_discrepante_y_acepta_el_corregido(self):
+        self.cambiar(0, 0)
+        correcto = self.cli("cegar")
+        self.d["dictamen"][self.p[0]["codigo"]] = []
+        self.cli("cegar", salida=2)
+        self.d["dictamen"] = None
+        self.assertEqual(self.cli("cegar"), correcto)
+        self.puntuar()
+        self.assertEqual(self.cli("cegar"), correcto)
