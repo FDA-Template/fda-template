@@ -43,6 +43,20 @@ CÓMO USAR ESTA PLANTILLA
      usos y pruebas relevantes, dudas y omisiones. Indicar si no se encontró
      nada o no se pudo analizar. Mantener los detalles privados en destino. -->
 
+### Decisión de reutilización antes de programar
+
+<!-- Manual 18. Para cambios pequeños basta una justificación breve en el WP.
+     Con descubrimiento autorizado, enlazar el plan local revisado y su huella
+     cuando el alcance lo permita. Sin herramienta, indicar revisión manual. -->
+
+- Necesidad y condiciones límite frente a lo encontrado:
+- Decisión (reutilizar, ampliar, extraer o crear), candidata, motivo y alternativa:
+- Usos que se deben conservar, pruebas existentes, prueba prevista y dudas:
+
+<!-- Si se extrae, identificar consumidores. Si se crea, explicar descartes y
+     búsqueda complementaria. Al revisar, contrastar decisión y pruebas con
+     el código y repetir la comprobación si cambia la base del plan. -->
+
 ## Alcance (incluido / fuera de alcance)
 
 **Incluido:**

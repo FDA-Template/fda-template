@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "wp": "WP-030",
+  "tarea": "Calcular la media",
+  "requisitos": {
+    "entradas": "lista_numerica",
+    "salida": "media_aritmetica",
+    "vacios": "error",
+    "redondeo": "dos_decimales",
+    "errores": "ValueError",
+    "efectos": "ninguno"
+  },
+  "huella": "17ffde015a47d800cd8bdc46c33252422e30a0150aade162e5703510202e2b12",
+  "evaluaciones": {
+    "tests/descubrimiento/ejemplo/calculos.py:4": {
+      "relacion": "aplicable",
+      "observado": {
+        "entradas": "lista_numerica",
+        "salida": "media_aritmetica",
+        "vacios": "error",
+        "redondeo": "sin_redondear",
+        "errores": "ValueError",
+        "efectos": "ninguno"
+      },
+      "motivo": "La operación y el tratamiento de vacíos coinciden. El nuevo informe requiere dos decimales.",
+      "prueba": "tests/descubrimiento/ejemplo/pruebas/caso.py:5"
+    },
+    "tests/descubrimiento/ejemplo/calculos.py:10": {
+      "relacion": "ajena",
+      "observado": null,
+      "motivo": "Comprueba extensiones de archivos multimedia.",
+      "prueba": null
+    }
+  },
+  "opcion": "ampliar",
+  "elegida": "tests/descubrimiento/ejemplo/calculos.py:4",
+  "motivo": "Añadir un adaptador de presentación que invoque centro y redondee solo su resultado.",
+  "alternativa": "Repetir el cálculo en el informe duplicaría la lógica y el manejo de vacíos.",
+  "prueba_prevista": "Comprobar [1, 2, 2] con salida 1,67, un valor exacto a mitad de redondeo y la excepción con lista vacía.",
+  "preservar": "Mantener indicador sin redondeo. Probar que conserva 5/3 y que centro sigue rechazando la lista vacía.",
+  "consumidores": [],
+  "contraste": null
+}

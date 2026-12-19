@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "wp": "WP-030",
+  "tarea": "Validar el catálogo",
+  "requisitos": {
+    "entradas": "lista_de_casos",
+    "salida": "sin_retorno",
+    "vacios": "rechazar",
+    "redondeo": "no_aplica",
+    "errores": "ValueError",
+    "efectos": "lectura_de_pruebas"
+  },
+  "huella": "dea264e7ffdca388b71ac9b8df8257e9f894313618fc1c8cc5c8330ea1f026e7",
+  "evaluaciones": {
+    "scripts/regresiones.py:54": {
+      "relacion": "aplicable",
+      "observado": {
+        "entradas": "lista_de_casos",
+        "salida": "sin_retorno",
+        "vacios": "rechazar",
+        "redondeo": "no_aplica",
+        "errores": "ValueError",
+        "efectos": "lectura_de_pruebas"
+      },
+      "motivo": "El validador ya contrasta los métodos, los identificadores y las áreas esenciales.",
+      "prueba": "tests/regresiones/test_regresiones.py:69"
+    }
+  },
+  "opcion": "reutilizar",
+  "elegida": "scripts/regresiones.py:54",
+  "motivo": "Invocar directamente validar_catalogo en la comprobación local antes de seleccionar regresiones.",
+  "alternativa": "Un validador independiente duplicaría el inventario existente y podría aceptar referencias obsoletas.",
+  "prueba_prevista": "Verificar catálogo correcto y rechazo de lista vacía, identificadores repetidos y métodos inexistentes.",
+  "preservar": null,
+  "consumidores": [],
+  "contraste": null
+}
