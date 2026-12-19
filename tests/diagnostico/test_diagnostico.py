@@ -166,3 +166,30 @@ class Diagnostico(unittest.TestCase):
         with patch.object(d, "git", side_effect=AssertionError("leyó el enlace")):
             with self.assertRaises(ValueError):
                 foto.leer(ACTIVO)
+
+    def test_entrega_conciliada_sin_avisos(self):
+        self.files[CONTRATO] = self.files[CONTRATO].replace("in_review", "done")
+        self.files[RUTA + "aceptacion.json"] = json.dumps(
+            dict(repo=REPO, wp=WP, pr=90, merge=BASE, decision="aceptada"))
+        r = self.informe()
+        self.assertEqual(r["avisos"], [])
+        self.assertEqual(r["decisiones"], [])
+        self.assertEqual(r["pruebas"]["resultado"], "correctas")
+
+    def test_contrato_de_otro_wp_y_revision_invalida(self):
+        self.files[CONTRATO] = self.files[CONTRATO].replace(WP, "WP-023")
+        with self.assertRaises(ValueError):
+            self.informe()
+        self.cli("--revision", "main", code=2)
+
+    def test_sin_pr_en_git_y_base_desconocida(self):
+        self.files[CONTRATO] = self.files[CONTRATO].replace("base_git: " + SHA, "")
+        with patch.object(self.foto, "referencia", return_value=None):
+            r = self.informe(None)
+        self.assertIsNone(r["referencia_git"])
+        self.assertIn("base_sin_acreditar", r["avisos"])
+        self.assertEqual(r["integracion"], "desconocida")
+
+    def test_marcadores_incoherentes(self):
+        self.files[LOG] = self.files[LOG].replace("=== COMMIT:", "=== COMMIT: invalido")
+        self.assertEqual(self.informe()["pruebas"]["resultado"], "incompletas")
