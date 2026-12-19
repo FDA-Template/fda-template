@@ -25,17 +25,25 @@ de WP-022 ni se reanuda la operación autónoma.
 | Orden | Mejora y motivo | Cómo decidir si sirve |
 |---|---|---|
 | 1 · WP-022 integrado por PR 90 | Revisar el plan antes de gastar. Identificar fase, capa, modelo y reintentos. Comparar perfiles sin afectar al ejecutor. | Un caso reproducible separa las cifras desconocidas y las simulaciones, conserva el gasto al cambiar de perfil y detecta si falta margen para revisar. |
-| 2 · WP-023 | [Diagnóstico en lectura](manual/11-diagnostico.md). Un índice reducido reúne contrato, revisión de origen, último intento, PR, resultado de pruebas, integración y aceptación. | Una sesión nueva identifica discrepancias y la decisión pendiente sin escribir ni confundir una PR integrada con aceptación del usuario. Anotar los enlaces en la ficha existente. |
-| 3 · Primera medición real | Capturar uso por llamada en el entorno autorizado, incluidos coordinación, fallos y revalidación. Señalar lagunas antes de escoger modelos por precio. | Contrastar identificadores y suma con una fuente admitida por WP. Explicar cualquier diferencia y mostrar cobertura, tiempo humano y coste por entrega aceptada. |
+| 2 · WP-023 integrado por PR 91 | [Diagnóstico en lectura](manual/11-diagnostico.md). Un índice reducido reúne contrato, revisión de origen, último intento, PR, resultado de pruebas, integración y aceptación. | Una sesión nueva identifica discrepancias y la decisión pendiente sin escribir ni confundir una PR integrada con aceptación del usuario. Anotar los enlaces en la ficha existente. |
+| 3 · WP-024 | [Captura por invocación](manual/12-captura-consumo.md) con fase, capa y modelo, incluidos coordinación, fallos y revalidación. Señalar lagunas antes de escoger modelos por precio. | Contrastar identificadores y suma con una fuente admitida por WP. Explicar cualquier diferencia y mostrar cobertura, tiempo humano y coste por entrega aceptada. |
 | 4 · Reducir correcciones | Convertir fallos conocidos en regresiones reutilizables. Ajustar profundidad al riesgo. Para interfaces, probar recarga lenta, error y recuperación, selección, caducidad y revocación durante la sesión. | Comparar tres entregas similares. Buscar mediana de hasta una corrección sin perder defectos conocidos. Registrar omisiones, no solo rapidez. Tres casos orientan, no demuestran ahorro. |
 | 5 · Selección efectiva | Ensayar perfiles por fase con un límite previo a cada llamada, reserva para la revisión, coste observado y parada ante proveedor no disponible. | En ensayo aislado, modelo y permisos coinciden con la política. Un cambio de perfil es reversible y no eleva privilegios. No cambiar runtime sin la decisión correspondiente. |
 | 6 · Aprendizaje | Evaluar una instrucción especializada con y sin ella en los mismos casos, alternando el orden y ocultando la variante al revisor. | Adoptarla por PR solo si mejora detección, tiempo o coste sin empeorar los demás criterios acordados. Vincular cada propuesta a su caso y retirar la que falle. |
 
-**Después de WP-023 sigue el punto 3.** Sobre ejecuciones autorizadas de la
-propia FDA, comprobar qué consumo puede atribuirse por llamada, fase y modelo
-y qué datos faltan. Usar casos controlados de la fábrica para los puntos 4 a 6.
-Si faltan datos reales, señalarlos y elevar la decisión, sin presentar una
-simulación como validación en producto.
+**Punto 3.** Tras la [PR 91](https://github.com/FDA-Template/fda-template/pull/91),
+el operador autorizó [WP-024](../work-packages/WP-024-captura-consumo.md). Se
+contrasta el inventario de R2 de WP-018 con su extracto histórico real. Las dos
+invocaciones suman 5,6754402 USD. La cobertura de tokens es parcial. Fase y
+capa se asignan retrospectivamente. Queda por comprobar el flujo directo en
+una ejecución nueva autorizada con salida estructurada. Esta sesión de chat
+no aporta contadores atribuibles. Ningún producto se reactiva para medirlos.
+
+**A continuación corresponde el punto 4.** Reutilizar fallos observados en la
+propia FDA, como la detección de registros incompletos, para preparar regresiones
+en casos controlados. La siguiente ejecución autorizada con telemetría podrá
+aportar el contraste en vivo. Mantener separados los ensayos y las mediciones
+reales durante los puntos 4 a 6.
 
 **Salida y vuelta al producto.** Al terminar el paréntesis, registrar el resultado
 y las limitaciones de cada punto y confirmar con el operador la vuelta al producto.

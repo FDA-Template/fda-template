@@ -16,6 +16,12 @@ que figura en el plan puede diferir del utilizado. Verificarlo en la fuente.
 Solo lectura limita acciones. La lectura de contexto y la respuesta consumen
 tokens, incluso cuando la revisión no solicita cambios.
 
+Para obtener datos automáticamente de ejecuciones con salida estructurada,
+usar el [manual 12](12-captura-consumo.md). Comparte el cálculo de precios
+lineales y las reglas de acumulación. Conserva los modelos de una llamada
+en el mismo extracto para evitar contarla dos veces. El registro v1 de
+simulación de este capítulo se mantiene independiente.
+
 ## Prueba de dos minutos
 
 Desde la raíz, con Python 3.11 y el [ejemplo ficticio](ejemplos/coste-fases.json),
