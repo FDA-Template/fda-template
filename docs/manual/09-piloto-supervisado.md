@@ -71,6 +71,15 @@ indicios en las fuentes y deja en el WP la revisión, el alcance y las referenci
 útiles o las lagunas encontradas. Un resultado vacío se limita a ese análisis.
 Los detalles del destino permanecen en su repositorio.
 
+Antes de programar, el coordinador [comprueba la reutilización](18-reutilizacion.md).
+Contrasta lo solicitado con las opciones encontradas y deja en el WP la
+decisión, su motivo, alternativa, compatibilidad y pruebas. Si se dispone del
+descubrimiento Python autorizado, preparar la consulta y revisar el plan local
+en la misma copia. Resolver las dudas con evidencia o registrar el impedimento
+y elevar las decisiones materiales. En otros casos, documentar el contraste
+manual y su cobertura. El revisor comprueba que la decisión y las pruebas
+corresponden al comportamiento real. La consulta no autoriza cambios.
+
 El planificador comprueba que el encargo está listo. El coordinador deja su
 conclusión en el WP antes de programar. Si hay incertidumbre material y el encargo
 lo cubre, una segunda opinión de planificación en lectura puede cuestionar el
@@ -205,11 +214,11 @@ contrato y presupuesto. WP-026 permite [ensayar perfiles por fase](14-seleccion-
 en la FDA con proveedores simulados, sin cambiar el ejecutor ni autorizar gasto.
 WP-027 documenta una [comparación ciega](15-aprendizaje.md) sin instalar la
 instrucción ensayada. Su fusión cerró el primer paréntesis. WP-028 cubre
-la memoria preventiva integrada por PR 96. WP-029 incorpora el descubrimiento
-local de funciones Python. El siguiente punto, comprobar la reutilización al
-planificar, queda pendiente de autorización. Tras la serie y la confirmación
-humana, recuperar el último
-compromiso del producto en su repositorio según el balance de la ruta.
+la memoria preventiva integrada por PR 96. WP-029 incorporó por PR 97 el
+descubrimiento local de funciones Python. WP-030 comprueba la decisión de
+reutilización al planificar. La detección de duplicaciones en cada cambio
+queda pendiente de autorización. Tras la serie y la confirmación humana,
+recuperar el último compromiso del producto según el balance de la ruta.
 La secuencia histórica que figura a continuación no sustituye ese compromiso.
 
 [La preparación de knowledge-base](../../evidence/WP-019/piloto-kb.md) identifica
