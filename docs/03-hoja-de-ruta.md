@@ -26,8 +26,8 @@ de WP-022 ni se reanuda la operación autónoma.
 |---|---|---|
 | 1 · WP-022 integrado por PR 90 | Revisar el plan antes de gastar. Identificar fase, capa, modelo y reintentos. Comparar perfiles sin afectar al ejecutor. | Un caso reproducible separa las cifras desconocidas y las simulaciones, conserva el gasto al cambiar de perfil y detecta si falta margen para revisar. |
 | 2 · WP-023 integrado por PR 91 | [Diagnóstico en lectura](manual/11-diagnostico.md). Un índice reducido reúne contrato, revisión de origen, último intento, PR, resultado de pruebas, integración y aceptación. | Una sesión nueva identifica discrepancias y la decisión pendiente sin escribir ni confundir una PR integrada con aceptación del usuario. Anotar los enlaces en la ficha existente. |
-| 3 · WP-024 | [Captura por invocación](manual/12-captura-consumo.md) con fase, capa y modelo, incluidos coordinación, fallos y revalidación. Señalar lagunas antes de escoger modelos por precio. | Contrastar identificadores y suma con una fuente admitida por WP. Explicar cualquier diferencia y mostrar cobertura, tiempo humano y coste por entrega aceptada. |
-| 4 · Reducir correcciones | Convertir fallos conocidos en regresiones reutilizables. Ajustar profundidad al riesgo. Para interfaces, probar recarga lenta, error y recuperación, selección, caducidad y revocación durante la sesión. | Comparar tres entregas similares. Buscar mediana de hasta una corrección sin perder defectos conocidos. Registrar omisiones, no solo rapidez. Tres casos orientan, no demuestran ahorro. |
+| 3 · WP-024 integrado por PR 92 | [Captura por invocación](manual/12-captura-consumo.md) con fase, capa y modelo, incluidos coordinación, fallos y revalidación. Señalar lagunas antes de escoger modelos por precio. | Contrastar identificadores y suma con una fuente admitida por WP. Explicar cualquier diferencia y mostrar cobertura, tiempo humano y coste por entrega aceptada. |
+| 4 · WP-025 | [Biblioteca de regresiones](manual/13-biblioteca-regresiones.md) para repetir las pruebas de fallos conocidos. Ajustar profundidad al riesgo. Para interfaces, probar recarga lenta, error y recuperación, selección, caducidad y revocación durante la sesión. | Comparar tres entregas similares. Buscar mediana de hasta una corrección sin perder defectos conocidos. Registrar omisiones, no solo rapidez. Tres casos orientan, no demuestran ahorro. |
 | 5 · Selección efectiva | Ensayar perfiles por fase con un límite previo a cada llamada, reserva para la revisión, coste observado y parada ante proveedor no disponible. | En ensayo aislado, modelo y permisos coinciden con la política. Un cambio de perfil es reversible y no eleva privilegios. No cambiar runtime sin la decisión correspondiente. |
 | 6 · Aprendizaje | Evaluar una instrucción especializada con y sin ella en los mismos casos, alternando el orden y ocultando la variante al revisor. | Adoptarla por PR solo si mejora detección, tiempo o coste sin empeorar los demás criterios acordados. Vincular cada propuesta a su caso y retirar la que falle. |
 
@@ -39,11 +39,20 @@ capa se asignan retrospectivamente. Queda por comprobar el flujo directo en
 una ejecución nueva autorizada con salida estructurada. Esta sesión de chat
 no aporta contadores atribuibles. Ningún producto se reactiva para medirlos.
 
-**A continuación corresponde el punto 4.** Reutilizar fallos observados en la
-propia FDA, como la detección de registros incompletos, para preparar regresiones
-en casos controlados. La siguiente ejecución autorizada con telemetría podrá
-aportar el contraste en vivo. Mantener separados los ensayos y las mediciones
-reales durante los puntos 4 a 6.
+**Punto 4.** Tras la [PR 92](https://github.com/FDA-Template/fda-template/pull/92),
+el operador autorizó [WP-025](../work-packages/WP-025-biblioteca-regresiones.md).
+La biblioteca reúne las pruebas de costes, diagnóstico y consumo. Los cinco
+escenarios de interfaz se comprueban con datos ficticios. Falta medir el
+resultado en tres entregas comparables. Los ciclos de WP-022, WP-023 y WP-024
+fueron 1, 2 y 1 antes de la biblioteca. Esa referencia histórica no acredita
+una reducción ni basta para asumir que las tareas eran equivalentes.
+
+**A continuación corresponde el punto 5.** Contrastar la selección de modelos
+con los perfiles y el límite de gasto en un ensayo aislado de la propia FDA.
+Incluir las regresiones de presupuesto, registros incompletos y conciliación.
+La siguiente ejecución autorizada con telemetría podrá aportar el contraste
+en vivo pendiente del punto 3. Mantener separados los ensayos y las mediciones
+reales. La selección de un caso no concede permiso para lanzar un proveedor.
 
 **Salida y vuelta al producto.** Al terminar el paréntesis, registrar el resultado
 y las limitaciones de cada punto y confirmar con el operador la vuelta al producto.

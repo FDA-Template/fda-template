@@ -102,6 +102,13 @@ la puede modificar. `ACTIVE` de `fda-template` sigue en reposo. Contrato y
 pruebas de aceptación se fijan antes de implementar, y el revisor contrasta
 contra esa versión, no contra una modificación propuesta por el autor.
 
+Antes de fijar la aceptación, consultar la [biblioteca de regresiones](13-biblioteca-regresiones.md).
+Registrar en el contrato áreas afectadas, riesgo y su motivo, identificadores y
+comandos elegidos junto con los casos propios del encargo. Conservar la revisión
+del catálogo y las expectativas. Una selección abreviada no sustituye pruebas
+obligatorias. Si se corrige un fallo, reproducirlo, comprobar que el caso lo
+detecta y repetir la selección fijada sin retirar casos para lograr un aprobado.
+
 ## 5. Ejecución, revisión y entrega
 
 | Al terminar | Quién comprueba y con qué decide |
@@ -178,8 +185,8 @@ no bloquean una entrega conforme. Alcance, coste y paradas vigentes se conservan
 alternancia durante el [paréntesis de la FDA](../03-hoja-de-ruta.md).
 Los desarrollos de producto siguen en pausa hasta terminar los seis puntos y
 confirmar la vuelta con el operador. Cada entrega necesita su propia autorización,
-contrato y presupuesto. Después de WP-023 sigue la medición del consumo de la
-propia FDA. La secuencia de producto que figura a continuación queda aplazada.
+contrato y presupuesto. Tras WP-025 corresponde probar la selección de modelos
+en la propia FDA. La secuencia de producto que figura a continuación queda aplazada.
 
 [La preparación de knowledge-base](../../evidence/WP-019/piloto-kb.md) identifica
 un defecto pequeño y criterios verificables. Tras aceptar WP-019, el siguiente
