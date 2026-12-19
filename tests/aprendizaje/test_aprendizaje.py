@@ -157,3 +157,32 @@ class Aprendizaje(unittest.TestCase):
         self.cli(bruto='{"wp":"WP-027",' + json.dumps(self.d)[1:], salida=2)
         self.cli(bruto=json.dumps(dict(self.d, version=True)), salida=2)
         self.cli(bruto=json.dumps(dict(self.d, nota="texto-privado")), salida=2)
+
+    def test_piloto_conserva_las_respuestas_y_el_paquete_entregado(self):
+        original = Path("evidence/WP-027/ensayo.json").read_text()
+        paquete = json.loads(Path("evidence/WP-027/paquete-ciego.json").read_text())
+        self.assertEqual(self.cli("cegar", bruto=original), paquete)
+        resultado = self.cli(bruto=original)
+        self.assertEqual(resultado["decision"], "datos_insuficientes")
+        self.assertEqual(resultado["ganados"], [])
+        self.assertEqual(resultado["perdidos"], [])
+        for variante in ("base", "nueva"):
+            self.assertEqual(resultado[variante], dict(detecciones=6, omisiones=0,
+                             falsas_alarmas=0, aciertos=12, ms=None, usd=None))
+
+    def test_puntuacion_parcial_no_oculta_deterioro_de_coste(self):
+        self.p[0]["ms"] = None
+        self.p[2]["usd"] = "0.04"
+        self.assertEqual(self.cli()["decision"], "retirar")
+        self.p[2]["usd"] = "0.02"
+        self.assertEqual(self.cli()["decision"], "datos_insuficientes")
+
+    def test_dictamen_exige_indices_enteros_incluso_en_posicion_uno(self):
+        self.cambiar(3, 0)
+        self.d["dictamen"][self.p[3]["codigo"]] = [True]
+        self.cli(salida=2)
+
+    def test_sin_controles_no_hay_comparacion(self):
+        for caso in self.d["lotes"][0]:
+            caso["esperado"] = "P"
+        self.cli("cegar", salida=2)
