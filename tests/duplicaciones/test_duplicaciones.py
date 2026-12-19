@@ -169,3 +169,17 @@ class Duplicaciones(unittest.TestCase):
         salida = self.cli("WP-031", DESPUES, DESPUES, "scripts")
         self.assertEqual((salida["estado"], salida["avisos"]), ("sin_avisos", []))
         self.assertEqual(salida["funciones_base"], salida["funciones_candidata"])
+
+    def test_c1_arbol_valido_pero_modulo_no_compilable(self):
+        for codigo in ('return "PRIVADO"', 'def f(x, x): return x + "PRIVADO"'):
+            for lado in ("base", "candidata"):
+                with self.subTest(codigo=codigo.split()[0], lado=lado):
+                    bien = ({"scripts/a.py": BASE}, 0)
+                    mal = ({"scripts/a.py": BASE, "scripts/b.py": codigo}, 0)
+                    fotos = [mal, bien] if lado == "base" else [bien, mal]
+                    with patch.object(dup, "fuentes", side_effect=fotos), \
+                         patch.object(sys, "stderr") as error, patch.object(sys, "stdout") as salida:
+                        self.assertEqual(dup.main(["WP-031", ANTES, DESPUES, "scripts"]), 2)
+                        salida.write.assert_not_called()
+                        self.assertNotIn("PRIVADO", str(error.write.call_args_list))
+                        self.assertNotIn("Traceback", str(error.write.call_args_list))
