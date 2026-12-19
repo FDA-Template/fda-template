@@ -133,6 +133,15 @@ class Metricas(unittest.TestCase):
             with self.subTest(cambio=cambio), self.assertRaises((ValueError, TypeError)):
                 m.informe(datos, "WP-034")
 
+    def test_no_usa_hallazgos_futuros_como_antecedentes(self):
+        self.cli(dict(self.datos, antecedentes=["WP-901-H1"]), codigo=2)
+        self.datos["referencia"][0]["causas"] = ["WP-902-H1"]
+        self.cli(self.datos, codigo=2)
+        self.datos["referencia"][0]["causas"] = ["WP-900-H1"]
+        self.cli(self.datos, codigo=2)
+        self.datos["antecedentes"] = ["WP-900-H1"]
+        self.assertEqual(self.cli(self.datos)["referencia"]["recurrentes"], 1)
+
     def test_entrada_acotada_sin_eco(self):
         for dato in (dict(self.datos, version=True), dict(self.datos, version=1.0), None, [],
                      EJEMPLO.replace(b'"version": 1', b'"version": 1, "version": 1'),
