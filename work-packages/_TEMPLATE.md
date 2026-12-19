@@ -191,6 +191,13 @@ BUENAS PRÁCTICAS
 
 ## Verificación (comandos de validación + criterios de aceptación medibles)
 
+<!-- Manual 22. Para comparar, fijar antes la referencia, perfil de riesgo
+     y alcance, ventana de observación, causas previas y oportunidades.
+     Al cerrar, documentar por WP el uso observado de cada oportunidad,
+     causas confirmadas y ciclos. Referenciar minutos humanos, tokens y
+     coste USD con su estado y fuentes. Usar null para lagunas, distinguir
+     fusión de aceptación y separar cualquier serie sintética. -->
+
 <!-- Manual 20. Si se usa la selección automática, fijar riesgo y motivo,
      revisión, rutas técnicas, fuente de entrada e ID previstos antes de
      implementar. Adaptar WP y entrada en los comandos de verificación.
