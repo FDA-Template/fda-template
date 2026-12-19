@@ -14,27 +14,37 @@ ni confundir producto entregado con autonomía o eficiencia probadas de FDA.
 
 ## Paréntesis de mejora de la FDA · 19 de diciembre de 2026
 
-Durante WP-022 se aplaza abrir desarrollo de producto. Se conserva el trabajo en
-curso en cada destino. La decisión del operador cubre [solo esta entrega](../work-packages/WP-022-coste-por-fase.md).
-La tabla ordena por utilidad y dependencia. Las filas posteriores son propuestas
-para contrastar en trabajo real, sin abrir otra cadena de WPs de plataforma.
+**Los desarrollos de producto siguen en pausa hasta terminar los seis puntos.**
+El 19 de diciembre, tras integrar la [PR 90](https://github.com/FDA-Template/fda-template/pull/90),
+el operador exceptuó la regla de alternancia de DEC-018 §6 durante este paréntesis
+y autorizó [WP-023](../work-packages/WP-023-diagnostico.md). Se conserva lo ya
+hecho en cada destino. La excepción afecta al orden. Cada entrega mantiene
+contrato, presupuesto, autoridad y revisión propios. No se amplían los permisos
+de WP-022 ni se reanuda la operación autónoma.
 
 | Orden | Mejora y motivo | Cómo decidir si sirve |
 |---|---|---|
-| 1 · WP-022 | Revisar el plan antes de gastar. Identificar fase, capa, modelo y reintentos. Comparar perfiles sin afectar al ejecutor. | Un caso reproducible separa las cifras desconocidas y las simulaciones, conserva el gasto al cambiar de perfil y detecta si falta margen para revisar. |
-| 2 · Al retomar | Reconciliar estado en lectura. Un índice reducido reúne contrato, revisión de origen, último intento, PR, resultado de pruebas, integración y aceptación. | Una sesión nueva identifica discrepancias y la decisión pendiente sin escribir ni confundir una PR integrada con aceptación del usuario. Anotar los enlaces en la ficha existente. |
+| 1 · WP-022 integrado por PR 90 | Revisar el plan antes de gastar. Identificar fase, capa, modelo y reintentos. Comparar perfiles sin afectar al ejecutor. | Un caso reproducible separa las cifras desconocidas y las simulaciones, conserva el gasto al cambiar de perfil y detecta si falta margen para revisar. |
+| 2 · WP-023 | [Diagnóstico en lectura](manual/11-diagnostico.md). Un índice reducido reúne contrato, revisión de origen, último intento, PR, resultado de pruebas, integración y aceptación. | Una sesión nueva identifica discrepancias y la decisión pendiente sin escribir ni confundir una PR integrada con aceptación del usuario. Anotar los enlaces en la ficha existente. |
 | 3 · Primera medición real | Capturar uso por llamada en el entorno autorizado, incluidos coordinación, fallos y revalidación. Señalar lagunas antes de escoger modelos por precio. | Contrastar identificadores y suma con una fuente admitida por WP. Explicar cualquier diferencia y mostrar cobertura, tiempo humano y coste por entrega aceptada. |
 | 4 · Reducir correcciones | Convertir fallos conocidos en regresiones reutilizables. Ajustar profundidad al riesgo. Para interfaces, probar recarga lenta, error y recuperación, selección, caducidad y revocación durante la sesión. | Comparar tres entregas similares. Buscar mediana de hasta una corrección sin perder defectos conocidos. Registrar omisiones, no solo rapidez. Tres casos orientan, no demuestran ahorro. |
 | 5 · Selección efectiva | Ensayar perfiles por fase con un límite previo a cada llamada, reserva para la revisión, coste observado y parada ante proveedor no disponible. | En ensayo aislado, modelo y permisos coinciden con la política. Un cambio de perfil es reversible y no eleva privilegios. No cambiar runtime sin la decisión correspondiente. |
 | 6 · Aprendizaje | Evaluar una instrucción especializada con y sin ella en los mismos casos, alternando el orden y ocultando la variante al revisor. | Adoptarla por PR solo si mejora detección, tiempo o coste sin empeorar los demás criterios acordados. Vincular cada propuesta a su caso y retirar la que falle. |
 
-**Salida y vuelta al producto.** Tras la decisión humana sobre la PR de WP-022,
-retomar el contrato y el último compromiso del destino, comprobar en lectura
+**Después de WP-023 sigue el punto 3.** Sobre ejecuciones autorizadas de la
+propia FDA, comprobar qué consumo puede atribuirse por llamada, fase y modelo
+y qué datos faltan. Usar casos controlados de la fábrica para los puntos 4 a 6.
+Si faltan datos reales, señalarlos y elevar la decisión, sin presentar una
+simulación como validación en producto.
+
+**Salida y vuelta al producto.** Al terminar el paréntesis, registrar el resultado
+y las limitaciones de cada punto y confirmar con el operador la vuelta al producto.
+Entonces retomar el contrato y el último compromiso del destino, comprobar en lectura
 qué está integrado y resolver primero la prueba de utilidad pendiente con la
 persona usuaria. Preservar el conjunto de referencia, alternar el orden de las
 dos formas de consulta y registrar tiempo, omisiones, correcciones y pasos
 extra. Decidir el cambio mínimo con esos resultados. Mantener los datos del
-producto en su repositorio. La autorización de WP-022 acaba en su PR.
+producto en su repositorio.
 
 Se adopta la ficha única de IA-lab, la revisión proporcional y comparación de
 RSC y la separación de pruebas automáticas, juicio técnico y decisión humana
@@ -138,7 +148,7 @@ automáticamente. A los diez días laborables realizar el balance aunque no haya
 entregas, contando también los bloqueos. Son puntos de decisión, no promesas de
 plazo ni autorizaciones por silencio. No se programa una automatización aquí.
 
-Como límite inicial de prioridad, no abrir dos WPs consecutivos sobre la FDA
+Fuera del paréntesis acotado al inicio, no abrir dos WPs consecutivos sobre la FDA
 sin una entrega externa entre ellos. Una necesidad de seguridad puede justificar
 una excepción concreta registrada, con trabajo mínimo y criterio de salida.
 

@@ -24,6 +24,12 @@ Ejemplo de petición, no autorización ya concedida: «Quiero descargar las
 oportunidades pendientes para revisarlas en Excel. Examina lo existente,
 propón el cambio más pequeño que resuelva esto y cómo comprobaremos el resultado».
 
+Al retomar un encargo, [contrastar en lectura](11-diagnostico.md) la revisión
+de origen, el contrato, el último intento, la PR y la aceptación. Comunicar
+al operador la discrepancia y la decisión pendiente. Enlazar la evidencia en
+la ficha existente cuando el contrato lo permita. Un aviso por sí solo no
+autoriza cambios de estado ni una nueva ejecución.
+
 ## 2. Decidir una solución proporcionada
 
 Primero reutilizar la arquitectura adecuada existente. Si hace falta una
@@ -160,6 +166,13 @@ La revisión independiente puede señalar una desconexión; preferencias lateral
 no bloquean una entrega conforme. Alcance, coste y paradas vigentes se conservan.
 
 ## 7. Primera candidata y siguiente paso
+
+**Prioridad vigente desde el 19-12-2026.** El operador exceptuó la regla de
+alternancia durante el [paréntesis de la FDA](../03-hoja-de-ruta.md).
+Los desarrollos de producto siguen en pausa hasta terminar los seis puntos y
+confirmar la vuelta con el operador. Cada entrega necesita su propia autorización,
+contrato y presupuesto. Después de WP-023 sigue la medición del consumo de la
+propia FDA. La secuencia de producto que figura a continuación queda aplazada.
 
 [La preparación de knowledge-base](../../evidence/WP-019/piloto-kb.md) identifica
 un defecto pequeño y criterios verificables. Tras aceptar WP-019, el siguiente
