@@ -111,7 +111,8 @@ def pruebas(foto, carpeta, texto, avisar):
     if historial in foto.archivos:
         for fila in foto.leer(historial).splitlines():
             interior = fila.strip().removeprefix("|").removesuffix("|").strip()
-            if "|" in interior and re.match(r"C[0-9]", interior):
+            # Una fila truncada puede perder todas sus barras al normalizarla.
+            if re.match(r"C[0-9]", interior) and ("|" in fila or re.fullmatch(r"C[0-9]+", interior)):
                 columnas = [x.strip() for x in interior.split("|")]
                 exigir(len(columnas) >= 5 and re.fullmatch(r"C[1-9][0-9]*", columnas[0]))
                 n = int(columnas[0][1:])

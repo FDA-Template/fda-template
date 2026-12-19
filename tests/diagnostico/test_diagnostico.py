@@ -217,3 +217,11 @@ class Diagnostico(unittest.TestCase):
                         capture_output=True, timeout=15, check=False)
                     self.assertEqual(proc.returncode, 2)
                     self.assertEqual(proc.stdout, b"")
+
+    def test_c2_truncado_rechaza_el_informe_aunque_c1_sea_correcto(self):
+        self.files[RUTA + "verificacion-C1.log"] = self.files[LOG]
+        self.assertEqual(self.informe()["pruebas"]["resultado"], "correctas")
+        for fila in ("| C2 |", "| C2", "C2 |", "C2", "| C2 | dato |", "C2 | dato | H1 | fecha"):
+            self.files[RUTA + "ciclos.md"] = fila
+            with self.subTest(fila=fila), self.assertRaises(ValueError):
+                self.informe()
