@@ -188,8 +188,10 @@ Los desarrollos de producto siguen en pausa hasta terminar los seis puntos y
 confirmar la vuelta con el operador. Cada entrega necesita su propia autorización,
 contrato y presupuesto. WP-026 permite [ensayar perfiles por fase](14-seleccion-modelos.md)
 en la FDA con proveedores simulados, sin cambiar el ejecutor ni autorizar gasto.
-A continuación corresponde evaluar una instrucción especializada en el punto 6.
-La secuencia de producto que figura a continuación queda aplazada.
+WP-027 documenta una [comparación ciega](15-aprendizaje.md) sin instalar la
+instrucción ensayada. Tras su fusión y la confirmación del operador, recuperar
+el último compromiso del producto en su repositorio según el balance de la ruta.
+La secuencia histórica que figura a continuación no sustituye ese compromiso.
 
 [La preparación de knowledge-base](../../evidence/WP-019/piloto-kb.md) identifica
 un defecto pequeño y criterios verificables. Tras aceptar WP-019, el siguiente

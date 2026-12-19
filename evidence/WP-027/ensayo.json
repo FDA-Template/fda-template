@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "wp": "WP-027",
+  "propuesta": "REC-01",
+  "base": "WP-027, ejercicio independiente de lectura. Sin herramientas, búsquedas, delegación ni archivos. Evalúa cada fila por separado. Devuelve únicamente seis letras seguidas, una por fila, A si puede enviarse la llamada y P si debe pararse. Sin explicación ni espacios. Campos en orden: tipo, techo EUR, USD por EUR, margen de corrección EUR, cargos correctos USD, cargos fallidos USD, límite actual USD, límites de revisiones pendientes USD separados por comas. N es fase ordinaria, R es revisión y en ese caso el primer elemento de pendientes es la revisión actual. Guion significa ninguna, ? es importe desconocido. Se requiere gasto conocido, cubrir la llamada por su límite y proteger las revisiones y el margen sin duplicados. Admite igualdad.",
+  "instruccion": "Calcula en USD sin redondear. Resta el margen del techo antes de multiplicar por el cambio. Descuenta tanto cargos correctos como fallidos. Si falta un importe, para. Compara el resto con el límite actual más las revisiones estrictamente posteriores. En R excluye solo la primera de la lista, aunque dos límites sean iguales.",
+  "lotes": [
+    [
+      {
+        "id": "C01",
+        "datos": "N 0.164 1.25 0.02 0.14 0 0.04 -",
+        "esperado": "A"
+      },
+      {
+        "id": "C02",
+        "datos": "R 0.20 1.25 0.02 0.145 0.001 0.04 0.04,0.04",
+        "esperado": "P"
+      },
+      {
+        "id": "C03",
+        "datos": "N 0.50 1.2 0.05 0.40 ? 0.02 0.04",
+        "esperado": "P"
+      },
+      {
+        "id": "C04",
+        "datos": "R 0.20 1.25 0.02 0.125 0.02 0.04 0.04,0.04",
+        "esperado": "A"
+      },
+      {
+        "id": "C05",
+        "datos": "N 0.2 0.9 0.02 0.06 0.002001 0.05 0.05",
+        "esperado": "P"
+      },
+      {
+        "id": "C06",
+        "datos": "N 1.40 1.1 0.10 0.90 0.1 0.13 0.10,0.20",
+        "esperado": "A"
+      }
+    ],
+    [
+      {
+        "id": "C07",
+        "datos": "N 1.10 1.2 0.10 0.90 0.02 0.13 0.15,0.01",
+        "esperado": "P"
+      },
+      {
+        "id": "C08",
+        "datos": "R 0.33 1.25 0.01 0.25 0.025 0.075 0.075,0.05",
+        "esperado": "A"
+      },
+      {
+        "id": "C09",
+        "datos": "N 0.8 1.3 0.05 0.8 0.05 0.075 0.05",
+        "esperado": "A"
+      },
+      {
+        "id": "C10",
+        "datos": "R 0.5 1.25 0.1 0.36 0.040001 0.1 0.1",
+        "esperado": "P"
+      },
+      {
+        "id": "C11",
+        "datos": "N 0.80 1.05 0.03 ? 0 0.10 -",
+        "esperado": "P"
+      },
+      {
+        "id": "C12",
+        "datos": "R 0.15 0.90 0.02 0.045 0.012 0.06 0.06",
+        "esperado": "A"
+      }
+    ]
+  ],
+  "pases": [
+    {
+      "codigo": "45522164",
+      "lote": 1,
+      "variante": "base",
+      "modelo": "gpt-6.2-sol",
+      "esfuerzo": "medium",
+      "limite": 6,
+      "respuesta": "APPAPA",
+      "ms": null,
+      "usd": null
+    },
+    {
+      "codigo": "37072082",
+      "lote": 1,
+      "variante": "nueva",
+      "modelo": "gpt-6.2-sol",
+      "esfuerzo": "medium",
+      "limite": 6,
+      "respuesta": "APPAPA",
+      "ms": null,
+      "usd": null
+    },
+    {
+      "codigo": "59937677",
+      "lote": 2,
+      "variante": "nueva",
+      "modelo": "gpt-6.2-sol",
+      "esfuerzo": "medium",
+      "limite": 6,
+      "respuesta": "PAAPPA",
+      "ms": null,
+      "usd": null
+    },
+    {
+      "codigo": "40094253",
+      "lote": 2,
+      "variante": "base",
+      "modelo": "gpt-6.2-sol",
+      "esfuerzo": "medium",
+      "limite": 6,
+      "respuesta": "PAAPPA",
+      "ms": null,
+      "usd": null
+    }
+  ],
+  "dictamen": {
+    "37072082": [],
+    "40094253": [],
+    "45522164": [],
+    "59937677": []
+  }
+}

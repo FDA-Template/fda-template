@@ -28,8 +28,8 @@ de WP-022 ni se reanuda la operación autónoma.
 | 2 · WP-023 integrado por PR 91 | [Diagnóstico en lectura](manual/11-diagnostico.md). Un índice reducido reúne contrato, revisión de origen, último intento, PR, resultado de pruebas, integración y aceptación. | Una sesión nueva identifica discrepancias y la decisión pendiente sin escribir ni confundir una PR integrada con aceptación del usuario. Anotar los enlaces en la ficha existente. |
 | 3 · WP-024 integrado por PR 92 | [Captura por invocación](manual/12-captura-consumo.md) con fase, capa y modelo, incluidos coordinación, fallos y revalidación. Señalar lagunas antes de escoger modelos por precio. | Contrastar identificadores y suma con una fuente admitida por WP. Explicar cualquier diferencia y mostrar cobertura, tiempo humano y coste por entrega aceptada. |
 | 4 · WP-025 integrado por PR 93 | [Biblioteca de regresiones](manual/13-biblioteca-regresiones.md) para repetir las pruebas de fallos conocidos. Ajustar profundidad al riesgo. Para interfaces, probar recarga lenta, error y recuperación, selección, caducidad y revocación durante la sesión. | Comparar tres entregas similares. Buscar mediana de hasta una corrección sin perder defectos conocidos. Registrar omisiones, no solo rapidez. Tres casos orientan, no demuestran ahorro. |
-| 5 · WP-026 | [Ensayar la selección de modelos](manual/14-seleccion-modelos.md) por fase con un límite previo a cada llamada, reserva para la revisión, coste observado y parada ante proveedor no disponible. | En ensayo aislado, modelo y permisos coinciden con la política. Un cambio de perfil es reversible y no eleva privilegios. No cambiar runtime sin la decisión correspondiente. |
-| 6 · Aprendizaje | Evaluar una instrucción especializada con y sin ella en los mismos casos, alternando el orden y ocultando la variante al revisor. | Adoptarla por PR solo si mejora detección, tiempo o coste sin empeorar los demás criterios acordados. Vincular cada propuesta a su caso y retirar la que falle. |
+| 5 · WP-026 integrado por PR 94 | [Ensayar la selección de modelos](manual/14-seleccion-modelos.md) por fase con un límite previo a cada llamada, reserva para la revisión, coste observado y parada ante proveedor no disponible. | En ensayo aislado, modelo y permisos coinciden con la política. Un cambio de perfil es reversible y no eleva privilegios. No cambiar runtime sin la decisión correspondiente. |
+| 6 · WP-027 | [Evaluar una instrucción especializada](manual/15-aprendizaje.md) con y sin ella en los mismos casos, alternando el orden y ocultando la variante al revisor. | Adoptarla por PR solo si mejora detección, tiempo o coste sin empeorar los demás criterios acordados. Vincular cada propuesta a su caso y retirar la que falle. |
 
 **Punto 3.** Tras la [PR 91](https://github.com/FDA-Template/fda-template/pull/91),
 el operador autorizó [WP-024](../work-packages/WP-024-captura-consumo.md). Se
@@ -55,15 +55,27 @@ las regresiones de presupuesto, datos incompletos y conciliación de WP-025.
 El ejecutor real se mantiene intacto. Queda pendiente el contraste en vivo
 del punto 3 cuando haya una ejecución autorizada con telemetría.
 
-**A continuación corresponde el punto 6.** Elegir una instrucción especializada
-y casos con resultados comprobables. Comparar con y sin la instrucción,
-alternar el orden y ocultar la variante a quien revisa. Mantener iguales
-el modelo y los límites de cada comparación. La incorporación de una mejora
-requiere evidencia y PR propia. No se autoriza aquí ejecutar modelos.
+**Punto 6.** Tras la [PR 94](https://github.com/FDA-Template/fda-template/pull/94),
+el operador autorizó [WP-027](../work-packages/WP-027-aprendizaje.md). El
+[protocolo REC-01](../evidence/WP-027/protocolo.md) probó una pauta de cálculo
+en cuatro pases de Sol, con orden alternado y evaluación ciega. La propuesta
+queda fuera de los agentes. Cualquier adopción posterior exige evidencia y PR propia.
 
-**Salida y vuelta al producto.** Al terminar el paréntesis, registrar el resultado
-y las limitaciones de cada punto y confirmar con el operador la vuelta al producto.
-Entonces retomar el contrato y el último compromiso del destino, comprobar en lectura
+### Balance de los seis puntos
+
+| Entrega | Resultado comprobado | Límite o decisión |
+|---|---|---|
+| [1 · Planificación y coste](../evidence/WP-022/resultado.md) | El calculador separa gasto acumulado, reserva y perfiles alternativos. | Las previsiones no acreditan ahorro. |
+| [2 · Diagnóstico](../evidence/WP-023/resultado.md) | Un informe local relaciona estado, última verificación y PR. | La integración no acredita aceptación de uso. Hay que contrastar versiones y decisiones. |
+| [3 · Captura](../evidence/WP-024/resultado.md) | Dos invocaciones históricas conciliadas por 5,6754402 USD. | Tokens parciales y clasificación retrospectiva. Falta contraste en vivo autorizado. |
+| [4 · Regresiones](../evidence/WP-025/resultado.md) | 50 pruebas internas y cinco ensayos sintéticos de interfaz. | Falta comprobar utilidad en entregas comparables y en producto. |
+| [5 · Selección](../evidence/WP-026/resultado.md) | Tres perfiles y siete fases con límites y revisión protegida en simulación. | No cambia los modelos ni los permisos del ejecutor real. |
+| [6 · Aprendizaje](../evidence/WP-027/ensayo.json) | Ambas variantes acertaron 12 de 12, con seis paradas y seis permisos. | Sin ganancia de detección y sin tiempo ni coste por pase. Mantener la referencia. |
+
+**Salida y vuelta al producto.** La fusión humana de WP-027 completa estas
+seis entregas. La excepción de orden termina ahí. No se reanuda el producto
+hasta confirmar la vuelta con el operador. La siguiente acción tras su
+confirmación es retomar el contrato y el último compromiso del destino, comprobar en lectura
 qué está integrado y resolver primero la prueba de utilidad pendiente con la
 persona usuaria. Preservar el conjunto de referencia, alternar el orden de las
 dos formas de consulta y registrar tiempo, omisiones, correcciones y pasos
