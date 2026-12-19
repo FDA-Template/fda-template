@@ -70,6 +70,7 @@ práctica obligatoria; no demuestra una barrera automática de integración.
 | [09 — Piloto supervisado](09-piloto-supervisado.md) | Para la primera entrega externa y su evaluación bajo DEC-018 |
 | [10 — Coste por fase](10-coste-por-fase.md) | Para contrastar modelos, tokens, importes y margen antes de continuar |
 | [11 — Diagnóstico de una entrega](11-diagnostico.md) | Al abrir o retomar un WP y antes de comunicar su cierre |
+| [12 — Captura automática de consumo](12-captura-consumo.md) | Al preparar cada invocación y al conciliar el consumo por WP |
 
 ## Documentos fundacionales
 

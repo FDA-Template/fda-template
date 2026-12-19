@@ -1,0 +1,13 @@
+C1 antes de la corrección. Pruebas añadidas a 533c484.
+Resumen de casos fallidos. Se omiten cuerpos sintéticos y aserciones con identificadores de prueba.
+python3 -I -B -m unittest discover -s tests/finops -v -k test_c1_
+FAIL: test_c1_hilo_no_es_modelo_codex (test_captura_uso.Captura.test_c1_hilo_no_es_modelo_codex)
+FAIL: test_c1_metadatos_claude_incompletos (test_captura_uso.Captura.test_c1_metadatos_claude_incompletos) (campo='num_turns')
+FAIL: test_c1_metadatos_claude_incompletos (test_captura_uso.Captura.test_c1_metadatos_claude_incompletos) (campo='duration_ms')
+FAIL: test_c1_precio_desconocido_negativo (test_captura_uso.Captura.test_c1_precio_desconocido_negativo)
+FAIL: test_c1_sesion_no_es_etiqueta (test_captura_uso.Captura.test_c1_sesion_no_es_etiqueta)
+FAIL: test_c1_sesion_no_es_modelo_claude (test_captura_uso.Captura.test_c1_sesion_no_es_modelo_claude)
+FAIL: test_c1_unicode_en_jsonl (test_captura_uso.Captura.test_c1_unicode_en_jsonl)
+Ran 6 tests in 0.773s
+FAILED (failures=7)
+EXIT 1

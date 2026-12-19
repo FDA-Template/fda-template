@@ -80,6 +80,13 @@ class Cuenta:
                     eur_total=texto(self.usd / tipo) if tipo and completo else None)
 
 
+def cotizar(volumen, precios):
+    """USD para una carga con tarifa lineal de contexto corto."""
+    if precios is None or volumen is None or sum(volumen[:2]) > 272_000:
+        return None
+    return sum(n * p for n, p in zip(volumen, precios)) / 1_000_000
+
+
 def simular(eventos, perfil, tarifas):
     """Repetir todo el volumen con un único modelo por fase y tarifas lineales."""
     if not eventos:
@@ -87,10 +94,11 @@ def simular(eventos, perfil, tarifas):
     suma = Decimal(0)
     for fase, volumen in eventos:
         precios = tarifas.get(perfil.get(fase))
-        if precios is None or volumen is None or sum(volumen[:2]) > 272_000:
+        coste = cotizar(volumen, precios)
+        if coste is None:
             return None
-        suma += sum(n * p for n, p in zip(volumen, precios))
-    return texto(suma / 1_000_000)
+        suma += coste
+    return texto(suma)
 
 
 def informe(datos, wp, seleccionado):

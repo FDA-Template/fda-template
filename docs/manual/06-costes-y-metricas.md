@@ -35,6 +35,13 @@ la [autorización puntual](../../work-packages/WP-022-coste-por-fase.md) permite
 verificación técnica y PR con cuota desconocida y sin gasto adicional. No se
 declara cierre económico ni se traslada la excepción al siguiente encargo.
 
+Cuando el ejecutor emita datos estructurados, usar la [captura por invocación](12-captura-consumo.md).
+Verificar que el importe pertenece exclusivamente a la llamada antes de sumarlo.
+Los resultados acumulados de una sesión reanudada quedan fuera de esta vía.
+El resumen ayuda a conciliar el inventario, sin sustituir el registro normativo
+ni habilitar nuevas fuentes. El [encargo de WP-024](../../work-packages/WP-024-captura-consumo.md)
+acepta cuota desconocida de sesión para verificación técnica y PR de esa instancia.
+
 ## Registrar el coste de un WP
 
 Dos normas vinculantes gobiernan este apartado y mandan sobre este capítulo si alguna vez divergen:

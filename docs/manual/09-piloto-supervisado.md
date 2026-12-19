@@ -141,6 +141,13 @@ por completado por el anterior.
 
 ## 6. Medición y aprendizaje
 
+Antes de lanzar una ejecución, registrar el ID previsto con fase, capa, ciclo y
+modelo. Con salida compatible, preparar la [captura local](12-captura-consumo.md)
+en la misma ejecución, incluso cuando falle. Revisar la cobertura al cambiar
+de fase, antes de reintentar y al cerrar. Una discrepancia o un coste ausente
+requiere contrastar la fuente antes de autorizar gasto. Si se desconoce el
+tiempo humano o la aceptación, conservar esa incertidumbre.
+
 Una ficha por entrega: estado, resultado observable, tiempo transcurrido,
 minutos humanos, fuentes de coste de autor/revisor, intentos fallidos,
 correcciones, defectos e incidentes. Factura adicional, cuota de suscripción y
