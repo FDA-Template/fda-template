@@ -1,6 +1,6 @@
 # WP-032 — Incorporación y selección automática de regresiones
 
-estado: ready
+estado: in_progress
 prioridad: P0
 agente_responsable: Codex por delegación puntual del operador
 agente_revisor: GPT-6.3 Astra high, contexto nuevo, solo lectura y lente de seguridad

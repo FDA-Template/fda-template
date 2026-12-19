@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "wp": "WP-032",
+  "riesgo": "bajo",
+  "cambios": ["scripts/duplicaciones.py"]
+}
