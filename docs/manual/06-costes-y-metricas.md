@@ -241,6 +241,14 @@ El artefacto **no lleva su propio SHA-256**: lo registra `cost.md`, junto con la
 
 Conservar el crudo fuera del repositorio es **opcional**. No es estado operativo obligatorio y no es fuente de verdad: la fuente de verdad es el artefacto saneado versionado.
 
+## Comparar entregas
+
+El [informe del manual 22](22-metricas.md) calcula diferencias por entrega
+aceptada y la cobertura de minutos humanos, tokens y coste de IA en USD.
+Conserva las fuentes y la conversión normativa a EUR en cada expediente.
+Una estimación no se suma a un total medido. El informe no sustituye el
+registro de coste, la aprobación económica ni el inventario semanal.
+
 ## Las cuatro métricas que miras
 
 | Métrica | Cómo se calcula | Qué te dice |

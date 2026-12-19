@@ -80,6 +80,7 @@ práctica obligatoria; no demuestra una barrera automática de integración.
 | [19 — Duplicaciones por cambio](19-duplicaciones.md) | En cada verificación de una candidata Python y después de corregirla |
 | [20 — Regresiones automáticas](20-regresiones-automaticas.md) | Al seleccionar por cambio y riesgo o incorporar pruebas de fallos corregidos |
 | [21 — Transferencia de aprendizajes](21-transferencia.md) | Al evaluar si una lección puede aplicarse de forma segura en otro proyecto |
+| [22 — Recurrencia, reutilización y ahorro](22-metricas.md) | Al fijar una referencia y comparar resultados y consumo de entregas semejantes |
 
 ## Documentos fundacionales
 

@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "wp": "WP-034",
+  "antecedentes": [
+    "ERR-001"
+  ],
+  "referencia": [
+    {
+      "wp": "WP-901",
+      "origen": "sintetico",
+      "familia": "cli_python",
+      "alcance": "una_herramienta",
+      "riesgo": "alto",
+      "estado": "aceptado",
+      "ciclos": 1,
+      "causas": [
+        "ERR-001",
+        "ERR-002"
+      ],
+      "oportunidades": {
+        "OP-001": true,
+        "OP-002": false
+      },
+      "minutos": 50,
+      "tokens": 900,
+      "usd": "4",
+      "estado_coste": "medido"
+    },
+    {
+      "wp": "WP-902",
+      "origen": "sintetico",
+      "familia": "cli_python",
+      "alcance": "una_herramienta",
+      "riesgo": "alto",
+      "estado": "aceptado",
+      "ciclos": 1,
+      "causas": [
+        "ERR-003"
+      ],
+      "oportunidades": {
+        "OP-001": true,
+        "OP-002": true
+      },
+      "minutos": 40,
+      "tokens": 800,
+      "usd": "5",
+      "estado_coste": "medido"
+    },
+    {
+      "wp": "WP-903",
+      "origen": "sintetico",
+      "familia": "cli_python",
+      "alcance": "una_herramienta",
+      "riesgo": "alto",
+      "estado": "revertido",
+      "ciclos": 0,
+      "causas": [],
+      "oportunidades": {
+        "OP-001": true
+      },
+      "minutos": 30,
+      "tokens": 300,
+      "usd": "1",
+      "estado_coste": "medido"
+    }
+  ],
+  "actual": [
+    {
+      "wp": "WP-904",
+      "origen": "sintetico",
+      "familia": "cli_python",
+      "alcance": "una_herramienta",
+      "riesgo": "alto",
+      "estado": "aceptado",
+      "ciclos": 1,
+      "causas": [
+        "ERR-002"
+      ],
+      "oportunidades": {
+        "OP-001": true,
+        "OP-002": true
+      },
+      "minutos": 50,
+      "tokens": 1200,
+      "usd": "6",
+      "estado_coste": "medido"
+    },
+    {
+      "wp": "WP-905",
+      "origen": "sintetico",
+      "familia": "cli_python",
+      "alcance": "una_herramienta",
+      "riesgo": "alto",
+      "estado": "aceptado",
+      "ciclos": 0,
+      "causas": [],
+      "oportunidades": {
+        "OP-001": true,
+        "OP-002": true
+      },
+      "minutos": 40,
+      "tokens": 1000,
+      "usd": "4",
+      "estado_coste": "medido"
+    }
+  ]
+}

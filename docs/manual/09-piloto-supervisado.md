@@ -170,6 +170,12 @@ y comprueba los resultados omitidos. Un aviso no veta la fusión, ni autoriza
 refactorizar fuera de alcance. Un fallo de análisis no cuenta como revisión
 correcta. En otros lenguajes registrar la cobertura manual.
 
+Para [comparar entregas](22-metricas.md), fijar antes del trabajo la
+referencia, el perfil, las oportunidades y el periodo de observación.
+En el cierre contrastar el uso real, las causas de defectos y las medidas
+con sus fuentes. Separar la fusión técnica de la aceptación de uso.
+Registrar las lagunas incluso cuando todas las pruebas hayan pasado.
+
 Al pasar de fase, anotar resultado, referencia de prueba y [consumo acumulado](10-coste-por-fase.md)
 en la evidencia del WP. Aprovechar primero pruebas automáticas. Un paso mecánico
 no requiere otra llamada al modelo. Si falta evidencia, no darlo por verificado.
@@ -244,9 +250,10 @@ la memoria preventiva integrada por PR 96. WP-029 incorporó por PR 97 el
 descubrimiento local de funciones Python. WP-030 incorporó por PR 98 la
 comprobación de reutilización al planificar. WP-031 incorporó los avisos de
 duplicación por candidata en PR 99. WP-032 incorporó la selección automática
-de regresiones en PR 100. WP-033 ensaya la transferencia de una lección entre
-contextos aislados. El punto 7, medición de recurrencia, reutilización y ahorro,
-queda pendiente de autorización. Tras la serie y la confirmación humana,
+de regresiones en PR 100. WP-033 incorporó por PR 101 el ensayo de transferencia
+entre contextos aislados. WP-034 mide recurrencia, reutilización y consumo,
+con el balance de la serie en la hoja de ruta. Tras la fusión humana del
+punto 7 y la confirmación expresa de vuelta a producto,
 recuperar el último compromiso del producto según el balance de la ruta.
 La secuencia histórica que figura a continuación no sustituye ese compromiso.
 

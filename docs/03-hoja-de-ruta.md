@@ -28,7 +28,9 @@ de [WP-028](../work-packages/WP-028-memoria-errores.md), el operador autorizó
 [PR 99](https://github.com/FDA-Template/fda-template/pull/99) autorizó
 [WP-032](../work-packages/WP-032-regresiones-automaticas.md). Tras integrar la
 [PR 100](https://github.com/FDA-Template/fda-template/pull/100) autorizó
-[WP-033](../work-packages/WP-033-transferencia.md). Cada entrega requiere
+[WP-033](../work-packages/WP-033-transferencia.md). Tras integrar la
+[PR 101](https://github.com/FDA-Template/fda-template/pull/101) autorizó
+[WP-034](../work-packages/WP-034-metricas.md). Cada entrega requiere
 su propia autorización, contrato, presupuesto y revisión.
 
 | Orden y valor | Resultado buscado | Cómo comprobarlo |
@@ -38,8 +40,8 @@ su propia autorización, contrato, presupuesto y revisión.
 | 3 · Muy alto · WP-030 integrado por PR 98 | [Comprobar la reutilización al planificar](manual/18-reutilizacion.md). Contrastar el plan con las candidatas y sus pruebas. | El WP justifica reutilizar, ampliar, extraer un componente o crear. Comparar contratos, por ejemplo el tratamiento de listas vacías y los redondeos. |
 | 4 · Alto · WP-031 integrado por PR 99 | [Detectar duplicaciones](manual/19-duplicaciones.md) al verificar cada candidata Python y sus correcciones. | Probar copias exactas, variantes renombradas y similitudes legítimas. Medir falsas alarmas antes de bloquear cambios. |
 | 5 · Alto · WP-032 integrado por PR 100 | [Incorporar y seleccionar automáticamente regresiones](manual/20-regresiones-automaticas.md) sobre la [biblioteca existente](manual/13-biblioteca-regresiones.md). | Un fallo corregido aporta una prueba que falla antes y pasa después. Otro cambio afín la selecciona y comunica toda omisión. |
-| 6 · Alto · WP-033 | [Transferir entre proyectos solo aprendizajes generalizables](manual/21-transferencia.md). | Probar con dos contextos aislados. Extraer un ejemplo sintético sin datos privados, revisar su procedencia y exigir autorización y PR de adopción en destino. |
-| 7 · Medio-alto · Siguiente | Medir recurrencia, reutilización y ahorro. | Comparar entregas semejantes con una referencia previa. Contar errores que vuelven, oportunidades y reutilizaciones, tiempo humano, tokens y coste. Declarar lagunas y evitar atribuir ahorros sin contraste. |
+| 6 · Alto · WP-033 integrado por PR 101 | [Transferir entre proyectos solo aprendizajes generalizables](manual/21-transferencia.md). | Probar con dos contextos aislados. Extraer un ejemplo sintético sin datos privados, revisar su procedencia y exigir autorización y PR de adopción en destino. |
+| 7 · Medio-alto · WP-034 | [Medir recurrencia, reutilización y ahorro](manual/22-metricas.md). | Comparar entregas semejantes con una referencia previa. Contar errores que vuelven, oportunidades y reutilizaciones, tiempo humano, tokens y coste. Declarar lagunas y evitar atribuir ahorros sin contraste. |
 
 **Alcance del punto 2.** En el [ejemplo de la media](manual/ejemplos/descubrimiento.json)
 la función `centro` divide la suma por la longitud de la misma serie. El
@@ -78,6 +80,25 @@ la referencia pública, la regla y dos entradas de prueba. Se comprueba
 que el destino exige claves únicas y que la autorización y la PR simuladas
 corresponden al mismo cambio. Toda adopción real queda pendiente de un
 encargo propio en destino. No se conectan repositorios.
+
+### Balance de los siete puntos
+
+| Entrega | Resultado técnico | Qué falta contrastar |
+|---|---|---|
+| [1 · Memoria](../evidence/WP-028/resultado.md) | Siete antecedentes revisados. | Medir en uso los fallos que se escapan de las señales. |
+| [2 · Descubrimiento](../evidence/WP-029/resultado.md) | El ejemplo de la media identifica una función y sus usos. | La búsqueda estática en Python puede omitir usos dinámicos. |
+| [3 · Reutilización](../evidence/WP-030/resultado.md) | El plan contrasta opciones, contratos y pruebas. | Confirmar cada uso en el código final. |
+| [4 · Duplicaciones](../evidence/WP-031/resultado.md) | Seis de siete copias detectadas y una falsa alarma en ocho casos legítimos. | Mantener avisos consultivos y ampliar la muestra. |
+| [5 · Regresiones](../evidence/WP-032/resultado.md) | 53 casos internos y selección por impacto. | Revisar fuentes nuevas y rutas sin regla. Las cinco de interfaz van aparte. |
+| [6 · Transferencia](../evidence/WP-033/resultado.md) | Una lección pública reproducida entre dos procesos aislados. | Ensayo local. No hay adopción en producto. |
+| [7 · Medición](../evidence/WP-034/fuentes.md) | Dos grupos de tres WP, tres causas sin repetición registrada y nueve reutilizaciones en diez oportunidades acotadas. | Sin medidas de minutos humanos, tokens o USD atribuibles. No se acredita ahorro. |
+
+La referencia WP-028 a WP-030 tuvo cinco reutilizaciones de cinco y una
+corrección. WP-031 a WP-033 tuvo cuatro de cinco y una corrección. La
+diferencia corresponde a una lectura de JSON en WP-032. Revisar la
+compatibilidad de errores y dependencias antes de proponer una extracción.
+Los grupos son pequeños y retrospectivos. No permiten inferir una tendencia
+ni el efecto causal de las mejoras.
 
 **Salida.** Al terminar los siete puntos, revisar con el operador qué está
 integrado, qué queda en ensayo y qué falta medir. La vuelta requiere su
