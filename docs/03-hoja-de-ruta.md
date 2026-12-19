@@ -18,18 +18,27 @@ ni confundir producto entregado con autonomía o eficiencia probadas de FDA.
 Tras integrar la [PR 95](https://github.com/FDA-Template/fda-template/pull/95)
 el 19 de diciembre de 2026, el operador pidió completar esta nueva serie antes
 de retomar producto. La excepción a la alternancia de DEC-018 §6 se limita al
-orden de trabajo. Solo se ha autorizado [WP-028](../work-packages/WP-028-memoria-errores.md).
-Cada entrega requiere su propia autorización, contrato, presupuesto y revisión.
+orden de trabajo. Tras la [PR 96](https://github.com/FDA-Template/fda-template/pull/96)
+de [WP-028](../work-packages/WP-028-memoria-errores.md), el operador autorizó
+[WP-029](../work-packages/WP-029-descubrimiento.md). Cada entrega requiere su
+propia autorización, contrato, presupuesto y revisión.
 
 | Orden y valor | Resultado buscado | Cómo comprobarlo |
 |---|---|---|
-| 1 · Muy alto · WP-028 | [Memoria estructurada de errores y recuperación preventiva](manual/16-memoria-errores.md). Consultar antes de programar. | Siete consultas recuperan su antecedente, causa, prevención y prueba. Un caso ajeno y uno retirado evitan avisos indebidos. |
-| 2 · Muy alto · Siguiente | Descubrimiento automático de funcionalidades existentes en el repositorio de destino. | Ante «calcular la media», localizar la función existente, sus usos y pruebas, aunque el nombre cambie. Separar coincidencias útiles de homónimos. |
-| 3 · Muy alto | Comprobar la reutilización al planificar. | El WP justifica reutilizar, ampliar, extraer un componente o crear. Comparar contratos, por ejemplo el tratamiento de listas vacías y los redondeos. |
+| 1 · Muy alto · WP-028 integrado por PR 96 | [Memoria estructurada de errores y recuperación preventiva](manual/16-memoria-errores.md). Consultar antes de programar. | Siete consultas recuperan su antecedente, causa, prevención y prueba. Un caso ajeno y uno retirado evitan avisos indebidos. |
+| 2 · Muy alto · WP-029 | [Descubrir funciones existentes](manual/17-descubrimiento.md) en directorios Python autorizados del destino, sin ejecutar las fuentes. | Ante «calcular la media», localizar la función existente, sus usos y pruebas, aunque el nombre cambie. Separar coincidencias útiles de homónimos. |
+| 3 · Muy alto · Siguiente | Comprobar la reutilización al planificar. | El WP justifica reutilizar, ampliar, extraer un componente o crear. Comparar contratos, por ejemplo el tratamiento de listas vacías y los redondeos. |
 | 4 · Alto | Detectar duplicaciones automáticamente en cada cambio. | Probar copias exactas, variantes renombradas y similitudes legítimas. Medir falsas alarmas antes de bloquear cambios. |
 | 5 · Alto | Incorporar y seleccionar automáticamente regresiones sobre la [biblioteca existente](manual/13-biblioteca-regresiones.md). | Un fallo corregido aporta una prueba que falla antes y pasa después. Otro cambio afín la selecciona y comunica toda omisión. |
 | 6 · Alto | Transferir entre proyectos solo aprendizajes generalizables. | Probar con dos contextos aislados. Extraer un ejemplo sintético sin datos privados, revisar su procedencia y exigir autorización y PR de adopción en destino. |
 | 7 · Medio-alto | Medir recurrencia, reutilización y ahorro. | Comparar entregas semejantes con una referencia previa. Contar errores que vuelven, oportunidades y reutilizaciones, tiempo humano, tokens y coste. Declarar lagunas y evitar atribuir ahorros sin contraste. |
+
+**Alcance del punto 2.** En el [ejemplo de la media](manual/ejemplos/descubrimiento.json)
+la función `centro` divide la suma por la longitud de la misma serie. El
+homónimo `media` solo reconoce extensiones multimedia. En la FDA se localiza
+la validación del catálogo, su uso y su prueba. La búsqueda es local y se
+invoca al preparar el WP. Quedan fuera otros lenguajes y la decisión de
+reutilizar. No se ha leído ni cambiado código de producto.
 
 **Salida.** Al terminar los siete puntos, revisar con el operador qué está
 integrado, qué queda en ensayo y qué falta medir. La vuelta requiere su
