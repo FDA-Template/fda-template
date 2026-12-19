@@ -64,6 +64,13 @@ La revisión comprueba esas decisiones. Al cerrar, identifica en la ficha los
 fallos corregidos que convendría registrar. Usar el alcance autorizado. Esta
 consulta local no añade una aprobación ni transfiere información entre proyectos.
 
+Si el aprendizaje puede servir en otro contexto, seguir el [manual 21](21-transferencia.md).
+Revisar procedencia y vigencia en origen. Proponer solo una regla general
+con datos sintéticos y referencia pública apta para compartir. En destino
+contrastar el contrato y reproducir el caso. Exigir autorización propia, WP
+y PR de adopción revisada con fusión humana. Mantener el expediente de cada
+proyecto en su repositorio. Una simulación no acredita esos permisos.
+
 Si la tarea afecta a funciones Python y el alcance permite la lectura, el
 coordinador usa el [descubrimiento local](17-descubrimiento.md) al preparar
 el plan. Busca en los directorios saneados de código y pruebas, comprueba los
@@ -236,9 +243,10 @@ instrucción ensayada. Su fusión cerró el primer paréntesis. WP-028 cubre
 la memoria preventiva integrada por PR 96. WP-029 incorporó por PR 97 el
 descubrimiento local de funciones Python. WP-030 incorporó por PR 98 la
 comprobación de reutilización al planificar. WP-031 incorporó los avisos de
-duplicación por candidata en PR 99. WP-032 añade la incorporación y selección
-automática de regresiones. El punto 6, transferencia entre proyectos, queda
-pendiente de autorización. Tras la serie y la confirmación humana,
+duplicación por candidata en PR 99. WP-032 incorporó la selección automática
+de regresiones en PR 100. WP-033 ensaya la transferencia de una lección entre
+contextos aislados. El punto 7, medición de recurrencia, reutilización y ahorro,
+queda pendiente de autorización. Tras la serie y la confirmación humana,
 recuperar el último compromiso del producto según el balance de la ruta.
 La secuencia histórica que figura a continuación no sustituye ese compromiso.
 
