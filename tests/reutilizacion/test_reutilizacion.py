@@ -170,3 +170,29 @@ class Reutilizacion(unittest.TestCase):
             salida = self.preparar()
         self.assertIn("src/base.py:2", salida["candidatas"])
         self.assertNotIn("PRIVADO", str(salida))
+
+    def test_referencia_inventada_y_descarte_sin_razon(self):
+        self.cli(dict(self.plan, elegida="src/fuera.py:9"), codigo=2)
+        self.plan["evaluaciones"][OTRA]["motivo"] = None
+        self.assertIn("falta_motivo_candidata", self.revisar()["pendientes"])
+        self.plan["evaluaciones"][OTRA]["observado"] = self.plan["requisitos"]
+        self.cli(self.plan, codigo=2)
+
+    def test_cambio_de_wp_o_nueva_candidata_invalida_el_plan(self):
+        plan = dict(self.plan, wp="WP-990")
+        salida = self.cli(plan, ("WP-990", "revisar", RAIZ), codigo=1)
+        self.assertIn("actualizar_busqueda", salida["pendientes"])
+        self.fuentes["src/nueva.py"] = "def promedio(datos): pass"
+        self.assertIn("actualizar_busqueda", self.revisar()["pendientes"])
+
+    def test_no_esconder_la_opcion_compatible_tras_una_ampliacion(self):
+        self.fuentes["src/nueva.py"] = "def promedio(datos): pass"
+        self.fuentes["src/test_nueva.py"] = "from nueva import promedio\npromedio([1, 2])"
+        self.plan["huella"] = self.preparar()["huella"]
+        self.plan["evaluaciones"]["src/nueva.py:1"] = dict(
+            self.ficha, observado=self.plan["requisitos"], prueba="src/test_nueva.py:2")
+        self.assertIn("ampliacion_innecesaria", self.revisar()["pendientes"])
+
+    def test_consumidores_no_se_duplican_cambiando_separadores(self):
+        self.plan.update(opcion="extraer", consumidores=["informe_diario", "Informe-diario"])
+        self.assertIn("faltan_consumidores", self.revisar()["pendientes"])
