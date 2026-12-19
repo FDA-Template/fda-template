@@ -184,6 +184,16 @@ BUENAS PRÁCTICAS
 
 ## Verificación (comandos de validación + criterios de aceptación medibles)
 
+<!-- Manual 20. Si se usa la selección automática, fijar riesgo y motivo,
+     revisión, rutas técnicas, fuente de entrada e ID previstos antes de
+     implementar. Adaptar WP y entrada en los comandos de verificación.
+     python3 -I -B scripts/regresiones_auto.py WP-XXX plan < cambio.json
+     python3 -I -B scripts/regresiones_auto.py WP-XXX ejecutar < cambio.json
+     En QA y cada corrección, comparar las rutas con el diff, mantener los
+     casos iniciales, ampliar según impacto y explicar exclusiones, omisiones
+     y rutas no cubiertas. Si hay un fallo nuevo, aportar la prueba con su
+     fallo previo, éxito posterior y ciclo revisado para evaluar su alta. -->
+
 <!-- Manual 19. Cuando se analice Python, incorporar al bloque de comandos
      la siguiente línea con el WP, SHA completo de base y raíces autorizadas
      reales. Usar la herramienta de confianza. Repetir tras cada corrección.

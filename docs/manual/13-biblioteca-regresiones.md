@@ -7,6 +7,11 @@ El uso de la biblioteca es opcional. Si el WP la incluye, coordinación elige
 antes de implementar qué pruebas repetir y documenta el motivo en el contrato.
 QA contrasta los resultados con esa selección.
 
+El [selector automático](20-regresiones-automaticas.md) amplía esta
+biblioteca al consultar las correcciones revisadas y deduce áreas de las
+rutas declaradas. La selección explícita por áreas y los recorridos de
+interfaz de este capítulo se mantienen disponibles.
+
 ## Elegir las pruebas
 
 Desde la raíz de la FDA, con un clon completo y de confianza, Python 3.11 y Git,
