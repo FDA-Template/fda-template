@@ -109,7 +109,429 @@ OK
 === COMANDO: python3 -I -B scripts/regresiones.py WP-027 ejecutar --areas costes consumo --riesgo alto ===
 === FECHA: 2026-12-19T18:59:48Z ===
 === COMMIT: fac3238552d48830a6e0d7968cc8ac79664ab132 ===
-{"wp": "WP-027", "modo": "ejecutar", "riesgo": "alto", "areas": ["costes", "diagnostico", "consumo"], "origen": null, "revision": null, "estado": "correcta", "resumen": {"seleccionadas": 50, "previstas": 0, "correctas": 50, "omitidas": 0, "fallos": 0, "errores": 0}, "casos": [{"id": "COS-01", "area": "costes", "prueba": "test_historial_acumulado_y_grupos", "fuente": "WP-022", "esencial": true, "estado": "correcta"}, {"id": "COS-02", "area": "costes", "prueba": "test_perfiles_cambian_prevision_sin_tocar_historia", "fuente": "WP-022", "esencial": false, "estado": "correcta"}, {"id": "COS-03", "area": "costes", "prueba": "test_importe_ausente_no_se_sustituye_por_estimacion", "fuente": "WP-022", "esencial": true, "estado": "correcta"}, {"id": "COS-04", "area": "costes", "prueba": "test_sin_eventos_no_es_gratis", "fuente": "WP-022", "esencial": false, "estado": "correcta"}, {"id": "COS-05", "area": "costes", "prueba": "test_sin_tipo_de_cambio", "fuente": "WP-022", "esencial": false, "estado": "correcta"}, {"id": "COS-06", "area": "costes", "prueba": "test_sin_tokens_o_precio_no_inventa_simulacion", "fuente": "WP-022", "esencial": false, "estado": "correcta"}, {"id": "COS-07", "area": "costes", "prueba": "test_reserva_limite_exacto_y_exceso_incluso_si_falta_coste", "fuente": "WP-022", "esencial": true, "estado": "correcta"}, {"id": "COS-08", "area": "costes", "prueba": "test_identidad_y_perfil", "fuente": "WP-022", "esencial": false, "estado": "correcta"}, {"id": "COS-09", "area": "costes", "prueba": "test_duplicados_y_esquema_cerrado", "fuente": "WP-022", "esencial": false, "estado": "correcta"}, {"id": "COS-10", "area": "costes", "prueba": "test_valores_invalidos", "fuente": "WP-022", "esencial": false, "estado": "correcta"}, {"id": "COS-11", "area": "costes", "prueba": "test_contexto_largo_no_se_cotiza_como_corto", "fuente": "WP-022", "esencial": false, "estado": "correcta"}, {"id": "COS-12", "area": "costes", "prueba": "test_clave_wp_repetida_como_unica_diferencia", "fuente": "WP-022/C1", "esencial": true, "estado": "correcta"}, {"id": "DIA-01", "area": "diagnostico", "prueba": "test_pr90_real_y_modo_estricto", "fuente": "WP-023", "esencial": true, "estado": "correcta"}, {"id": "DIA-02", "area": "diagnostico", "prueba": "test_indicio_git_no_demuestra_fusion", "fuente": "WP-023", "esencial": false, "estado": "correcta"}, {"id": "DIA-03", "area": "diagnostico", "prueba": "test_abierta_cerrada_y_ajena", "fuente": "WP-023", "esencial": false, "estado": "correcta"}, {"id": "DIA-04", "area": "diagnostico", "prueba": "test_aceptacion_separada_y_vinculada", "fuente": "WP-023", "esencial": true, "estado": "correcta"}, {"id": "DIA-05", "area": "diagnostico", "prueba": "test_sin_pruebas_y_sin_active", "fuente": "WP-023", "esencial": false, "estado": "correcta"}, {"id": "DIA-06", "area": "diagnostico", "prueba": "test_activo_ya_integrado_y_estado_done_sin_fusion", "fuente": "WP-023", "esencial": false, "estado": "correcta"}, {"id": "DIA-07", "area": "diagnostico", "prueba": "test_fallo_truncamiento_y_comando_distinto", "fuente": "WP-023", "esencial": true, "estado": "correcta"}, {"id": "DIA-08", "area": "diagnostico", "prueba": "test_ciclo_posterior_sin_prueba_no_hereda_verde", "fuente": "WP-023", "esencial": true, "estado": "correcta"}, {"id": "DIA-09", "area": "diagnostico", "prueba": "test_pr_incompatible", "fuente": "WP-023", "esencial": false, "estado": "correcta"}, {"id": "DIA-10", "area": "diagnostico", "prueba": "test_contratos_y_estados_ambiguos", "fuente": "WP-023", "esencial": false, "estado": "correcta"}, {"id": "DIA-11", "area": "diagnostico", "prueba": "test_entrada_invalida_no_se_refleja", "fuente": "WP-023", "esencial": false, "estado": "correcta"}, {"id": "DIA-12", "area": "diagnostico", "prueba": "test_git_rechaza_enlace_sin_leer_su_destino", "fuente": "WP-023", "esencial": false, "estado": "correcta"}, {"id": "DIA-13", "area": "diagnostico", "prueba": "test_entrega_conciliada_sin_avisos", "fuente": "WP-023", "esencial": false, "estado": "correcta"}, {"id": "DIA-14", "area": "diagnostico", "prueba": "test_contrato_de_otro_wp_y_revision_invalida", "fuente": "WP-023", "esencial": false, "estado": "correcta"}, {"id": "DIA-15", "area": "diagnostico", "prueba": "test_sin_pr_en_git_y_base_desconocida", "fuente": "WP-023", "esencial": false, "estado": "correcta"}, {"id": "DIA-16", "area": "diagnostico", "prueba": "test_marcadores_incoherentes", "fuente": "WP-023", "esencial": false, "estado": "correcta"}, {"id": "DIA-17", "area": "diagnostico", "prueba": "test_c2_con_o_sin_barras_exteriores", "fuente": "WP-023/C1", "esencial": true, "estado": "correcta"}, {"id": "DIA-18", "area": "diagnostico", "prueba": "test_opciones_repetidas_en_ambos_ordenes", "fuente": "WP-023/C1", "esencial": true, "estado": "correcta"}, {"id": "DIA-19", "area": "diagnostico", "prueba": "test_c2_truncado_rechaza_el_informe_aunque_c1_sea_correcto", "fuente": "WP-023/C2", "esencial": true, "estado": "correcta"}, {"id": "USO-01", "area": "consumo", "prueba": "test_codex_saneado_y_estimacion_sin_doble_conteo", "fuente": "WP-024", "esencial": true, "estado": "correcta"}, {"id": "USO-02", "area": "consumo", "prueba": "test_claude_error_subagentes_y_conciliacion", "fuente": "WP-024", "esencial": true, "estado": "correcta"}, {"id": "USO-03", "area": "consumo", "prueba": "test_mezcla_y_acumulados", "fuente": "WP-024", "esencial": true, "estado": "correcta"}, {"id": "USO-04", "area": "consumo", "prueba": "test_codex_fallo_y_flujo_sin_final", "fuente": "WP-024", "esencial": false, "estado": "correcta"}, {"id": "USO-05", "area": "consumo", "prueba": "test_falta_cache_y_coste_no_atribuible", "fuente": "WP-024", "esencial": false, "estado": "correcta"}, {"id": "USO-06", "area": "consumo", "prueba": "test_fuente_divergente_y_modelos_no_cuadran", "fuente": "WP-024", "esencial": false, "estado": "correcta"}, {"id": "USO-07", "area": "consumo", "prueba": "test_duplicados_y_wp_ajeno", "fuente": "WP-024", "esencial": false, "estado": "correcta"}, {"id": "USO-08", "area": "consumo", "prueba": "test_validacion_de_la_entrada", "fuente": "WP-024", "esencial": false, "estado": "correcta"}, {"id": "USO-09", "area": "consumo", "prueba": "test_tarifa_ausente_y_contexto_largo", "fuente": "WP-024", "esencial": false, "estado": "correcta"}, {"id": "USO-10", "area": "consumo", "prueba": "test_extracto_historico_real", "fuente": "WP-024", "esencial": false, "estado": "correcta"}, {"id": "USO-11", "area": "consumo", "prueba": "test_cruce_y_modelo_observado", "fuente": "WP-024", "esencial": true, "estado": "correcta"}, {"id": "USO-12", "area": "consumo", "prueba": "test_precio_no_identificado_no_equivale_a_cero", "fuente": "WP-024", "esencial": false, "estado": "correcta"}, {"id": "USO-13", "area": "consumo", "prueba": "test_invocacion_ausente_impide_total_del_wp", "fuente": "WP-024", "esencial": true, "estado": "correcta"}, {"id": "USO-14", "area": "consumo", "prueba": "test_c1_unicode_en_jsonl", "fuente": "WP-024/C1", "esencial": true, "estado": "correcta"}, {"id": "USO-15", "area": "consumo", "prueba": "test_c1_metadatos_claude_incompletos", "fuente": "WP-024/C1", "esencial": true, "estado": "correcta"}, {"id": "USO-16", "area": "consumo", "prueba": "test_c1_precio_desconocido_negativo", "fuente": "WP-024/C1", "esencial": true, "estado": "correcta"}, {"id": "USO-17", "area": "consumo", "prueba": "test_c1_sesion_no_es_modelo_claude", "fuente": "WP-024/C1", "esencial": true, "estado": "correcta"}, {"id": "USO-18", "area": "consumo", "prueba": "test_c1_hilo_no_es_modelo_codex", "fuente": "WP-024/C1", "esencial": true, "estado": "correcta"}, {"id": "USO-19", "area": "consumo", "prueba": "test_c1_sesion_no_es_etiqueta", "fuente": "WP-024/C1", "esencial": true, "estado": "correcta"}]}
+{
+  "wp": "WP-027",
+  "modo": "ejecutar",
+  "riesgo": "alto",
+  "areas": [
+    "costes",
+    "diagnostico",
+    "consumo"
+  ],
+  "origen": null,
+  "revision": null,
+  "estado": "correcta",
+  "resumen": {
+    "seleccionadas": 50,
+    "previstas": 0,
+    "correctas": 50,
+    "omitidas": 0,
+    "fallos": 0,
+    "errores": 0
+  },
+  "casos": [
+    {
+      "id": "COS-01",
+      "area": "costes",
+      "prueba": "test_historial_acumulado_y_grupos",
+      "fuente": "WP-022",
+      "esencial": true,
+      "estado": "correcta"
+    },
+    {
+      "id": "COS-02",
+      "area": "costes",
+      "prueba": "test_perfiles_cambian_prevision_sin_tocar_historia",
+      "fuente": "WP-022",
+      "esencial": false,
+      "estado": "correcta"
+    },
+    {
+      "id": "COS-03",
+      "area": "costes",
+      "prueba": "test_importe_ausente_no_se_sustituye_por_estimacion",
+      "fuente": "WP-022",
+      "esencial": true,
+      "estado": "correcta"
+    },
+    {
+      "id": "COS-04",
+      "area": "costes",
+      "prueba": "test_sin_eventos_no_es_gratis",
+      "fuente": "WP-022",
+      "esencial": false,
+      "estado": "correcta"
+    },
+    {
+      "id": "COS-05",
+      "area": "costes",
+      "prueba": "test_sin_tipo_de_cambio",
+      "fuente": "WP-022",
+      "esencial": false,
+      "estado": "correcta"
+    },
+    {
+      "id": "COS-06",
+      "area": "costes",
+      "prueba": "test_sin_tokens_o_precio_no_inventa_simulacion",
+      "fuente": "WP-022",
+      "esencial": false,
+      "estado": "correcta"
+    },
+    {
+      "id": "COS-07",
+      "area": "costes",
+      "prueba": "test_reserva_limite_exacto_y_exceso_incluso_si_falta_coste",
+      "fuente": "WP-022",
+      "esencial": true,
+      "estado": "correcta"
+    },
+    {
+      "id": "COS-08",
+      "area": "costes",
+      "prueba": "test_identidad_y_perfil",
+      "fuente": "WP-022",
+      "esencial": false,
+      "estado": "correcta"
+    },
+    {
+      "id": "COS-09",
+      "area": "costes",
+      "prueba": "test_duplicados_y_esquema_cerrado",
+      "fuente": "WP-022",
+      "esencial": false,
+      "estado": "correcta"
+    },
+    {
+      "id": "COS-10",
+      "area": "costes",
+      "prueba": "test_valores_invalidos",
+      "fuente": "WP-022",
+      "esencial": false,
+      "estado": "correcta"
+    },
+    {
+      "id": "COS-11",
+      "area": "costes",
+      "prueba": "test_contexto_largo_no_se_cotiza_como_corto",
+      "fuente": "WP-022",
+      "esencial": false,
+      "estado": "correcta"
+    },
+    {
+      "id": "COS-12",
+      "area": "costes",
+      "prueba": "test_clave_wp_repetida_como_unica_diferencia",
+      "fuente": "WP-022/C1",
+      "esencial": true,
+      "estado": "correcta"
+    },
+    {
+      "id": "DIA-01",
+      "area": "diagnostico",
+      "prueba": "test_pr90_real_y_modo_estricto",
+      "fuente": "WP-023",
+      "esencial": true,
+      "estado": "correcta"
+    },
+    {
+      "id": "DIA-02",
+      "area": "diagnostico",
+      "prueba": "test_indicio_git_no_demuestra_fusion",
+      "fuente": "WP-023",
+      "esencial": false,
+      "estado": "correcta"
+    },
+    {
+      "id": "DIA-03",
+      "area": "diagnostico",
+      "prueba": "test_abierta_cerrada_y_ajena",
+      "fuente": "WP-023",
+      "esencial": false,
+      "estado": "correcta"
+    },
+    {
+      "id": "DIA-04",
+      "area": "diagnostico",
+      "prueba": "test_aceptacion_separada_y_vinculada",
+      "fuente": "WP-023",
+      "esencial": true,
+      "estado": "correcta"
+    },
+    {
+      "id": "DIA-05",
+      "area": "diagnostico",
+      "prueba": "test_sin_pruebas_y_sin_active",
+      "fuente": "WP-023",
+      "esencial": false,
+      "estado": "correcta"
+    },
+    {
+      "id": "DIA-06",
+      "area": "diagnostico",
+      "prueba": "test_activo_ya_integrado_y_estado_done_sin_fusion",
+      "fuente": "WP-023",
+      "esencial": false,
+      "estado": "correcta"
+    },
+    {
+      "id": "DIA-07",
+      "area": "diagnostico",
+      "prueba": "test_fallo_truncamiento_y_comando_distinto",
+      "fuente": "WP-023",
+      "esencial": true,
+      "estado": "correcta"
+    },
+    {
+      "id": "DIA-08",
+      "area": "diagnostico",
+      "prueba": "test_ciclo_posterior_sin_prueba_no_hereda_verde",
+      "fuente": "WP-023",
+      "esencial": true,
+      "estado": "correcta"
+    },
+    {
+      "id": "DIA-09",
+      "area": "diagnostico",
+      "prueba": "test_pr_incompatible",
+      "fuente": "WP-023",
+      "esencial": false,
+      "estado": "correcta"
+    },
+    {
+      "id": "DIA-10",
+      "area": "diagnostico",
+      "prueba": "test_contratos_y_estados_ambiguos",
+      "fuente": "WP-023",
+      "esencial": false,
+      "estado": "correcta"
+    },
+    {
+      "id": "DIA-11",
+      "area": "diagnostico",
+      "prueba": "test_entrada_invalida_no_se_refleja",
+      "fuente": "WP-023",
+      "esencial": false,
+      "estado": "correcta"
+    },
+    {
+      "id": "DIA-12",
+      "area": "diagnostico",
+      "prueba": "test_git_rechaza_enlace_sin_leer_su_destino",
+      "fuente": "WP-023",
+      "esencial": false,
+      "estado": "correcta"
+    },
+    {
+      "id": "DIA-13",
+      "area": "diagnostico",
+      "prueba": "test_entrega_conciliada_sin_avisos",
+      "fuente": "WP-023",
+      "esencial": false,
+      "estado": "correcta"
+    },
+    {
+      "id": "DIA-14",
+      "area": "diagnostico",
+      "prueba": "test_contrato_de_otro_wp_y_revision_invalida",
+      "fuente": "WP-023",
+      "esencial": false,
+      "estado": "correcta"
+    },
+    {
+      "id": "DIA-15",
+      "area": "diagnostico",
+      "prueba": "test_sin_pr_en_git_y_base_desconocida",
+      "fuente": "WP-023",
+      "esencial": false,
+      "estado": "correcta"
+    },
+    {
+      "id": "DIA-16",
+      "area": "diagnostico",
+      "prueba": "test_marcadores_incoherentes",
+      "fuente": "WP-023",
+      "esencial": false,
+      "estado": "correcta"
+    },
+    {
+      "id": "DIA-17",
+      "area": "diagnostico",
+      "prueba": "test_c2_con_o_sin_barras_exteriores",
+      "fuente": "WP-023/C1",
+      "esencial": true,
+      "estado": "correcta"
+    },
+    {
+      "id": "DIA-18",
+      "area": "diagnostico",
+      "prueba": "test_opciones_repetidas_en_ambos_ordenes",
+      "fuente": "WP-023/C1",
+      "esencial": true,
+      "estado": "correcta"
+    },
+    {
+      "id": "DIA-19",
+      "area": "diagnostico",
+      "prueba": "test_c2_truncado_rechaza_el_informe_aunque_c1_sea_correcto",
+      "fuente": "WP-023/C2",
+      "esencial": true,
+      "estado": "correcta"
+    },
+    {
+      "id": "USO-01",
+      "area": "consumo",
+      "prueba": "test_codex_saneado_y_estimacion_sin_doble_conteo",
+      "fuente": "WP-024",
+      "esencial": true,
+      "estado": "correcta"
+    },
+    {
+      "id": "USO-02",
+      "area": "consumo",
+      "prueba": "test_claude_error_subagentes_y_conciliacion",
+      "fuente": "WP-024",
+      "esencial": true,
+      "estado": "correcta"
+    },
+    {
+      "id": "USO-03",
+      "area": "consumo",
+      "prueba": "test_mezcla_y_acumulados",
+      "fuente": "WP-024",
+      "esencial": true,
+      "estado": "correcta"
+    },
+    {
+      "id": "USO-04",
+      "area": "consumo",
+      "prueba": "test_codex_fallo_y_flujo_sin_final",
+      "fuente": "WP-024",
+      "esencial": false,
+      "estado": "correcta"
+    },
+    {
+      "id": "USO-05",
+      "area": "consumo",
+      "prueba": "test_falta_cache_y_coste_no_atribuible",
+      "fuente": "WP-024",
+      "esencial": false,
+      "estado": "correcta"
+    },
+    {
+      "id": "USO-06",
+      "area": "consumo",
+      "prueba": "test_fuente_divergente_y_modelos_no_cuadran",
+      "fuente": "WP-024",
+      "esencial": false,
+      "estado": "correcta"
+    },
+    {
+      "id": "USO-07",
+      "area": "consumo",
+      "prueba": "test_duplicados_y_wp_ajeno",
+      "fuente": "WP-024",
+      "esencial": false,
+      "estado": "correcta"
+    },
+    {
+      "id": "USO-08",
+      "area": "consumo",
+      "prueba": "test_validacion_de_la_entrada",
+      "fuente": "WP-024",
+      "esencial": false,
+      "estado": "correcta"
+    },
+    {
+      "id": "USO-09",
+      "area": "consumo",
+      "prueba": "test_tarifa_ausente_y_contexto_largo",
+      "fuente": "WP-024",
+      "esencial": false,
+      "estado": "correcta"
+    },
+    {
+      "id": "USO-10",
+      "area": "consumo",
+      "prueba": "test_extracto_historico_real",
+      "fuente": "WP-024",
+      "esencial": false,
+      "estado": "correcta"
+    },
+    {
+      "id": "USO-11",
+      "area": "consumo",
+      "prueba": "test_cruce_y_modelo_observado",
+      "fuente": "WP-024",
+      "esencial": true,
+      "estado": "correcta"
+    },
+    {
+      "id": "USO-12",
+      "area": "consumo",
+      "prueba": "test_precio_no_identificado_no_equivale_a_cero",
+      "fuente": "WP-024",
+      "esencial": false,
+      "estado": "correcta"
+    },
+    {
+      "id": "USO-13",
+      "area": "consumo",
+      "prueba": "test_invocacion_ausente_impide_total_del_wp",
+      "fuente": "WP-024",
+      "esencial": true,
+      "estado": "correcta"
+    },
+    {
+      "id": "USO-14",
+      "area": "consumo",
+      "prueba": "test_c1_unicode_en_jsonl",
+      "fuente": "WP-024/C1",
+      "esencial": true,
+      "estado": "correcta"
+    },
+    {
+      "id": "USO-15",
+      "area": "consumo",
+      "prueba": "test_c1_metadatos_claude_incompletos",
+      "fuente": "WP-024/C1",
+      "esencial": true,
+      "estado": "correcta"
+    },
+    {
+      "id": "USO-16",
+      "area": "consumo",
+      "prueba": "test_c1_precio_desconocido_negativo",
+      "fuente": "WP-024/C1",
+      "esencial": true,
+      "estado": "correcta"
+    },
+    {
+      "id": "USO-17",
+      "area": "consumo",
+      "prueba": "test_c1_sesion_no_es_modelo_claude",
+      "fuente": "WP-024/C1",
+      "esencial": true,
+      "estado": "correcta"
+    },
+    {
+      "id": "USO-18",
+      "area": "consumo",
+      "prueba": "test_c1_hilo_no_es_modelo_codex",
+      "fuente": "WP-024/C1",
+      "esencial": true,
+      "estado": "correcta"
+    },
+    {
+      "id": "USO-19",
+      "area": "consumo",
+      "prueba": "test_c1_sesion_no_es_etiqueta",
+      "fuente": "WP-024/C1",
+      "esencial": true,
+      "estado": "correcta"
+    }
+  ]
+}
 
 === EXIT: 0 ===
 
