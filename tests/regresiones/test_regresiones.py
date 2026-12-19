@@ -156,3 +156,31 @@ class Biblioteca(unittest.TestCase):
             traza = deepcopy(self.ensayo)
             traza["casos"]["UI-01"][1][campo] = valor
             self.cli(*self.ui, entrada=json.dumps(traza), salida=2)
+
+    def test_sin_trazas_o_selecciones_ambiguas(self):
+        for args in (["plan", "--areas", "todas", "costes", "--riesgo", "alto"],
+                     ["plan", "--areas", "consumo", "consumo", "--riesgo", "medio"],
+                     ["ejecutar", "--areas", "interfaz", "--riesgo", "alto"],
+                     ["plan", "--areas", "interfaz", "--riesgo", "alto", "--origen", "ensayo"],
+                     [*self.ui, "--revision", SHA]):
+            with self.subTest(args=args):
+                self.cli(*args, entrada=json.dumps(self.ensayo), salida=2)
+        self.cli(*self.ui, entrada="", salida=2)
+
+    def test_plan_interfaz_detalla_pasos_y_cubre_permisos_desde_riesgo_bajo(self):
+        p = self.plan("bajo", "interfaz")
+        self.assertEqual(p["areas"], ["interfaz"])
+        self.assertEqual(p["resumen"]["previstas"], 5)
+        for caso in p["casos"]:
+            self.assertTrue(caso["preparacion"])
+            self.assertEqual(caso["pasos"], self.ensayo["casos"][caso["id"]])
+
+    def test_caso_omitido_no_permite_un_resultado_global_correcto(self):
+        from unittest.mock import patch
+        args = type("Args", (), dict(areas=["costes"], riesgo="bajo", modo="ejecutar",
+                                     origen=None, revision=None, wp="WP-025"))
+        with patch.object(r, "ejecutar_prueba", return_value="omitida"):
+            salida = r.informe(args)
+        self.assertEqual(salida["estado"], "incompleta_o_fallida")
+        self.assertEqual(salida["resumen"]["omitidas"], salida["resumen"]["seleccionadas"])
+        self.assertEqual(salida["resumen"]["correctas"], 0)
