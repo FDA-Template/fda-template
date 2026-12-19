@@ -51,6 +51,6 @@ no existía. El contraste funcional se demuestra con ambos lectores.
 Python aislado en macOS, sin red ni escritura de archivos, con Git local,
 scripts, memoria, ejemplos, pruebas y registros de FDA autorizados. Para
 la [demostración](aislamiento.md) se restringió la lectura por proceso.
-Coordinación verifica alcance, reposo y enlaces. El registro conserva las
-líneas del manual como cadenas JSON y presenta con sangría el informe
-de las 53 regresiones.
+Coordinación verifica alcance, reposo y enlaces. El [registro](verificacion.log) conserva
+las líneas del manual y del informe de las 53 regresiones como cadenas
+JSON. Ver la [comprobación de alcance](alcance.md).
