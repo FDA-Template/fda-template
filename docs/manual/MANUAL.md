@@ -77,6 +77,7 @@ práctica obligatoria; no demuestra una barrera automática de integración.
 | [16 — Memoria de errores](16-memoria-errores.md) | Antes de programar y al decidir qué aprender de una corrección |
 | [17 — Descubrimiento de funciones](17-descubrimiento.md) | Al buscar implementaciones Python, llamadas y pruebas antes de programar |
 | [18 — Comprobar la reutilización](18-reutilizacion.md) | Al decidir si reutilizar, ampliar, extraer un componente o crear una función |
+| [19 — Duplicaciones por cambio](19-duplicaciones.md) | En cada verificación de una candidata Python y después de corregirla |
 
 ## Documentos fundacionales
 

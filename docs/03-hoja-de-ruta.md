@@ -22,16 +22,18 @@ orden de trabajo. Tras la [PR 96](https://github.com/FDA-Template/fda-template/p
 de [WP-028](../work-packages/WP-028-memoria-errores.md), el operador autorizó
 [WP-029](../work-packages/WP-029-descubrimiento.md). Tras integrar la
 [PR 97](https://github.com/FDA-Template/fda-template/pull/97) autorizó
-[WP-030](../work-packages/WP-030-reutilizacion.md). Cada entrega requiere
+[WP-030](../work-packages/WP-030-reutilizacion.md). Tras integrar la
+[PR 98](https://github.com/FDA-Template/fda-template/pull/98) autorizó
+[WP-031](../work-packages/WP-031-duplicaciones.md). Cada entrega requiere
 su propia autorización, contrato, presupuesto y revisión.
 
 | Orden y valor | Resultado buscado | Cómo comprobarlo |
 |---|---|---|
 | 1 · Muy alto · WP-028 integrado por PR 96 | [Memoria estructurada de errores y recuperación preventiva](manual/16-memoria-errores.md). Consultar antes de programar. | Siete consultas recuperan su antecedente, causa, prevención y prueba. Un caso ajeno y uno retirado evitan avisos indebidos. |
 | 2 · Muy alto · WP-029 integrado por PR 97 | [Descubrir funciones existentes](manual/17-descubrimiento.md) en directorios Python autorizados del destino, sin ejecutar las fuentes. | Ante «calcular la media», localizar la función existente, sus usos y pruebas, aunque el nombre cambie. Separar coincidencias útiles de homónimos. |
-| 3 · Muy alto · WP-030 | [Comprobar la reutilización al planificar](manual/18-reutilizacion.md). Contrastar el plan con las candidatas y sus pruebas. | El WP justifica reutilizar, ampliar, extraer un componente o crear. Comparar contratos, por ejemplo el tratamiento de listas vacías y los redondeos. |
-| 4 · Alto · Siguiente | Detectar duplicaciones automáticamente en cada cambio. | Probar copias exactas, variantes renombradas y similitudes legítimas. Medir falsas alarmas antes de bloquear cambios. |
-| 5 · Alto | Incorporar y seleccionar automáticamente regresiones sobre la [biblioteca existente](manual/13-biblioteca-regresiones.md). | Un fallo corregido aporta una prueba que falla antes y pasa después. Otro cambio afín la selecciona y comunica toda omisión. |
+| 3 · Muy alto · WP-030 integrado por PR 98 | [Comprobar la reutilización al planificar](manual/18-reutilizacion.md). Contrastar el plan con las candidatas y sus pruebas. | El WP justifica reutilizar, ampliar, extraer un componente o crear. Comparar contratos, por ejemplo el tratamiento de listas vacías y los redondeos. |
+| 4 · Alto · WP-031 | [Detectar duplicaciones](manual/19-duplicaciones.md) al verificar cada candidata Python y sus correcciones. | Probar copias exactas, variantes renombradas y similitudes legítimas. Medir falsas alarmas antes de bloquear cambios. |
+| 5 · Alto · Siguiente | Incorporar y seleccionar automáticamente regresiones sobre la [biblioteca existente](manual/13-biblioteca-regresiones.md). | Un fallo corregido aporta una prueba que falla antes y pasa después. Otro cambio afín la selecciona y comunica toda omisión. |
 | 6 · Alto | Transferir entre proyectos solo aprendizajes generalizables. | Probar con dos contextos aislados. Extraer un ejemplo sintético sin datos privados, revisar su procedencia y exigir autorización y PR de adopción en destino. |
 | 7 · Medio-alto | Medir recurrencia, reutilización y ahorro. | Comparar entregas semejantes con una referencia previa. Contar errores que vuelven, oportunidades y reutilizaciones, tiempo humano, tokens y coste. Declarar lagunas y evitar atribuir ahorros sin contraste. |
 
@@ -49,6 +51,14 @@ se justifica reutilizar directamente. La comprobación repite el descubrimiento
 y compara los contratos declarados. Los datos dudosos, pruebas ausentes y
 alternativas sin evaluar quedan visibles. El revisor contrasta las afirmaciones
 con el código. No se modifica la función ni se decide por el operador.
+
+**Alcance del punto 4.** La comprobación compara dos commits y avisa si
+aumentan las copias de una función. En los quince casos etiquetados detectó
+seis de siete duplicaciones y avisó en uno de ocho casos legítimos. El
+[contraste](manual/19-duplicaciones.md) incluye una coincidencia histórica
+de la FDA. Los avisos requieren interpretación y no impiden la fusión. Antes
+de considerar un bloqueo, medir en entregas reales, revisar las omisiones y
+acordar el umbral y la autoridad para aplicarlo.
 
 **Salida.** Al terminar los siete puntos, revisar con el operador qué está
 integrado, qué queda en ensayo y qué falta medir. La vuelta requiere su

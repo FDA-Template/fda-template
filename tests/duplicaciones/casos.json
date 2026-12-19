@@ -1,0 +1,92 @@
+[
+  {
+    "id": "misma_funcion",
+    "duplicacion": true,
+    "original": "def media(xs):\n    return sum(xs) / len(xs)",
+    "alta": "def media(xs):\n    return sum(xs) / len(xs)"
+  },
+  {
+    "id": "formato",
+    "duplicacion": true,
+    "original": "def media(xs):\n    return sum(xs) / len(xs)",
+    "alta": "def media(xs):\n    \"\"\"Calcular.\"\"\"\n    return sum(xs)/len(xs)  # informe"
+  },
+  {
+    "id": "media_renombrada",
+    "duplicacion": true,
+    "original": "def media(xs):\n    return sum(xs) / len(xs)",
+    "alta": "def promedio(datos):\n    return sum(datos) / len(datos)"
+  },
+  {
+    "id": "variable_local",
+    "duplicacion": true,
+    "original": "def neto(x, tasa):\n    total = x * tasa\n    return x - total",
+    "alta": "def saldo(importe, cuota):\n    cargo = importe * cuota\n    return importe - cargo"
+  },
+  {
+    "id": "validacion",
+    "duplicacion": true,
+    "original": "def revisar(a, b):\n    if len(a) == len(b):\n        return a\n    raise ValueError",
+    "alta": "def validar(x, y):\n    if len(y) == len(x):\n        return x\n    raise ValueError"
+  },
+  {
+    "id": "metodo_asincrono",
+    "duplicacion": true,
+    "original": "class A:\n    async def listar(self, n):\n        datos = await self.leer(n)\n        return sorted(datos)",
+    "alta": "class B:\n    async def ordenar(self, num):\n        filas = await self.leer(num)\n        return sorted(filas)"
+  },
+  {
+    "id": "media_con_paso_extra",
+    "duplicacion": true,
+    "original": "def media(xs):\n    return sum(xs) / len(xs)",
+    "alta": "def otra(xs):\n    total = sum(xs)\n    return total / len(xs)"
+  },
+  {
+    "id": "cambia_operador",
+    "duplicacion": false,
+    "original": "def media(xs):\n    return sum(xs) / len(xs)",
+    "alta": "def razon(xs):\n    return sum(xs) // len(xs)"
+  },
+  {
+    "id": "cambia_funcion_externa",
+    "duplicacion": false,
+    "original": "def media(xs):\n    return sum(xs) / len(xs)",
+    "alta": "def razon(xs):\n    return max(xs) / len(xs)"
+  },
+  {
+    "id": "cambia_atributo",
+    "duplicacion": false,
+    "original": "def coste(f):\n    return f.importe * 2",
+    "alta": "def total(f):\n    return f.unidades * 2"
+  },
+  {
+    "id": "cambia_literal",
+    "duplicacion": false,
+    "original": "def precio(x):\n    return round(x, 2)",
+    "alta": "def precio(x):\n    return round(x, 3)"
+  },
+  {
+    "id": "cambia_orden",
+    "duplicacion": false,
+    "original": "def saldo(x,y):\n    return x - y",
+    "alta": "def diferencia(a,b):\n    return b - a"
+  },
+  {
+    "id": "solo_delegan",
+    "duplicacion": false,
+    "original": "def leer(x):\n    return servicio(x)",
+    "alta": "def consultar(y):\n    return servicio(y)"
+  },
+  {
+    "id": "cambia_valor_por_defecto",
+    "duplicacion": false,
+    "original": "def neto(x,t=1):\n    return x*t",
+    "alta": "def neto(x,t=2):\n    return x*t"
+  },
+  {
+    "id": "reglas_independientes",
+    "duplicacion": false,
+    "original": "def descuento_promocional(x):\n    return x * 0.1",
+    "alta": "def comision_comercial(x):\n    return x * 0.1"
+  }
+]

@@ -1,0 +1,4 @@
+=== COMANDO: python3 -I -B scripts/duplicaciones.py WP-031 784d1f20b584b459011b81a1e8773119bea7b9ce 5f41533971cffdbe15fa9704846e0d0b3029ef80 scripts tests/duplicaciones tests/descubrimiento tests/reutilizacion tests/diagnostico tests/finops tests/regresiones ===
+=== COMMIT: 5f41533971cffdbe15fa9704846e0d0b3029ef80 ===
+{"estado": "sin_avisos", "avisos": [], "omitidos": 0, "archivos_base": 22, "archivos_candidata": 25, "funciones_base": 252, "funciones_candidata": 280, "triviales_base": 16, "triviales_candidata": 16, "wp": "WP-031", "base": "784d1f20b584b459011b81a1e8773119bea7b9ce", "candidata": "5f41533971cffdbe15fa9704846e0d0b3029ef80", "raices": ["scripts", "tests/descubrimiento", "tests/diagnostico", "tests/duplicaciones", "tests/finops", "tests/regresiones", "tests/reutilizacion"], "entradas_excluidas_base": 2, "entradas_excluidas_candidata": 3}
+=== EXIT: 0 ===
