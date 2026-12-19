@@ -1,0 +1,340 @@
+=== COMANDO: git diff --check b9e11f88996050abb5632910904c675327c7b556 ===
+=== FECHA: 2026-12-19T13:39:46Z ===
+=== COMMIT: f1bbd171333096434cabf0a8a6d5ca08aabbaedf ===
+
+=== EXIT: 0 ===
+
+=== COMANDO: bash tests/governance/check-active.sh ===
+=== FECHA: 2026-12-19T13:39:46Z ===
+=== COMMIT: f1bbd171333096434cabf0a8a6d5ca08aabbaedf ===
+REPOSO: no hay WP activo.
+
+  Estado VÁLIDO: la fábrica no tiene trabajo en curso.
+  El guard deniega toda escritura ordinaria mientras dure (fail-closed).
+  Para iniciar un WP: escribe su ID en work-packages/ACTIVE.
+
+=== EXIT: 0 ===
+
+=== COMANDO: python3 evidence/WP-000/checks/check-manual.py ===
+=== FECHA: 2026-12-19T13:39:46Z ===
+=== COMMIT: f1bbd171333096434cabf0a8a6d5ca08aabbaedf ===
+==============================================================
+ Manual — enlaces internos y placeholders de instalación
+==============================================================
+
+--- Enlaces internos (12 archivos) ---
+  OK    docs/manual/01-instalacion.md                
+  OK    docs/manual/02-ciclo-de-un-wp.md             
+  OK    docs/manual/03-redactar-un-wp.md             
+  OK    docs/manual/04-agentes.md                    
+  OK    docs/manual/05-bloqueos-y-parada.md          
+  OK    docs/manual/06-costes-y-metricas.md          
+  OK    docs/manual/07-troubleshooting.md            
+  OK    docs/manual/08-productor-alcance-fda-wp018.md 
+  OK    docs/manual/09-piloto-supervisado.md         
+  OK    docs/manual/10-coste-por-fase.md             
+  OK    docs/manual/MANUAL.md                        
+  OK    CLAUDE.md                                    
+
+  Enlaces internos comprobados: 107
+
+--- Placeholders en docs/manual/01-instalacion.md ---
+  OK    {{COMANDOS_VALIDACION}}
+  OK    {{PROPIEDAD_COMPONENTES}}
+  OK    {{PRESUPUESTOS_Y_MODELOS}}
+
+--- Estado de los archivos parametrizables (informativo) ---
+  instanciado CODEOWNERS                        sin marcador (valor real aplicado)
+  plantilla  .github/workflows/ci.yml           conserva {{COMANDOS_VALIDACION}}
+  plantilla  .github/workflows/claude.yml       conserva {{PRESUPUESTOS_Y_MODELOS}}
+  plantilla  .github/workflows/code-review.yml  conserva {{PRESUPUESTOS_Y_MODELOS}}
+
+  3 sin instanciar · 1 instanciados
+  Nota: instalación parcial. Es lo esperado mientras el repo sirva
+        de plantilla y de sandbox a la vez.
+
+==============================================================
+ RESULTADO: 0 fallos
+==============================================================
+
+=== EXIT: 0 ===
+
+=== COMANDO: python3 -I -B -m unittest discover -s tests/finops -v ===
+=== FECHA: 2026-12-19T13:39:46Z ===
+=== COMMIT: f1bbd171333096434cabf0a8a6d5ca08aabbaedf ===
+test_contexto_largo_no_se_cotiza_como_corto (test_coste_fases.CosteFases.test_contexto_largo_no_se_cotiza_como_corto) ... ok
+test_duplicados_y_esquema_cerrado (test_coste_fases.CosteFases.test_duplicados_y_esquema_cerrado) ... ok
+test_historial_acumulado_y_grupos (test_coste_fases.CosteFases.test_historial_acumulado_y_grupos) ... ok
+test_identidad_y_perfil (test_coste_fases.CosteFases.test_identidad_y_perfil) ... ok
+test_importe_ausente_no_se_sustituye_por_estimacion (test_coste_fases.CosteFases.test_importe_ausente_no_se_sustituye_por_estimacion) ... ok
+test_perfiles_cambian_prevision_sin_tocar_historia (test_coste_fases.CosteFases.test_perfiles_cambian_prevision_sin_tocar_historia) ... ok
+test_reserva_limite_exacto_y_exceso_incluso_si_falta_coste (test_coste_fases.CosteFases.test_reserva_limite_exacto_y_exceso_incluso_si_falta_coste) ... ok
+test_sin_eventos_no_es_gratis (test_coste_fases.CosteFases.test_sin_eventos_no_es_gratis) ... ok
+test_sin_tipo_de_cambio (test_coste_fases.CosteFases.test_sin_tipo_de_cambio) ... ok
+test_sin_tokens_o_precio_no_inventa_simulacion (test_coste_fases.CosteFases.test_sin_tokens_o_precio_no_inventa_simulacion) ... ok
+test_valores_invalidos (test_coste_fases.CosteFases.test_valores_invalidos) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.881s
+
+OK
+
+=== EXIT: 0 ===
+
+=== COMANDO: python3 -I -B scripts/coste_fases.py WP-900 --perfil equilibrado < docs/manual/ejemplos/coste-fases.json ===
+=== FECHA: 2026-12-19T13:39:54Z ===
+=== COMMIT: f1bbd171333096434cabf0a8a6d5ca08aabbaedf ===
+{
+  "wp": "WP-900",
+  "perfil": "equilibrado",
+  "plan": {
+    "analisis": {
+      "modelo": "base",
+      "solo_lectura": false
+    },
+    "plan": {
+      "modelo": "base",
+      "solo_lectura": false
+    },
+    "revision_plan": {
+      "modelo": "experto",
+      "solo_lectura": true
+    },
+    "implementacion": {
+      "modelo": "medio",
+      "solo_lectura": false
+    },
+    "qa": {
+      "modelo": "medio",
+      "solo_lectura": false
+    },
+    "revision_final": {
+      "modelo": "experto",
+      "solo_lectura": true
+    },
+    "cierre": {
+      "modelo": "base",
+      "solo_lectura": false
+    }
+  },
+  "estado": "dentro",
+  "presupuesto_eur": "0.50",
+  "reserva_eur": "0.10",
+  "total": {
+    "llamadas": 6,
+    "fallos": 1,
+    "sin_importe": 0,
+    "tokens_conocidos": 77000,
+    "sin_tokens": 0,
+    "usd_conocido": "0.40",
+    "usd_total": "0.40",
+    "eur_total": "0.32"
+  },
+  "pasos": [
+    {
+      "id": "demo-1",
+      "fase": "plan",
+      "resultado": "ok",
+      "ciclo": 0,
+      "llamadas": 1,
+      "fallos": 0,
+      "sin_importe": 0,
+      "tokens_conocidos": 11000,
+      "sin_tokens": 0,
+      "usd_conocido": "0.02",
+      "usd_total": "0.02",
+      "eur_total": "0.016"
+    },
+    {
+      "id": "demo-2",
+      "fase": "revision_plan",
+      "resultado": "ok",
+      "ciclo": 0,
+      "llamadas": 2,
+      "fallos": 0,
+      "sin_importe": 0,
+      "tokens_conocidos": 22000,
+      "sin_tokens": 0,
+      "usd_conocido": "0.10",
+      "usd_total": "0.10",
+      "eur_total": "0.08"
+    },
+    {
+      "id": "demo-3",
+      "fase": "implementacion",
+      "resultado": "fallo",
+      "ciclo": 0,
+      "llamadas": 3,
+      "fallos": 1,
+      "sin_importe": 0,
+      "tokens_conocidos": 44000,
+      "sin_tokens": 0,
+      "usd_conocido": "0.20",
+      "usd_total": "0.20",
+      "eur_total": "0.16"
+    },
+    {
+      "id": "demo-4",
+      "fase": "implementacion",
+      "resultado": "ok",
+      "ciclo": 1,
+      "llamadas": 4,
+      "fallos": 1,
+      "sin_importe": 0,
+      "tokens_conocidos": 55000,
+      "sin_tokens": 0,
+      "usd_conocido": "0.25",
+      "usd_total": "0.25",
+      "eur_total": "0.2"
+    },
+    {
+      "id": "demo-5",
+      "fase": "qa",
+      "resultado": "ok",
+      "ciclo": 1,
+      "llamadas": 5,
+      "fallos": 1,
+      "sin_importe": 0,
+      "tokens_conocidos": 66000,
+      "sin_tokens": 0,
+      "usd_conocido": "0.30",
+      "usd_total": "0.30",
+      "eur_total": "0.24"
+    },
+    {
+      "id": "demo-6",
+      "fase": "revision_final",
+      "resultado": "ok",
+      "ciclo": 1,
+      "llamadas": 6,
+      "fallos": 1,
+      "sin_importe": 0,
+      "tokens_conocidos": 77000,
+      "sin_tokens": 0,
+      "usd_conocido": "0.40",
+      "usd_total": "0.40",
+      "eur_total": "0.32"
+    }
+  ],
+  "simulaciones_usd": {
+    "ahorro": "0.1152",
+    "equilibrado": "0.2192",
+    "intensivo": "0.3084"
+  },
+  "por_fase": {
+    "plan": {
+      "llamadas": 1,
+      "fallos": 0,
+      "sin_importe": 0,
+      "tokens_conocidos": 11000,
+      "sin_tokens": 0,
+      "usd_conocido": "0.02",
+      "usd_total": "0.02",
+      "eur_total": "0.016"
+    },
+    "revision_plan": {
+      "llamadas": 1,
+      "fallos": 0,
+      "sin_importe": 0,
+      "tokens_conocidos": 11000,
+      "sin_tokens": 0,
+      "usd_conocido": "0.08",
+      "usd_total": "0.08",
+      "eur_total": "0.064"
+    },
+    "implementacion": {
+      "llamadas": 2,
+      "fallos": 1,
+      "sin_importe": 0,
+      "tokens_conocidos": 33000,
+      "sin_tokens": 0,
+      "usd_conocido": "0.15",
+      "usd_total": "0.15",
+      "eur_total": "0.12"
+    },
+    "qa": {
+      "llamadas": 1,
+      "fallos": 0,
+      "sin_importe": 0,
+      "tokens_conocidos": 11000,
+      "sin_tokens": 0,
+      "usd_conocido": "0.05",
+      "usd_total": "0.05",
+      "eur_total": "0.04"
+    },
+    "revision_final": {
+      "llamadas": 1,
+      "fallos": 0,
+      "sin_importe": 0,
+      "tokens_conocidos": 11000,
+      "sin_tokens": 0,
+      "usd_conocido": "0.10",
+      "usd_total": "0.10",
+      "eur_total": "0.08"
+    }
+  },
+  "por_capa": {
+    "contrato": {
+      "llamadas": 2,
+      "fallos": 0,
+      "sin_importe": 0,
+      "tokens_conocidos": 22000,
+      "sin_tokens": 0,
+      "usd_conocido": "0.10",
+      "usd_total": "0.10",
+      "eur_total": "0.08"
+    },
+    "interfaz": {
+      "llamadas": 4,
+      "fallos": 1,
+      "sin_importe": 0,
+      "tokens_conocidos": 55000,
+      "sin_tokens": 0,
+      "usd_conocido": "0.30",
+      "usd_total": "0.30",
+      "eur_total": "0.24"
+    }
+  },
+  "por_modelo": {
+    "base": {
+      "llamadas": 1,
+      "fallos": 0,
+      "sin_importe": 0,
+      "tokens_conocidos": 11000,
+      "sin_tokens": 0,
+      "usd_conocido": "0.02",
+      "usd_total": "0.02",
+      "eur_total": "0.016"
+    },
+    "experto": {
+      "llamadas": 2,
+      "fallos": 0,
+      "sin_importe": 0,
+      "tokens_conocidos": 22000,
+      "sin_tokens": 0,
+      "usd_conocido": "0.18",
+      "usd_total": "0.18",
+      "eur_total": "0.144"
+    },
+    "medio": {
+      "llamadas": 3,
+      "fallos": 1,
+      "sin_importe": 0,
+      "tokens_conocidos": 44000,
+      "sin_tokens": 0,
+      "usd_conocido": "0.20",
+      "usd_total": "0.20",
+      "eur_total": "0.16"
+    }
+  }
+}
+
+=== EXIT: 0 ===
+
+=== COMANDO: python3 scripts/check_scope.py WP-022 "${WP022_CONTRACT_BASE:?}...HEAD" ===
+=== FECHA: 2026-12-19T13:39:56Z ===
+=== COMMIT: f1bbd171333096434cabf0a8a6d5ca08aabbaedf ===
+OK
+{"base": "3458e4e06100049fddfdc9a3fe0bba5de4726281", "contrato": "work-packages/WP-022-coste-por-fase.md", "contrato_blob": "95d157c35b4ccc895d9fa08c1484d1f7e483fc53", "head": "HEAD", "merge_base": "3458e4e06100049fddfdc9a3fe0bba5de4726281", "violaciones": [], "wp": "WP-022"}
+
+=== EXIT: 0 ===
