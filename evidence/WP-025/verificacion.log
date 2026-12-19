@@ -1,0 +1,104 @@
+=== COMANDO: git diff --check ce68a6ad95a55029e0ac751e8a68abd5c8f9d0f0 ===
+=== FECHA: 2026-12-19T18:29:29Z ===
+=== COMMIT: 6e3ceaaf67d675ee2d35dd48895e950123e0c592 ===
+
+=== EXIT: 0 ===
+
+=== COMANDO: bash tests/governance/check-active.sh ===
+=== FECHA: 2026-12-19T18:29:30Z ===
+=== COMMIT: 6e3ceaaf67d675ee2d35dd48895e950123e0c592 ===
+REPOSO: no hay WP activo.
+
+  Estado VÁLIDO: la fábrica no tiene trabajo en curso.
+  El guard deniega toda escritura ordinaria mientras dure (fail-closed).
+  Para iniciar un WP: escribe su ID en work-packages/ACTIVE.
+
+=== EXIT: 0 ===
+
+=== COMANDO: python3 evidence/WP-000/checks/check-manual.py ===
+=== FECHA: 2026-12-19T18:29:30Z ===
+=== COMMIT: 6e3ceaaf67d675ee2d35dd48895e950123e0c592 ===
+=== SALIDA JSON por líneas (se conservan los espacios y saltos) ===
+[
+  "==============================================================\n",
+  " Manual — enlaces internos y placeholders de instalación\n",
+  "==============================================================\n",
+  "\n",
+  "--- Enlaces internos (15 archivos) ---\n",
+  "  OK    docs/manual/01-instalacion.md                \n",
+  "  OK    docs/manual/02-ciclo-de-un-wp.md             \n",
+  "  OK    docs/manual/03-redactar-un-wp.md             \n",
+  "  OK    docs/manual/04-agentes.md                    \n",
+  "  OK    docs/manual/05-bloqueos-y-parada.md          \n",
+  "  OK    docs/manual/06-costes-y-metricas.md          \n",
+  "  OK    docs/manual/07-troubleshooting.md            \n",
+  "  OK    docs/manual/08-productor-alcance-fda-wp018.md \n",
+  "  OK    docs/manual/09-piloto-supervisado.md         \n",
+  "  OK    docs/manual/10-coste-por-fase.md             \n",
+  "  OK    docs/manual/11-diagnostico.md                \n",
+  "  OK    docs/manual/12-captura-consumo.md            \n",
+  "  OK    docs/manual/13-biblioteca-regresiones.md     \n",
+  "  OK    docs/manual/MANUAL.md                        \n",
+  "  OK    CLAUDE.md                                    \n",
+  "\n",
+  "  Enlaces internos comprobados: 142\n",
+  "\n",
+  "--- Placeholders en docs/manual/01-instalacion.md ---\n",
+  "  OK    {{COMANDOS_VALIDACION}}\n",
+  "  OK    {{PROPIEDAD_COMPONENTES}}\n",
+  "  OK    {{PRESUPUESTOS_Y_MODELOS}}\n",
+  "\n",
+  "--- Estado de los archivos parametrizables (informativo) ---\n",
+  "  instanciado CODEOWNERS                        sin marcador (valor real aplicado)\n",
+  "  plantilla  .github/workflows/ci.yml           conserva {{COMANDOS_VALIDACION}}\n",
+  "  plantilla  .github/workflows/claude.yml       conserva {{PRESUPUESTOS_Y_MODELOS}}\n",
+  "  plantilla  .github/workflows/code-review.yml  conserva {{PRESUPUESTOS_Y_MODELOS}}\n",
+  "\n",
+  "  3 sin instanciar · 1 instanciados\n",
+  "  Nota: instalación parcial. Es lo esperado mientras el repo sirva\n",
+  "        de plantilla y de sandbox a la vez.\n",
+  "\n",
+  "==============================================================\n",
+  " RESULTADO: 0 fallos\n",
+  "==============================================================\n"
+]
+=== EXIT: 0 ===
+
+=== COMANDO: python3 -I -B -m unittest discover -s tests/regresiones -v ===
+=== FECHA: 2026-12-19T18:29:30Z ===
+=== COMMIT: 6e3ceaaf67d675ee2d35dd48895e950123e0c592 ===
+test_caso_omitido_no_permite_un_resultado_global_correcto (test_regresiones.Biblioteca.test_caso_omitido_no_permite_un_resultado_global_correcto) ... ok
+test_caso_omitido_paso_ausente_o_desordenado (test_regresiones.Biblioteca.test_caso_omitido_paso_ausente_o_desordenado) ... ok
+test_catalogo_rechaza_duplicados_y_referencias_rotas (test_regresiones.Biblioteca.test_catalogo_rechaza_duplicados_y_referencias_rotas) ... ok
+test_ejecuta_las_pruebas_de_costes_seleccionadas (test_regresiones.Biblioteca.test_ejecuta_las_pruebas_de_costes_seleccionadas) ... ok
+test_ensayo_y_cinco_regresiones_aisladas (test_regresiones.Biblioteca.test_ensayo_y_cinco_regresiones_aisladas) ... ok
+test_fallo_error_omision_y_exito (test_regresiones.Biblioteca.test_fallo_error_omision_y_exito) ... ok
+test_inventario_completo_sin_ejecucion (test_regresiones.Biblioteca.test_inventario_completo_sin_ejecucion) ... ok
+test_observacion_requiere_revision_y_wp_correctos (test_regresiones.Biblioteca.test_observacion_requiere_revision_y_wp_correctos) ... ok
+test_plan_interfaz_detalla_pasos_y_cubre_permisos_desde_riesgo_bajo (test_regresiones.Biblioteca.test_plan_interfaz_detalla_pasos_y_cubre_permisos_desde_riesgo_bajo) ... ok
+test_rechaza_ambiguedad_y_entrada_invalida (test_regresiones.Biblioteca.test_rechaza_ambiguedad_y_entrada_invalida) ... ok
+test_riesgo_amplia_sin_perder_regresiones (test_regresiones.Biblioteca.test_riesgo_amplia_sin_perder_regresiones) ... ok
+test_sin_trazas_o_selecciones_ambiguas (test_regresiones.Biblioteca.test_sin_trazas_o_selecciones_ambiguas) ... ok
+test_union_y_orden_estable (test_regresiones.Biblioteca.test_union_y_orden_estable) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 3.836s
+
+OK
+
+=== EXIT: 0 ===
+
+=== COMANDO: python3 -I -B scripts/regresiones.py WP-025 ejecutar --areas todas --riesgo alto --origen ensayo < tests/regresiones/ensayo.json ===
+=== FECHA: 2026-12-19T18:29:37Z ===
+=== COMMIT: 6e3ceaaf67d675ee2d35dd48895e950123e0c592 ===
+{"wp": "WP-025", "modo": "ejecutar", "riesgo": "alto", "areas": ["costes", "diagnostico", "consumo", "interfaz"], "origen": "ensayo", "revision": null, "estado": "ensayo_correcto", "resumen": {"seleccionadas": 55, "previstas": 0, "correctas": 55, "omitidas": 0, "fallos": 0, "errores": 0}, "casos": [{"id": "COS-01", "area": "costes", "prueba": "test_historial_acumulado_y_grupos", "fuente": "WP-022", "esencial": true, "estado": "correcta"}, {"id": "COS-02", "area": "costes", "prueba": "test_perfiles_cambian_prevision_sin_tocar_historia", "fuente": "WP-022", "esencial": false, "estado": "correcta"}, {"id": "COS-03", "area": "costes", "prueba": "test_importe_ausente_no_se_sustituye_por_estimacion", "fuente": "WP-022", "esencial": true, "estado": "correcta"}, {"id": "COS-04", "area": "costes", "prueba": "test_sin_eventos_no_es_gratis", "fuente": "WP-022", "esencial": false, "estado": "correcta"}, {"id": "COS-05", "area": "costes", "prueba": "test_sin_tipo_de_cambio", "fuente": "WP-022", "esencial": false, "estado": "correcta"}, {"id": "COS-06", "area": "costes", "prueba": "test_sin_tokens_o_precio_no_inventa_simulacion", "fuente": "WP-022", "esencial": false, "estado": "correcta"}, {"id": "COS-07", "area": "costes", "prueba": "test_reserva_limite_exacto_y_exceso_incluso_si_falta_coste", "fuente": "WP-022", "esencial": true, "estado": "correcta"}, {"id": "COS-08", "area": "costes", "prueba": "test_identidad_y_perfil", "fuente": "WP-022", "esencial": false, "estado": "correcta"}, {"id": "COS-09", "area": "costes", "prueba": "test_duplicados_y_esquema_cerrado", "fuente": "WP-022", "esencial": false, "estado": "correcta"}, {"id": "COS-10", "area": "costes", "prueba": "test_valores_invalidos", "fuente": "WP-022", "esencial": false, "estado": "correcta"}, {"id": "COS-11", "area": "costes", "prueba": "test_contexto_largo_no_se_cotiza_como_corto", "fuente": "WP-022", "esencial": false, "estado": "correcta"}, {"id": "COS-12", "area": "costes", "prueba": "test_clave_wp_repetida_como_unica_diferencia", "fuente": "WP-022/C1", "esencial": true, "estado": "correcta"}, {"id": "DIA-01", "area": "diagnostico", "prueba": "test_pr90_real_y_modo_estricto", "fuente": "WP-023", "esencial": true, "estado": "correcta"}, {"id": "DIA-02", "area": "diagnostico", "prueba": "test_indicio_git_no_demuestra_fusion", "fuente": "WP-023", "esencial": false, "estado": "correcta"}, {"id": "DIA-03", "area": "diagnostico", "prueba": "test_abierta_cerrada_y_ajena", "fuente": "WP-023", "esencial": false, "estado": "correcta"}, {"id": "DIA-04", "area": "diagnostico", "prueba": "test_aceptacion_separada_y_vinculada", "fuente": "WP-023", "esencial": true, "estado": "correcta"}, {"id": "DIA-05", "area": "diagnostico", "prueba": "test_sin_pruebas_y_sin_active", "fuente": "WP-023", "esencial": false, "estado": "correcta"}, {"id": "DIA-06", "area": "diagnostico", "prueba": "test_activo_ya_integrado_y_estado_done_sin_fusion", "fuente": "WP-023", "esencial": false, "estado": "correcta"}, {"id": "DIA-07", "area": "diagnostico", "prueba": "test_fallo_truncamiento_y_comando_distinto", "fuente": "WP-023", "esencial": true, "estado": "correcta"}, {"id": "DIA-08", "area": "diagnostico", "prueba": "test_ciclo_posterior_sin_prueba_no_hereda_verde", "fuente": "WP-023", "esencial": true, "estado": "correcta"}, {"id": "DIA-09", "area": "diagnostico", "prueba": "test_pr_incompatible", "fuente": "WP-023", "esencial": false, "estado": "correcta"}, {"id": "DIA-10", "area": "diagnostico", "prueba": "test_contratos_y_estados_ambiguos", "fuente": "WP-023", "esencial": false, "estado": "correcta"}, {"id": "DIA-11", "area": "diagnostico", "prueba": "test_entrada_invalida_no_se_refleja", "fuente": "WP-023", "esencial": false, "estado": "correcta"}, {"id": "DIA-12", "area": "diagnostico", "prueba": "test_git_rechaza_enlace_sin_leer_su_destino", "fuente": "WP-023", "esencial": false, "estado": "correcta"}, {"id": "DIA-13", "area": "diagnostico", "prueba": "test_entrega_conciliada_sin_avisos", "fuente": "WP-023", "esencial": false, "estado": "correcta"}, {"id": "DIA-14", "area": "diagnostico", "prueba": "test_contrato_de_otro_wp_y_revision_invalida", "fuente": "WP-023", "esencial": false, "estado": "correcta"}, {"id": "DIA-15", "area": "diagnostico", "prueba": "test_sin_pr_en_git_y_base_desconocida", "fuente": "WP-023", "esencial": false, "estado": "correcta"}, {"id": "DIA-16", "area": "diagnostico", "prueba": "test_marcadores_incoherentes", "fuente": "WP-023", "esencial": false, "estado": "correcta"}, {"id": "DIA-17", "area": "diagnostico", "prueba": "test_c2_con_o_sin_barras_exteriores", "fuente": "WP-023/C1", "esencial": true, "estado": "correcta"}, {"id": "DIA-18", "area": "diagnostico", "prueba": "test_opciones_repetidas_en_ambos_ordenes", "fuente": "WP-023/C1", "esencial": true, "estado": "correcta"}, {"id": "DIA-19", "area": "diagnostico", "prueba": "test_c2_truncado_rechaza_el_informe_aunque_c1_sea_correcto", "fuente": "WP-023/C2", "esencial": true, "estado": "correcta"}, {"id": "USO-01", "area": "consumo", "prueba": "test_codex_saneado_y_estimacion_sin_doble_conteo", "fuente": "WP-024", "esencial": true, "estado": "correcta"}, {"id": "USO-02", "area": "consumo", "prueba": "test_claude_error_subagentes_y_conciliacion", "fuente": "WP-024", "esencial": true, "estado": "correcta"}, {"id": "USO-03", "area": "consumo", "prueba": "test_mezcla_y_acumulados", "fuente": "WP-024", "esencial": true, "estado": "correcta"}, {"id": "USO-04", "area": "consumo", "prueba": "test_codex_fallo_y_flujo_sin_final", "fuente": "WP-024", "esencial": false, "estado": "correcta"}, {"id": "USO-05", "area": "consumo", "prueba": "test_falta_cache_y_coste_no_atribuible", "fuente": "WP-024", "esencial": false, "estado": "correcta"}, {"id": "USO-06", "area": "consumo", "prueba": "test_fuente_divergente_y_modelos_no_cuadran", "fuente": "WP-024", "esencial": false, "estado": "correcta"}, {"id": "USO-07", "area": "consumo", "prueba": "test_duplicados_y_wp_ajeno", "fuente": "WP-024", "esencial": false, "estado": "correcta"}, {"id": "USO-08", "area": "consumo", "prueba": "test_validacion_de_la_entrada", "fuente": "WP-024", "esencial": false, "estado": "correcta"}, {"id": "USO-09", "area": "consumo", "prueba": "test_tarifa_ausente_y_contexto_largo", "fuente": "WP-024", "esencial": false, "estado": "correcta"}, {"id": "USO-10", "area": "consumo", "prueba": "test_extracto_historico_real", "fuente": "WP-024", "esencial": false, "estado": "correcta"}, {"id": "USO-11", "area": "consumo", "prueba": "test_cruce_y_modelo_observado", "fuente": "WP-024", "esencial": true, "estado": "correcta"}, {"id": "USO-12", "area": "consumo", "prueba": "test_precio_no_identificado_no_equivale_a_cero", "fuente": "WP-024", "esencial": false, "estado": "correcta"}, {"id": "USO-13", "area": "consumo", "prueba": "test_invocacion_ausente_impide_total_del_wp", "fuente": "WP-024", "esencial": true, "estado": "correcta"}, {"id": "USO-14", "area": "consumo", "prueba": "test_c1_unicode_en_jsonl", "fuente": "WP-024/C1", "esencial": true, "estado": "correcta"}, {"id": "USO-15", "area": "consumo", "prueba": "test_c1_metadatos_claude_incompletos", "fuente": "WP-024/C1", "esencial": true, "estado": "correcta"}, {"id": "USO-16", "area": "consumo", "prueba": "test_c1_precio_desconocido_negativo", "fuente": "WP-024/C1", "esencial": true, "estado": "correcta"}, {"id": "USO-17", "area": "consumo", "prueba": "test_c1_sesion_no_es_modelo_claude", "fuente": "WP-024/C1", "esencial": true, "estado": "correcta"}, {"id": "USO-18", "area": "consumo", "prueba": "test_c1_hilo_no_es_modelo_codex", "fuente": "WP-024/C1", "esencial": true, "estado": "correcta"}, {"id": "USO-19", "area": "consumo", "prueba": "test_c1_sesion_no_es_etiqueta", "fuente": "WP-024/C1", "esencial": true, "estado": "correcta"}, {"id": "UI-01", "area": "interfaz", "prueba": "recarga_lenta", "fuente": "WP-025", "estado": "correcta"}, {"id": "UI-02", "area": "interfaz", "prueba": "error_y_recuperacion", "fuente": "WP-025", "estado": "correcta"}, {"id": "UI-03", "area": "interfaz", "prueba": "conservar_seleccion", "fuente": "WP-025", "estado": "correcta"}, {"id": "UI-04", "area": "interfaz", "prueba": "caducidad", "fuente": "WP-025", "estado": "correcta"}, {"id": "UI-05", "area": "interfaz", "prueba": "revocacion", "fuente": "WP-025", "estado": "correcta"}]}
+
+=== EXIT: 0 ===
+
+=== COMANDO: python3 scripts/check_scope.py WP-025 "${WP025_CONTRACT_BASE:?}...HEAD" ===
+=== FECHA: 2026-12-19T18:29:49Z ===
+=== COMMIT: 6e3ceaaf67d675ee2d35dd48895e950123e0c592 ===
+OK
+{"base": "a1bfa2d01b50e1d7b6251f0d75de43d1b8a405e9", "contrato": "work-packages/WP-025-biblioteca-regresiones.md", "contrato_blob": "cca8d455662c518ed1f9d1f45d53236815e7092d", "head": "HEAD", "merge_base": "a1bfa2d01b50e1d7b6251f0d75de43d1b8a405e9", "violaciones": [], "wp": "WP-025"}
+
+=== EXIT: 0 ===
