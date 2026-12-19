@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "wp": "WP-033",
+  "paquete": {
+    "leccion": "ERR-001/v1",
+    "procedencia": {
+      "repositorio": "FDA-Template/fda-template",
+      "revision": "92dc4b68eead31e560690868b61644601ea4ad59",
+      "origen": "WP-022",
+      "hallazgo": "H1"
+    },
+    "regla": "Partir de un JSON válido y repetir solo una clave con el mismo valor.",
+    "control": "{\"nivel\":2}",
+    "variante": "{\"nivel\":2,\"nivel\":2}"
+  },
+  "contexto": {
+    "destino": "laboratorio-b",
+    "wp": "WP-901",
+    "leccion": "ERR-001/v1",
+    "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "politica": "claves_unicas"
+  },
+  "autorizacion": {
+    "destino": "laboratorio-b",
+    "wp": "WP-901",
+    "leccion": "ERR-001/v1",
+    "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "aprobada": true
+  },
+  "pr": {
+    "destino": "laboratorio-b",
+    "wp": "WP-901",
+    "leccion": "ERR-001/v1",
+    "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "numero": 17,
+    "estado": "abierta"
+  }
+}

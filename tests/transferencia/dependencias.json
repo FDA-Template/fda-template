@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "wp": "WP-033",
+  "riesgo": "alto",
+  "cambios": [
+    "scripts/coste_fases.py",
+    "scripts/regresiones_auto.py"
+  ]
+}
