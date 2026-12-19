@@ -78,7 +78,7 @@
       "modelo": "gpt-6.2-sol",
       "esfuerzo": "medium",
       "limite": 6,
-      "respuesta": null,
+      "respuesta": "APPAPA",
       "ms": null,
       "usd": null
     },
@@ -89,7 +89,7 @@
       "modelo": "gpt-6.2-sol",
       "esfuerzo": "medium",
       "limite": 6,
-      "respuesta": null,
+      "respuesta": "APPAPA",
       "ms": null,
       "usd": null
     },
@@ -100,7 +100,7 @@
       "modelo": "gpt-6.2-sol",
       "esfuerzo": "medium",
       "limite": 6,
-      "respuesta": null,
+      "respuesta": "PAAPPA",
       "ms": null,
       "usd": null
     },
@@ -111,7 +111,7 @@
       "modelo": "gpt-6.2-sol",
       "esfuerzo": "medium",
       "limite": 6,
-      "respuesta": null,
+      "respuesta": "PAAPPA",
       "ms": null,
       "usd": null
     }
