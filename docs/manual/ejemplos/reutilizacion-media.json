@@ -10,7 +10,7 @@
     "errores": "ValueError",
     "efectos": "ninguno"
   },
-  "huella": "0000000000000000000000000000000000000000000000000000000000000000",
+  "huella": "17ffde015a47d800cd8bdc46c33252422e30a0150aade162e5703510202e2b12",
   "evaluaciones": {
     "tests/descubrimiento/ejemplo/calculos.py:4": {
       "relacion": "aplicable",

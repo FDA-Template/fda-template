@@ -10,7 +10,7 @@
     "errores": "ValueError",
     "efectos": "lectura_de_pruebas"
   },
-  "huella": "0000000000000000000000000000000000000000000000000000000000000000",
+  "huella": "dea264e7ffdca388b71ac9b8df8257e9f894313618fc1c8cc5c8330ea1f026e7",
   "evaluaciones": {
     "scripts/regresiones.py:54": {
       "relacion": "aplicable",
