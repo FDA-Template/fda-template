@@ -187,3 +187,37 @@ class Seleccion(unittest.TestCase):
             destino[ruta[-1]] = valor
             with self.subTest(ruta=ruta):
                 self.cli(entrada=json.dumps(d), salida=2)
+
+    def test_proveedor_no_confirma_edicion_para_revision(self):
+        peticion = dict(modelo="experto", fase="revision_plan", permiso="edicion_simulada",
+                        limite_usd="0.04")
+        recibo = sm.invocar(peticion, self.d["proveedores"])
+        self.assertEqual(recibo["permiso"], "lectura")
+        self.assertEqual(sm.contrastar(peticion, recibo, self.plan["tarifas"]["experto"]),
+                         "respuesta_incompatible")
+
+    def test_coste_faltante_y_contexto_no_cotizable(self):
+        self.d["proveedores"]["base"]["tokens"]["entrada"] = 272001
+        r = self.cli(salida=1)
+        self.assertEqual(r["motivo"], "recibo_incompleto")
+        self.assertEqual(len(r["pasos"]), 1)
+        self.assertEqual(Decimal(r["total"]["usd_total"]), Decimal("0.01"))
+        self.d["proveedores"]["base"]["usd"] = None
+        r = self.cli(salida=1)
+        self.assertIsNone(r["pasos"][0]["acumulado_usd"])
+        self.assertIsNone(r["total"]["usd_total"])
+
+    def test_tope_cero_no_envia_y_no_inventa_consumo(self):
+        self.plan["presupuesto_eur"] = "0"
+        self.plan["reserva_eur"] = "0"
+        r = self.cli(salida=1)
+        self.assertEqual(r["motivo"], "saldo_insuficiente")
+        self.assertEqual(r["total"]["llamadas"], 0)
+        self.assertIsNone(r["total"]["usd_total"])
+
+    def test_tarifa_con_cache_y_razonamiento_incluidos(self):
+        self.d["proveedores"]["base"]["tokens"]["cache"] = 2000
+        self.d["proveedores"]["base"]["usd"] = "0.0082"
+        r = self.cli()
+        self.assertEqual(Decimal(r["total"]["usd_total"]), Decimal("0.1446"))
+        self.assertEqual(r["total"]["tokens_conocidos"], 56000)
