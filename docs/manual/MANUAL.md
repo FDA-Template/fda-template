@@ -68,6 +68,7 @@ práctica obligatoria; no demuestra una barrera automática de integración.
 | [07 — Troubleshooting](07-troubleshooting.md) | Cuando algo no funciona |
 | [08 — Productor Alcance FDA WP-018](08-productor-alcance-fda-wp018.md) | Para preparar y verificar la recuperación de push de DOR-7 |
 | [09 — Piloto supervisado](09-piloto-supervisado.md) | Para la primera entrega externa y su evaluación bajo DEC-018 |
+| [10 — Coste por fase](10-coste-por-fase.md) | Para contrastar modelos, tokens, importes y margen antes de continuar |
 
 ## Documentos fundacionales
 

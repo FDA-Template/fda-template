@@ -27,6 +27,12 @@ CÓMO USAR ESTA PLANTILLA
 <!-- En el objetivo: resultado útil y FDA reutilizada o fricción demostrada.
      «Sin cambio de FDA necesario» es válido; no añade un gate. -->
 
+<!-- Antes de implementar, contrastar con el objetivo. Qué se reutiliza, opción
+     mínima, alternativa si procede, motivo y señal para reconsiderar. Indicar
+     quién revisó el plan y el resultado. Para cada fase, prueba, responsable,
+     perfil previsto, fuente de uso y reserva para revisar. Manual 09 y 10.
+     Solo una segunda opinión de planificación si está prevista y autorizada. -->
+
 ## Alcance (incluido / fuera de alcance)
 
 **Incluido:**
@@ -169,8 +175,11 @@ BUENAS PRÁCTICAS
 - [ ] `cost.md` con el coste de la sesión
 - [ ]
 
-<!-- Cierre en la ficha existente: resultado/estado, fricción o ninguna,
-     y siguiente paso; sin informe o aprobación adicionales. -->
+<!-- Por fase, resultado y evidencia, capa, modelo real, consumo acumulado,
+     fallos y correcciones. Marcar lagunas. Conservar cost.md como registro.
+     Cierre en una línea de la ficha existente con inicio, demo, decisión,
+     esfuerzo humano, coste, aprendizaje o fricción y siguiente paso. Distinguir
+     revisión, fusión y aceptación. Sin informe ni aprobación adicionales. -->
 
 ## Condiciones de parada específicas
 

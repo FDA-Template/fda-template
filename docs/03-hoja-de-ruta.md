@@ -1,6 +1,6 @@
 # Hoja de ruta — FDA mediante entregas supervisadas
 
-**Revisión:** 2026-11-13 · **Decisión:** [DEC-018](../specs/decisions/DEC-018-entregas-supervisadas.md).
+**Revisión:** 2026-12-19 · **Decisión:** [DEC-018](../specs/decisions/DEC-018-entregas-supervisadas.md).
 **Vigencia:** modo supervisado integrado por PR87 y excepción de instancia por
 PR88. La pausa ordinaria se conserva; las entregas externas necesitan su contrato
 y autoridad propios. Esta revisión de rumbo no amplía esa autoridad.
@@ -12,6 +12,37 @@ AI-Comercial-System y su evolución hacia Agent OS. Reutilizar la fábrica actua
 y mejorarla por necesidades demostradas, sin exigir una reforma por cada función
 ni confundir producto entregado con autonomía o eficiencia probadas de FDA.
 
+## Paréntesis de mejora de la FDA · 19 de diciembre de 2026
+
+Durante WP-022 se aplaza abrir desarrollo de producto. Se conserva el trabajo en
+curso en cada destino. La decisión del operador cubre [solo esta entrega](../work-packages/WP-022-coste-por-fase.md).
+La tabla ordena por utilidad y dependencia. Las filas posteriores son propuestas
+para contrastar en trabajo real, sin abrir otra cadena de WPs de plataforma.
+
+| Orden | Mejora y motivo | Cómo decidir si sirve |
+|---|---|---|
+| 1 · WP-022 | Revisar el plan antes de gastar. Identificar fase, capa, modelo y reintentos. Comparar perfiles sin afectar al ejecutor. | Un caso reproducible separa las cifras desconocidas y las simulaciones, conserva el gasto al cambiar de perfil y detecta si falta margen para revisar. |
+| 2 · Al retomar | Reconciliar estado en lectura. Un índice reducido reúne contrato, revisión de origen, último intento, PR, resultado de pruebas, integración y aceptación. | Una sesión nueva identifica discrepancias y la decisión pendiente sin escribir ni confundir una PR integrada con aceptación del usuario. Anotar los enlaces en la ficha existente. |
+| 3 · Primera medición real | Capturar uso por llamada en el entorno autorizado, incluidos coordinación, fallos y revalidación. Señalar lagunas antes de escoger modelos por precio. | Contrastar identificadores y suma con una fuente admitida por WP. Explicar cualquier diferencia y mostrar cobertura, tiempo humano y coste por entrega aceptada. |
+| 4 · Reducir correcciones | Convertir fallos conocidos en regresiones reutilizables. Ajustar profundidad al riesgo. Para interfaces, probar recarga lenta, error y recuperación, selección, caducidad y revocación durante la sesión. | Comparar tres entregas similares. Buscar mediana de hasta una corrección sin perder defectos conocidos. Registrar omisiones, no solo rapidez. Tres casos orientan, no demuestran ahorro. |
+| 5 · Selección efectiva | Ensayar perfiles por fase con un límite previo a cada llamada, reserva para la revisión, coste observado y parada ante proveedor no disponible. | En ensayo aislado, modelo y permisos coinciden con la política. Un cambio de perfil es reversible y no eleva privilegios. No cambiar runtime sin la decisión correspondiente. |
+| 6 · Aprendizaje | Evaluar una instrucción especializada con y sin ella en los mismos casos, alternando el orden y ocultando la variante al revisor. | Adoptarla por PR solo si mejora detección, tiempo o coste sin empeorar los demás criterios acordados. Vincular cada propuesta a su caso y retirar la que falle. |
+
+**Salida y vuelta al producto.** Tras la decisión humana sobre la PR de WP-022,
+retomar el contrato y el último compromiso del destino, comprobar en lectura
+qué está integrado y resolver primero la prueba de utilidad pendiente con la
+persona usuaria. Preservar el conjunto de referencia, alternar el orden de las
+dos formas de consulta y registrar tiempo, omisiones, correcciones y pasos
+extra. Decidir el cambio mínimo con esos resultados. Mantener los datos del
+producto en su repositorio. La autorización de WP-022 acaba en su PR.
+
+Se adopta la ficha única de IA-lab, la revisión proporcional y comparación de
+RSC y la separación de pruebas automáticas, juicio técnico y decisión humana
+de Factory. De Hermes se propone la continuidad por evidencias enlazadas.
+Git sigue siendo la fuente de verdad. No se conectan servicios, se delega la
+fusión ni se habilita un orquestador. Siguen vigentes DEC-018 y las condiciones
+de ADR-001 para una orquestación propia.
+
 ## 1. Estado y siguiente entrega
 
 | Elemento | Estado acreditado / siguiente acción |
@@ -21,6 +52,7 @@ ni confundir producto entregado con autonomía o eficiencia probadas de FDA.
 | Pausa de DEC-003 | Continúa para operación ordinaria/autónoma. DEC-018 permite preparar el piloto supervisado con gates propios. |
 | WP-016, WP-018 y OF1 | Fuera de la prioridad inmediata; no se reabren, ejecutan ni declaran resueltos. Mantienen contratos, costes e historia. |
 | WP-019 / WP-020 | Integrados en main por PR87/88. Excepciones específicas conservadas; `ACTIVE` de FDA permanece en reposo. |
+| WP-021 | Integrado por PR89. Se conserva la ficha de resultado y aprendizaje del encargo. |
 | Primera entrega externa | Documentos anidados corregidos e integrados en knowledge-base PR1 (22-10-2026); evidencia privada en el destinatario. Rentabilidad no demostrada. |
 | Recorrido comercial | Voz local con datos ficticios y accesos Mac comprobados; cupo configurable offline integrado en voice-gateway PR10 (09-11-2026). Uso recurrente y validación comercial pendientes. |
 | Agent OS | Evolución prevista de AI-Comercial-System; no se crea ahora otro repositorio ni un núcleo general. |
@@ -71,7 +103,9 @@ con una prueba pequeña presupuestada. No prometer una solución universalmente
 óptima ni añadir infraestructura por un crecimiento hipotético. El operador
 decide utilidad, prioridades y gasto; no sustituye una revisión técnica experta.
 
-## 5. Secuencia de trabajo
+## 5. Secuencia de trabajo del piloto
+
+Los primeros hitos tienen su estado en §1. El paréntesis anterior fija la prioridad inmediata.
 
 1. **WP-019: concretar el cambio de rumbo.** Una PR documental con revisión
    independiente. Integración humana; no activa por sí sola un piloto.
