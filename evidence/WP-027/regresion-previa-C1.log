@@ -1,0 +1,8 @@
+Sondas añadidas antes de corregir H1 sobre ac7b932. Resumen sin rutas locales.
+python3 -I -B -m unittest discover -s tests/aprendizaje -v -k test_c1_
+FAIL: test_c1_cegar_rechaza_codigo_ajeno_sin_reflejarlo (test_aprendizaje.Aprendizaje.test_c1_cegar_rechaza_codigo_ajeno_sin_reflejarlo)
+FAIL: test_c1_cegar_rechaza_dictamen_de_tipo_invalido (test_aprendizaje.Aprendizaje.test_c1_cegar_rechaza_dictamen_de_tipo_invalido)
+FAIL: test_c1_cegar_rechaza_dictamen_discrepante_y_acepta_el_corregido (test_aprendizaje.Aprendizaje.test_c1_cegar_rechaza_dictamen_discrepante_y_acepta_el_corregido)
+Ran 3 tests in 0.279s
+FAILED (failures=3)
+EXIT 1
