@@ -134,3 +134,12 @@ class CosteFases(unittest.TestCase):
     def test_contexto_largo_no_se_cotiza_como_corto(self):
         self.first["tokens"]["entrada"] = 272001
         self.assertIsNone(self.cli()["simulaciones_usd"]["equilibrado"])
+
+    def test_clave_wp_repetida_como_unica_diferencia(self):
+        valido = json.dumps(self.data)
+        self.assertEqual(self.cli(raw=valido)["wp"], "WP-900")
+        clave = '"wp": "WP-900"'
+        self.assertEqual(valido.count(clave), 1)
+        repetido = valido.replace(clave, clave + ", " + clave, 1)
+        self.assertEqual(json.loads(repetido), self.data)
+        self.cli(raw=repetido, code=2)
