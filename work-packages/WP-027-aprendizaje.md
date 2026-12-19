@@ -1,6 +1,6 @@
 # WP-027 — Aprendizaje mediante comparación ciega de instrucciones
 
-estado: in_progress
+estado: in_review
 prioridad: P0
 agente_responsable: Codex por delegación puntual del operador
 agente_revisor: GPT-6.3 Astra high, contexto nuevo, solo lectura y lente de seguridad
