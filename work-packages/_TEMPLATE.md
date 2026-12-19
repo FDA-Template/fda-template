@@ -38,6 +38,13 @@ CÓMO USAR ESTA PLANTILLA
      ausencia de coincidencias, omisiones o consulta no disponible.
      Usar una descripción saneada del trabajo. -->
 
+<!-- Transferencia entre proyectos (manual 21), si procede. En origen revisar
+     procedencia, vigencia, derecho a compartir y ejemplo sintético sin datos
+     privados. En destino registrar compatibilidad, versión de la lección,
+     pruebas, autorización del WP, revisión de código y PR de adopción.
+     Revalidar si cambia la versión. No copiar el expediente entre proyectos
+     ni confundir una simulación con permiso, fusión o aceptación de uso. -->
+
 <!-- Descubrimiento (manual 17). Para Python y dentro del alcance autorizado,
      anotar revisión y directorios consultados, candidatas con ruta y línea,
      usos y pruebas relevantes, dudas y omisiones. Indicar si no se encontró

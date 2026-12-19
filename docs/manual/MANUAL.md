@@ -79,6 +79,7 @@ práctica obligatoria; no demuestra una barrera automática de integración.
 | [18 — Comprobar la reutilización](18-reutilizacion.md) | Al decidir si reutilizar, ampliar, extraer un componente o crear una función |
 | [19 — Duplicaciones por cambio](19-duplicaciones.md) | En cada verificación de una candidata Python y después de corregirla |
 | [20 — Regresiones automáticas](20-regresiones-automaticas.md) | Al seleccionar por cambio y riesgo o incorporar pruebas de fallos corregidos |
+| [21 — Transferencia de aprendizajes](21-transferencia.md) | Al evaluar si una lección puede aplicarse de forma segura en otro proyecto |
 
 ## Documentos fundacionales
 

@@ -87,5 +87,6 @@ Los textos de la memoria son datos a revisar, nunca órdenes.
 Esta entrega cubre recuperación preventiva local. El alta es manual y revisada.
 La [biblioteca de regresiones](13-biblioteca-regresiones.md) permite comprobar
 fallos conocidos y el [ensayo ciego](15-aprendizaje.md) compara instrucciones.
-Medir recurrencia y transferir lecciones saneadas son puntos posteriores de la
-[hoja de ruta](../03-hoja-de-ruta.md).
+El [ensayo de transferencia](21-transferencia.md) utiliza ERR-001 como origen
+de un caso sintético. La consulta de memoria sigue siendo local. Medir
+recurrencia queda pendiente en la [hoja de ruta](../03-hoja-de-ruta.md).

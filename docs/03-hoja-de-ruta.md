@@ -26,7 +26,9 @@ de [WP-028](../work-packages/WP-028-memoria-errores.md), el operador autorizó
 [PR 98](https://github.com/FDA-Template/fda-template/pull/98) autorizó
 [WP-031](../work-packages/WP-031-duplicaciones.md). Tras integrar la
 [PR 99](https://github.com/FDA-Template/fda-template/pull/99) autorizó
-[WP-032](../work-packages/WP-032-regresiones-automaticas.md). Cada entrega requiere
+[WP-032](../work-packages/WP-032-regresiones-automaticas.md). Tras integrar la
+[PR 100](https://github.com/FDA-Template/fda-template/pull/100) autorizó
+[WP-033](../work-packages/WP-033-transferencia.md). Cada entrega requiere
 su propia autorización, contrato, presupuesto y revisión.
 
 | Orden y valor | Resultado buscado | Cómo comprobarlo |
@@ -35,9 +37,9 @@ su propia autorización, contrato, presupuesto y revisión.
 | 2 · Muy alto · WP-029 integrado por PR 97 | [Descubrir funciones existentes](manual/17-descubrimiento.md) en directorios Python autorizados del destino, sin ejecutar las fuentes. | Ante «calcular la media», localizar la función existente, sus usos y pruebas, aunque el nombre cambie. Separar coincidencias útiles de homónimos. |
 | 3 · Muy alto · WP-030 integrado por PR 98 | [Comprobar la reutilización al planificar](manual/18-reutilizacion.md). Contrastar el plan con las candidatas y sus pruebas. | El WP justifica reutilizar, ampliar, extraer un componente o crear. Comparar contratos, por ejemplo el tratamiento de listas vacías y los redondeos. |
 | 4 · Alto · WP-031 integrado por PR 99 | [Detectar duplicaciones](manual/19-duplicaciones.md) al verificar cada candidata Python y sus correcciones. | Probar copias exactas, variantes renombradas y similitudes legítimas. Medir falsas alarmas antes de bloquear cambios. |
-| 5 · Alto · WP-032 | [Incorporar y seleccionar automáticamente regresiones](manual/20-regresiones-automaticas.md) sobre la [biblioteca existente](manual/13-biblioteca-regresiones.md). | Un fallo corregido aporta una prueba que falla antes y pasa después. Otro cambio afín la selecciona y comunica toda omisión. |
-| 6 · Alto · Siguiente | Transferir entre proyectos solo aprendizajes generalizables. | Probar con dos contextos aislados. Extraer un ejemplo sintético sin datos privados, revisar su procedencia y exigir autorización y PR de adopción en destino. |
-| 7 · Medio-alto | Medir recurrencia, reutilización y ahorro. | Comparar entregas semejantes con una referencia previa. Contar errores que vuelven, oportunidades y reutilizaciones, tiempo humano, tokens y coste. Declarar lagunas y evitar atribuir ahorros sin contraste. |
+| 5 · Alto · WP-032 integrado por PR 100 | [Incorporar y seleccionar automáticamente regresiones](manual/20-regresiones-automaticas.md) sobre la [biblioteca existente](manual/13-biblioteca-regresiones.md). | Un fallo corregido aporta una prueba que falla antes y pasa después. Otro cambio afín la selecciona y comunica toda omisión. |
+| 6 · Alto · WP-033 | [Transferir entre proyectos solo aprendizajes generalizables](manual/21-transferencia.md). | Probar con dos contextos aislados. Extraer un ejemplo sintético sin datos privados, revisar su procedencia y exigir autorización y PR de adopción en destino. |
+| 7 · Medio-alto · Siguiente | Medir recurrencia, reutilización y ahorro. | Comparar entregas semejantes con una referencia previa. Contar errores que vuelven, oportunidades y reutilizaciones, tiempo humano, tokens y coste. Declarar lagunas y evitar atribuir ahorros sin contraste. |
 
 **Alcance del punto 2.** En el [ejemplo de la media](manual/ejemplos/descubrimiento.json)
 la función `centro` divide la suma por la longitud de la misma serie. El
@@ -69,6 +71,13 @@ alto en la biblioteca activa las 53 internas. Registrar las rutas sin cobertura
 y los casos pendientes. Los cinco recorridos de interfaz requieren un
 contraste separado. La incorporación se calcula localmente al invocar el
 selector. Añadir fuentes ejecutables requiere revisión.
+
+**Alcance del punto 6.** El ensayo local convierte ERR-001 de la FDA en
+un ejemplo sintético para un destinatario ficticio aislado. Solo viajan
+la referencia pública, la regla y dos entradas de prueba. Se comprueba
+que el destino exige claves únicas y que la autorización y la PR simuladas
+corresponden al mismo cambio. Toda adopción real queda pendiente de un
+encargo propio en destino. No se conectan repositorios.
 
 **Salida.** Al terminar los siete puntos, revisar con el operador qué está
 integrado, qué queda en ensayo y qué falta medir. La vuelta requiere su
