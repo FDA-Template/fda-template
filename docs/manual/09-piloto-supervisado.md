@@ -186,8 +186,10 @@ no bloquean una entrega conforme. Alcance, coste y paradas vigentes se conservan
 alternancia durante el [paréntesis de la FDA](../03-hoja-de-ruta.md).
 Los desarrollos de producto siguen en pausa hasta terminar los seis puntos y
 confirmar la vuelta con el operador. Cada entrega necesita su propia autorización,
-contrato y presupuesto. Tras WP-025 corresponde probar la selección de modelos
-en la propia FDA. La secuencia de producto que figura a continuación queda aplazada.
+contrato y presupuesto. WP-026 permite [ensayar perfiles por fase](14-seleccion-modelos.md)
+en la FDA con proveedores simulados, sin cambiar el ejecutor ni autorizar gasto.
+A continuación corresponde evaluar una instrucción especializada en el punto 6.
+La secuencia de producto que figura a continuación queda aplazada.
 
 [La preparación de knowledge-base](../../evidence/WP-019/piloto-kb.md) identifica
 un defecto pequeño y criterios verificables. Tras aceptar WP-019, el siguiente
