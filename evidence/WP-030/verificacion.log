@@ -1,12 +1,12 @@
 === COMANDO: git diff --check 91f5027279715deec92bf848922e67f29815af8a ===
-=== FECHA: 2026-12-19T20:26:57Z ===
-=== COMMIT: b7b13b59ac1205cc2a4002986bec9dcfa535df98 ===
+=== FECHA: 2026-12-19T20:28:53Z ===
+=== COMMIT: 923d214e832c32c79111a3ae3102771e1bb41b43 ===
 
 === EXIT: 0 ===
 
 === COMANDO: bash tests/governance/check-active.sh ===
-=== FECHA: 2026-12-19T20:26:57Z ===
-=== COMMIT: b7b13b59ac1205cc2a4002986bec9dcfa535df98 ===
+=== FECHA: 2026-12-19T20:28:53Z ===
+=== COMMIT: 923d214e832c32c79111a3ae3102771e1bb41b43 ===
 REPOSO: no hay WP activo.
 
   Estado VÁLIDO: la fábrica no tiene trabajo en curso.
@@ -16,8 +16,8 @@ REPOSO: no hay WP activo.
 === EXIT: 0 ===
 
 === COMANDO: python3 evidence/WP-000/checks/check-manual.py ===
-=== FECHA: 2026-12-19T20:26:57Z ===
-=== COMMIT: b7b13b59ac1205cc2a4002986bec9dcfa535df98 ===
+=== FECHA: 2026-12-19T20:28:53Z ===
+=== COMMIT: 923d214e832c32c79111a3ae3102771e1bb41b43 ===
 === SALIDA JSON por líneas (se conservan los espacios y saltos) ===
 [
   "==============================================================\n",
@@ -70,8 +70,8 @@ REPOSO: no hay WP activo.
 === EXIT: 0 ===
 
 === COMANDO: python3 -I -B -m unittest discover -s tests/reutilizacion -v ===
-=== FECHA: 2026-12-19T20:26:58Z ===
-=== COMMIT: b7b13b59ac1205cc2a4002986bec9dcfa535df98 ===
+=== FECHA: 2026-12-19T20:28:53Z ===
+=== COMMIT: 923d214e832c32c79111a3ae3102771e1bb41b43 ===
 test_ampliar_exige_cambio_y_proteger_usos (test_reutilizacion.Reutilizacion.test_ampliar_exige_cambio_y_proteger_usos) ... ok
 test_busqueda_vacia_no_justifica_crear (test_reutilizacion.Reutilizacion.test_busqueda_vacia_no_justifica_crear) ... ok
 test_cambio_de_wp_o_nueva_candidata_invalida_el_plan (test_reutilizacion.Reutilizacion.test_cambio_de_wp_o_nueva_candidata_invalida_el_plan) ... ok
@@ -94,29 +94,29 @@ test_reutilizar_fda_real (test_reutilizacion.Reutilizacion.test_reutilizar_fda_r
 test_truncamiento_y_ambiguedad_impiden_cerrar (test_reutilizacion.Reutilizacion.test_truncamiento_y_ambiguedad_impiden_cerrar) ... ok
 
 ----------------------------------------------------------------------
-Ran 20 tests in 2.788s
+Ran 20 tests in 2.785s
 
 OK
 
 === EXIT: 0 ===
 
 === COMANDO: python3 -I -B scripts/reutilizacion.py WP-030 revisar tests/descubrimiento/ejemplo < docs/manual/ejemplos/reutilizacion-media.json ===
-=== FECHA: 2026-12-19T20:27:03Z ===
-=== COMMIT: b7b13b59ac1205cc2a4002986bec9dcfa535df98 ===
+=== FECHA: 2026-12-19T20:28:58Z ===
+=== COMMIT: 923d214e832c32c79111a3ae3102771e1bb41b43 ===
 {"wp": "WP-030", "estado": "coherente", "opcion": "ampliar", "comparacion": {"tests/descubrimiento/ejemplo/calculos.py:4": {"relacion": "aplicable", "diferencias": ["redondeo"], "desconocidos": []}, "tests/descubrimiento/ejemplo/calculos.py:10": {"relacion": "ajena"}}, "pendientes": [], "entradas_excluidas": 0, "archivos": 3}
 
 === EXIT: 0 ===
 
 === COMANDO: python3 -I -B scripts/reutilizacion.py WP-030 revisar scripts tests/regresiones < docs/manual/ejemplos/reutilizacion-fda.json ===
-=== FECHA: 2026-12-19T20:27:06Z ===
-=== COMMIT: b7b13b59ac1205cc2a4002986bec9dcfa535df98 ===
-{"wp": "WP-030", "estado": "coherente", "opcion": "reutilizar", "comparacion": {"scripts/regresiones.py:54": {"relacion": "aplicable", "diferencias": [], "desconocidos": []}}, "pendientes": [], "entradas_excluidas": 2, "archivos": 13}
+=== FECHA: 2026-12-19T20:29:02Z ===
+=== COMMIT: 923d214e832c32c79111a3ae3102771e1bb41b43 ===
+{"wp": "WP-030", "estado": "coherente", "opcion": "reutilizar", "comparacion": {"scripts/regresiones.py:54": {"relacion": "aplicable", "diferencias": [], "desconocidos": []}}, "pendientes": [], "entradas_excluidas": 3, "archivos": 13}
 
 === EXIT: 0 ===
 
 === COMANDO: python3 -I -B -m unittest discover -s tests/descubrimiento -v ===
-=== FECHA: 2026-12-19T20:27:09Z ===
-=== COMMIT: b7b13b59ac1205cc2a4002986bec9dcfa535df98 ===
+=== FECHA: 2026-12-19T20:29:04Z ===
+=== COMMIT: 923d214e832c32c79111a3ae3102771e1bb41b43 ===
 test_acentos_orden_y_limites (test_descubrir.Descubrimiento.test_acentos_orden_y_limites) ... ok
 test_c1_alias_condicional_no_se_atribuye (test_descubrir.Descubrimiento.test_c1_alias_condicional_no_se_atribuye) ... ok
 test_c1_submodulos_de_una_raiz_conservan_llamadas (test_descubrir.Descubrimiento.test_c1_submodulos_de_una_raiz_conservan_llamadas) ... ok
@@ -135,15 +135,15 @@ test_rechaza_enlaces_y_limita_lectura (test_descubrir.Descubrimiento.test_rechaz
 test_sinonimos_documentacion_y_palabras_enteras (test_descubrir.Descubrimiento.test_sinonimos_documentacion_y_palabras_enteras) ... ok
 
 ----------------------------------------------------------------------
-Ran 16 tests in 1.862s
+Ran 16 tests in 1.873s
 
 OK
 
 === EXIT: 0 ===
 
 === COMANDO: python3 -I -B -m unittest discover -s tests/memoria -v ===
-=== FECHA: 2026-12-19T20:27:13Z ===
-=== COMMIT: b7b13b59ac1205cc2a4002986bec9dcfa535df98 ===
+=== FECHA: 2026-12-19T20:29:09Z ===
+=== COMMIT: 923d214e832c32c79111a3ae3102771e1bb41b43 ===
 test_acentos_forma_descompuesta_y_puntuacion (test_memoria_errores.Memoria.test_acentos_forma_descompuesta_y_puntuacion) ... ok
 test_consulta_cerrada_y_acotada (test_memoria_errores.Memoria.test_consulta_cerrada_y_acotada) ... ok
 test_ejemplo_real_y_clave_duplicada_como_unica_diferencia (test_memoria_errores.Memoria.test_ejemplo_real_y_clave_duplicada_como_unica_diferencia) ... ok
@@ -157,15 +157,15 @@ test_retirar_conserva_historial_sin_recomendar (test_memoria_errores.Memoria.tes
 test_sin_coincidencias_ni_subcadenas (test_memoria_errores.Memoria.test_sin_coincidencias_ni_subcadenas) ... ok
 
 ----------------------------------------------------------------------
-Ran 11 tests in 1.297s
+Ran 11 tests in 1.303s
 
 OK
 
 === EXIT: 0 ===
 
 === COMANDO: python3 -I -B scripts/regresiones.py WP-030 ejecutar --areas costes consumo --riesgo alto ===
-=== FECHA: 2026-12-19T20:27:17Z ===
-=== COMMIT: b7b13b59ac1205cc2a4002986bec9dcfa535df98 ===
+=== FECHA: 2026-12-19T20:29:14Z ===
+=== COMMIT: 923d214e832c32c79111a3ae3102771e1bb41b43 ===
 {
    "wp": "WP-030",
    "modo": "ejecutar",
@@ -593,8 +593,8 @@ OK
 === EXIT: 0 ===
 
 === COMANDO: python3 scripts/check_scope.py WP-030 "${WP030_CONTRACT_BASE:?}...HEAD" ===
-=== FECHA: 2026-12-19T20:27:29Z ===
-=== COMMIT: b7b13b59ac1205cc2a4002986bec9dcfa535df98 ===
+=== FECHA: 2026-12-19T20:29:26Z ===
+=== COMMIT: 923d214e832c32c79111a3ae3102771e1bb41b43 ===
 OK
 {"base": "436be152626c409388a19936863c34de03fd2d98", "contrato": "work-packages/WP-030-reutilizacion.md", "contrato_blob": "ccf8819751c0905e341d2ee5c3aa5f4e43237e9c", "head": "HEAD", "merge_base": "436be152626c409388a19936863c34de03fd2d98", "violaciones": [], "wp": "WP-030"}
 
