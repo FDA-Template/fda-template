@@ -167,6 +167,13 @@ no bloquean una entrega conforme. Alcance, coste y paradas vigentes se conservan
 
 ## 7. Primera candidata y siguiente paso
 
+**Prioridad vigente desde el 19-12-2026.** El operador exceptuó la regla de
+alternancia durante el [paréntesis de la FDA](../03-hoja-de-ruta.md).
+Los desarrollos de producto siguen en pausa hasta terminar los seis puntos y
+confirmar la vuelta con el operador. Cada entrega necesita su propia autorización,
+contrato y presupuesto. Después de WP-023 sigue la medición del consumo de la
+propia FDA. La secuencia de producto que figura a continuación queda aplazada.
+
 [La preparación de knowledge-base](../../evidence/WP-019/piloto-kb.md) identifica
 un defecto pequeño y criterios verificables. Tras aceptar WP-019, el siguiente
 trabajo es fijar su contrato, presupuesto y entorno en el repositorio

@@ -193,3 +193,27 @@ class Diagnostico(unittest.TestCase):
     def test_marcadores_incoherentes(self):
         self.files[LOG] = self.files[LOG].replace("=== COMMIT:", "=== COMMIT: invalido")
         self.assertEqual(self.informe()["pruebas"]["resultado"], "incompletas")
+
+    def test_c2_con_o_sin_barras_exteriores(self):
+        self.files[RUTA + "verificacion-C1.log"] = self.files[LOG]
+        fila = "C2 | referencia | H1 | fecha | abierto | pendiente | cuota"
+        for inicio, fin in [("", ""), ("| ", ""), ("", " |"), ("| ", " |")]:
+            with self.subTest(inicio=inicio, fin=fin):
+                self.files[RUTA + "ciclos.md"] = "  " + inicio + fila + fin
+                r = self.informe()
+                self.assertEqual(r["intento"], "C2")
+                self.assertEqual(r["pruebas"]["resultado"], "desconocidas")
+                self.assertIn("ciclo_abierto", r["avisos"])
+
+    def test_opciones_repetidas_en_ambos_ordenes(self):
+        for opcion, valor in [("--repo", "otro/repo"), ("--revision", "main")]:
+            for antes in (True, False):
+                normal = ["--repo", REPO, "--revision", BASE]
+                extra = [opcion, valor]
+                args = extra + normal if antes else normal + extra
+                with self.subTest(args=args):
+                    proc = subprocess.run(
+                        [sys.executable, "-I", "-B", "scripts/diagnostico.py", WP, *args],
+                        capture_output=True, timeout=15, check=False)
+                    self.assertEqual(proc.returncode, 2)
+                    self.assertEqual(proc.stdout, b"")

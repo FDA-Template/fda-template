@@ -110,8 +110,9 @@ def pruebas(foto, carpeta, texto, avisar):
     historial = carpeta + "ciclos.md"
     if historial in foto.archivos:
         for fila in foto.leer(historial).splitlines():
-            if re.match(r"^\s*\|\s*C[0-9]", fila):
-                columnas = [x.strip() for x in fila.strip().strip("|").split("|")]
+            interior = fila.strip().removeprefix("|").removesuffix("|").strip()
+            if "|" in interior and re.match(r"C[0-9]", interior):
+                columnas = [x.strip() for x in interior.split("|")]
                 exigir(len(columnas) >= 5 and re.fullmatch(r"C[1-9][0-9]*", columnas[0]))
                 n = int(columnas[0][1:])
                 exigir(n not in ciclos and columnas[4] in ("abierto", "cerrado"))
@@ -229,18 +230,21 @@ def informe(foto, wp, repo, pr):
 def main():
     parser = argparse.ArgumentParser(description="Diagnóstico local de un WP en una revisión de Git")
     parser.add_argument("wp")
-    parser.add_argument("--repo", required=True, help="propietario/repositorio")
-    parser.add_argument("--revision", help="SHA completo, por defecto HEAD local")
+    parser.add_argument("--repo", action="append", required=True, help="propietario/repositorio")
+    parser.add_argument("--revision", action="append", default=[], help="SHA completo, por defecto HEAD local")
     parser.add_argument("--pr", action="store_true", help="recibir metadatos de PR por stdin")
     parser.add_argument("--estricto", action="store_true", help="devolver 3 si hay avisos")
     args = parser.parse_args()
+    if len(args.repo) != 1 or len(args.revision) > 1:
+        parser.error("Indique una sola vez el repositorio y la revisión.")
+    revision = args.revision[0] if args.revision else None
     try:
         pr = None
         if args.pr:
             entrada = sys.stdin.buffer.read(65537)
             exigir(len(entrada) <= 65536)
             pr = leer_json(entrada.decode("utf-8"))
-        resultado = informe(Git(args.revision, args.wp), args.wp, args.repo, pr)
+        resultado = informe(Git(revision, args.wp), args.wp, args.repo[0], pr)
     except (ValueError, TypeError, RecursionError, OSError, subprocess.SubprocessError):
         print("No se pudo diagnosticar. Revise el clon, WP, revisión y formato de datos.", file=sys.stderr)
         return 2
