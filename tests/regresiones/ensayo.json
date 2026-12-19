@@ -1,0 +1,34 @@
+{
+  "wp": "WP-025",
+  "origen": "ensayo",
+  "revision": null,
+  "casos": {
+    "UI-01": [
+      {"paso": "esperar_recarga", "vista": "cargando", "seleccion": "A", "confirmar": false, "datos_visibles": true, "guardados": 0},
+      {"paso": "recibir_nueva", "vista": "actual", "seleccion": "A", "confirmar": true, "datos_visibles": true, "guardados": 0},
+      {"paso": "recibir_antigua", "vista": "actual", "seleccion": "A", "confirmar": true, "datos_visibles": true, "guardados": 0}
+    ],
+    "UI-02": [
+      {"paso": "fallar", "vista": "error", "seleccion": null, "confirmar": false, "datos_visibles": false, "guardados": 0},
+      {"paso": "reintentar", "vista": "cargando", "seleccion": null, "confirmar": false, "datos_visibles": false, "guardados": 0},
+      {"paso": "recuperar", "vista": "actual", "seleccion": null, "confirmar": false, "datos_visibles": true, "guardados": 0},
+      {"paso": "seleccionar", "vista": "actual", "seleccion": "A", "confirmar": true, "datos_visibles": true, "guardados": 0}
+    ],
+    "UI-03": [
+      {"paso": "seleccionar", "vista": "actual", "seleccion": "A", "confirmar": true, "datos_visibles": true, "guardados": 0},
+      {"paso": "reordenar", "vista": "ordenada", "seleccion": "A", "confirmar": true, "datos_visibles": true, "guardados": 0},
+      {"paso": "retirar_seleccionada", "vista": "actual", "seleccion": null, "confirmar": false, "datos_visibles": true, "guardados": 0}
+    ],
+    "UI-04": [
+      {"paso": "seleccionar", "vista": "actual", "seleccion": "A", "confirmar": true, "datos_visibles": true, "guardados": 0},
+      {"paso": "vencer", "vista": "caducada", "seleccion": "A", "confirmar": false, "datos_visibles": true, "guardados": 0},
+      {"paso": "intentar_confirmar", "vista": "caducada", "seleccion": "A", "confirmar": false, "datos_visibles": true, "guardados": 0}
+    ],
+    "UI-05": [
+      {"paso": "seleccionar", "vista": "actual", "seleccion": "A", "confirmar": true, "datos_visibles": true, "guardados": 0},
+      {"paso": "revocar", "vista": "sin_acceso", "seleccion": null, "confirmar": false, "datos_visibles": false, "guardados": 0},
+      {"paso": "recibir_tardia", "vista": "sin_acceso", "seleccion": null, "confirmar": false, "datos_visibles": false, "guardados": 0},
+      {"paso": "intentar_confirmar", "vista": "sin_acceso", "seleccion": null, "confirmar": false, "datos_visibles": false, "guardados": 0}
+    ]
+  }
+}

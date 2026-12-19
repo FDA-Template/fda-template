@@ -71,6 +71,7 @@ práctica obligatoria; no demuestra una barrera automática de integración.
 | [10 — Coste por fase](10-coste-por-fase.md) | Para contrastar modelos, tokens, importes y margen antes de continuar |
 | [11 — Diagnóstico de una entrega](11-diagnostico.md) | Al abrir o retomar un WP y antes de comunicar su cierre |
 | [12 — Captura automática de consumo](12-captura-consumo.md) | Al preparar cada invocación y al conciliar el consumo por WP |
+| [13 — Biblioteca de regresiones](13-biblioteca-regresiones.md) | Al fijar las pruebas de un WP y al repetirlas después de una corrección |
 
 ## Documentos fundacionales
 
