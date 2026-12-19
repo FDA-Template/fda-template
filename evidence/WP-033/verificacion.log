@@ -1,12 +1,12 @@
 === COMANDO: git diff --check 92dc4b68eead31e560690868b61644601ea4ad59 ===
-=== FECHA: 2026-12-19T21:11:10Z ===
-=== COMMIT: 490b2093e5bb7dc2f4c6a79a2a03c8094ec1c295 ===
+=== FECHA: 2026-12-19T21:12:24Z ===
+=== COMMIT: 54ffe8464450a71c39cb55d828024e262265f5a3 ===
 
 === EXIT: 0 ===
 
 === COMANDO: bash tests/governance/check-active.sh ===
-=== FECHA: 2026-12-19T21:11:10Z ===
-=== COMMIT: 490b2093e5bb7dc2f4c6a79a2a03c8094ec1c295 ===
+=== FECHA: 2026-12-19T21:12:25Z ===
+=== COMMIT: 54ffe8464450a71c39cb55d828024e262265f5a3 ===
 REPOSO: no hay WP activo.
 
   Estado VÁLIDO: la fábrica no tiene trabajo en curso.
@@ -16,8 +16,8 @@ REPOSO: no hay WP activo.
 === EXIT: 0 ===
 
 === COMANDO: python3 evidence/WP-000/checks/check-manual.py ===
-=== FECHA: 2026-12-19T21:11:10Z ===
-=== COMMIT: 490b2093e5bb7dc2f4c6a79a2a03c8094ec1c295 ===
+=== FECHA: 2026-12-19T21:12:25Z ===
+=== COMMIT: 54ffe8464450a71c39cb55d828024e262265f5a3 ===
 === SALIDA JSON por líneas (se conservan los espacios y saltos) ===
 [
   "==============================================================\n",
@@ -73,8 +73,8 @@ REPOSO: no hay WP activo.
 === EXIT: 0 ===
 
 === COMANDO: python3 -I -B -m unittest discover -s tests/transferencia -v ===
-=== FECHA: 2026-12-19T21:11:10Z ===
-=== COMMIT: 490b2093e5bb7dc2f4c6a79a2a03c8094ec1c295 ===
+=== FECHA: 2026-12-19T21:12:25Z ===
+=== COMMIT: 54ffe8464450a71c39cb55d828024e262265f5a3 ===
 test_adopcion_pendiente_si_falta_un_requisito (test_transferencia.Transferencia.test_adopcion_pendiente_si_falta_un_requisito) ... ok
 test_cambios_del_paquete_no_viajan (test_transferencia.Transferencia.test_cambios_del_paquete_no_viajan) ... ok
 test_claves_duplicadas_tamano_y_formato (test_transferencia.Transferencia.test_claves_duplicadas_tamano_y_formato) ... ok
@@ -89,36 +89,36 @@ test_transferir_entre_procesos_y_comparar_lectores (test_transferencia.Transfere
 test_vinculo_de_autorizacion_y_pr (test_transferencia.Transferencia.test_vinculo_de_autorizacion_y_pr) ... ok
 
 ----------------------------------------------------------------------
-Ran 12 tests in 4.098s
+Ran 12 tests in 3.920s
 
 OK
 
 === EXIT: 0 ===
 
 === COMANDO: python3 -I -B scripts/transferencia.py WP-033 origen ERR-001 ===
-=== FECHA: 2026-12-19T21:11:17Z ===
-=== COMMIT: 490b2093e5bb7dc2f4c6a79a2a03c8094ec1c295 ===
+=== FECHA: 2026-12-19T21:12:35Z ===
+=== COMMIT: 54ffe8464450a71c39cb55d828024e262265f5a3 ===
 {"leccion": "ERR-001/v1", "procedencia": {"repositorio": "FDA-Template/fda-template", "revision": "92dc4b68eead31e560690868b61644601ea4ad59", "origen": "WP-022", "hallazgo": "H1"}, "regla": "Partir de un JSON válido y repetir solo una clave con el mismo valor.", "control": "{\"nivel\":2}", "variante": "{\"nivel\":2,\"nivel\":2}"}
 
 === EXIT: 0 ===
 
 === COMANDO: python3 -I -B scripts/transferencia.py WP-033 destino < docs/manual/ejemplos/transferencia.json ===
-=== FECHA: 2026-12-19T21:11:21Z ===
-=== COMMIT: 490b2093e5bb7dc2f4c6a79a2a03c8094ec1c295 ===
+=== FECHA: 2026-12-19T21:12:37Z ===
+=== COMMIT: 54ffe8464450a71c39cb55d828024e262265f5a3 ===
 {"wp": "WP-033", "simulacion": true, "adoptada": false, "leccion": "ERR-001/v1", "lectores": {"permisivo": {"control": true, "variante": true}, "estricto": {"control": true, "variante": false}}, "estado": "ensayo_completo"}
 
 === EXIT: 0 ===
 
 === COMANDO: python3 -I -B scripts/duplicaciones.py WP-033 92dc4b68eead31e560690868b61644601ea4ad59 HEAD scripts tests/transferencia tests/memoria tests/regresiones_auto tests/finops ===
-=== FECHA: 2026-12-19T21:11:24Z ===
-=== COMMIT: 490b2093e5bb7dc2f4c6a79a2a03c8094ec1c295 ===
-{"estado": "sin_avisos", "avisos": [], "omitidos": 0, "archivos_base": 19, "archivos_candidata": 21, "funciones_base": 208, "funciones_candidata": 226, "triviales_base": 12, "triviales_candidata": 13, "wp": "WP-033", "base": "92dc4b68eead31e560690868b61644601ea4ad59", "candidata": "490b2093e5bb7dc2f4c6a79a2a03c8094ec1c295", "raices": ["scripts", "tests/finops", "tests/memoria", "tests/regresiones_auto", "tests/transferencia"], "entradas_excluidas_base": 1, "entradas_excluidas_candidata": 2}
+=== FECHA: 2026-12-19T21:12:41Z ===
+=== COMMIT: 54ffe8464450a71c39cb55d828024e262265f5a3 ===
+{"estado": "sin_avisos", "avisos": [], "omitidos": 0, "archivos_base": 19, "archivos_candidata": 21, "funciones_base": 208, "funciones_candidata": 226, "triviales_base": 12, "triviales_candidata": 13, "wp": "WP-033", "base": "92dc4b68eead31e560690868b61644601ea4ad59", "candidata": "54ffe8464450a71c39cb55d828024e262265f5a3", "raices": ["scripts", "tests/finops", "tests/memoria", "tests/regresiones_auto", "tests/transferencia"], "entradas_excluidas_base": 1, "entradas_excluidas_candidata": 2}
 
 === EXIT: 0 ===
 
 === COMANDO: python3 -I -B -m unittest discover -s tests/memoria -v ===
-=== FECHA: 2026-12-19T21:11:28Z ===
-=== COMMIT: 490b2093e5bb7dc2f4c6a79a2a03c8094ec1c295 ===
+=== FECHA: 2026-12-19T21:12:45Z ===
+=== COMMIT: 54ffe8464450a71c39cb55d828024e262265f5a3 ===
 test_acentos_forma_descompuesta_y_puntuacion (test_memoria_errores.Memoria.test_acentos_forma_descompuesta_y_puntuacion) ... ok
 test_consulta_cerrada_y_acotada (test_memoria_errores.Memoria.test_consulta_cerrada_y_acotada) ... ok
 test_ejemplo_real_y_clave_duplicada_como_unica_diferencia (test_memoria_errores.Memoria.test_ejemplo_real_y_clave_duplicada_como_unica_diferencia) ... ok
@@ -132,15 +132,15 @@ test_retirar_conserva_historial_sin_recomendar (test_memoria_errores.Memoria.tes
 test_sin_coincidencias_ni_subcadenas (test_memoria_errores.Memoria.test_sin_coincidencias_ni_subcadenas) ... ok
 
 ----------------------------------------------------------------------
-Ran 11 tests in 1.308s
+Ran 11 tests in 1.299s
 
 OK
 
 === EXIT: 0 ===
 
 === COMANDO: python3 -I -B -m unittest discover -s tests/regresiones_auto -v ===
-=== FECHA: 2026-12-19T21:11:32Z ===
-=== COMMIT: 490b2093e5bb7dc2f4c6a79a2a03c8094ec1c295 ===
+=== FECHA: 2026-12-19T21:12:49Z ===
+=== COMMIT: 54ffe8464450a71c39cb55d828024e262265f5a3 ===
 test_ausencia_y_adulteracion_de_fuente (test_regresiones_auto.Automaticas.test_ausencia_y_adulteracion_de_fuente) ... ok
 test_cambio_posterior_solo_detector (test_regresiones_auto.Automaticas.test_cambio_posterior_solo_detector) ... ok
 test_identidad_formato_tamano_y_claves (test_regresiones_auto.Automaticas.test_identidad_formato_tamano_y_claves) ... ok
@@ -154,15 +154,15 @@ test_rutas_ambiguas_o_no_validas (test_regresiones_auto.Automaticas.test_rutas_a
 test_sin_cobertura_no_aprueba_ni_carga_una_ruta (test_regresiones_auto.Automaticas.test_sin_cobertura_no_aprueba_ni_carga_una_ruta) ... ok
 
 ----------------------------------------------------------------------
-Ran 11 tests in 3.294s
+Ran 11 tests in 3.365s
 
 OK
 
 === EXIT: 0 ===
 
 === COMANDO: python3 -I -B scripts/regresiones_auto.py WP-033 ejecutar < tests/transferencia/dependencias.json ===
-=== FECHA: 2026-12-19T21:11:38Z ===
-=== COMMIT: 490b2093e5bb7dc2f4c6a79a2a03c8094ec1c295 ===
+=== FECHA: 2026-12-19T21:12:57Z ===
+=== COMMIT: 54ffe8464450a71c39cb55d828024e262265f5a3 ===
 === SALIDA JSON por líneas (se conservan los espacios y saltos) ===
 [
   "{\n",
@@ -714,8 +714,8 @@ OK
 === EXIT: 0 ===
 
 === COMANDO: python3 scripts/check_scope.py WP-033 "${WP033_CONTRACT_BASE:?}...HEAD" ===
-=== FECHA: 2026-12-19T21:11:51Z ===
-=== COMMIT: 490b2093e5bb7dc2f4c6a79a2a03c8094ec1c295 ===
+=== FECHA: 2026-12-19T21:13:08Z ===
+=== COMMIT: 54ffe8464450a71c39cb55d828024e262265f5a3 ===
 OK
 {"base": "7cdfbef2875af03aee1691cbbaf787541473f24e", "contrato": "work-packages/WP-033-transferencia.md", "contrato_blob": "0d04b993ee4e1505e8a00121d4df31be725f948d", "head": "HEAD", "merge_base": "7cdfbef2875af03aee1691cbbaf787541473f24e", "violaciones": [], "wp": "WP-033"}
 
