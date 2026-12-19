@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "errores": [
+    {
+      "id": "ERR-001",
+      "origen": "WP-022",
+      "hallazgo": "H1",
+      "estado": "vigente",
+      "riesgo": "medio",
+      "senales": [
+        "claves duplicadas",
+        "claves repetidas",
+        "clave duplicada",
+        "clave repetida",
+        "validar json",
+        "validar un documento json",
+        "esquema json"
+      ],
+      "error": "Una prueba de rechazo de claves repetidas podía pasar por otra causa.",
+      "causa": "La entrada conservaba un campo prohibido de un caso anterior.",
+      "prevencion": "Parte de un documento válido y repite solo una clave con el mismo valor. Comprueba que el original se acepta y la variante se rechaza.",
+      "prueba": "test_clave_wp_repetida_como_unica_diferencia"
+    },
+    {
+      "id": "ERR-002",
+      "origen": "WP-023",
+      "hallazgo": "H1",
+      "estado": "vigente",
+      "riesgo": "alto",
+      "senales": [
+        "ciclos de corrección",
+        "último intento",
+        "última verificación",
+        "fila truncada",
+        "tabla markdown",
+        "diagnóstico de entrega"
+      ],
+      "error": "Una segunda corrección incompleta podía mostrar el éxito de la primera.",
+      "causa": "El lector ignoraba filas truncadas o sin delimitadores exteriores.",
+      "prevencion": "Prueba ambas formas de tabla y un último ciclo incompleto después de uno correcto. Exige estado indeterminado o rechazo en vez de recuperar el éxito anterior.",
+      "prueba": "test_c2_truncado_rechaza_el_informe_aunque_c1_sea_correcto"
+    },
+    {
+      "id": "ERR-003",
+      "origen": "WP-023",
+      "hallazgo": "H2",
+      "estado": "vigente",
+      "riesgo": "alto",
+      "senales": [
+        "opciones de cli",
+        "argumentos de consola",
+        "opciones repetidas",
+        "línea de comandos",
+        "parámetros repetidos",
+        "argumentos duplicados"
+      ],
+      "error": "El último valor de una opción podía sustituir el repositorio o la revisión previstos.",
+      "causa": "El analizador de argumentos admitía repetir opciones de identidad.",
+      "prevencion": "Rechaza la repetición antes de consultar Git. Prueba los dos órdenes con valores diferentes.",
+      "prueba": "test_opciones_repetidas_en_ambos_ordenes"
+    },
+    {
+      "id": "ERR-004",
+      "origen": "WP-024",
+      "hallazgo": "H1",
+      "estado": "vigente",
+      "riesgo": "medio",
+      "senales": [
+        "jsonl",
+        "separador unicode",
+        "separadores unicode",
+        "json por líneas",
+        "eventos por línea"
+      ],
+      "error": "Un solo evento podía leerse como varias líneas inválidas.",
+      "causa": "La división de líneas interpretaba separadores Unicode dentro de una cadena JSON.",
+      "prevencion": "Delimita registros por el salto de línea del formato. Prueba un separador Unicode dentro de una cadena válida.",
+      "prueba": "test_c1_unicode_en_jsonl"
+    },
+    {
+      "id": "ERR-005",
+      "origen": "WP-024",
+      "hallazgo": "H3",
+      "estado": "vigente",
+      "riesgo": "alto",
+      "senales": [
+        "precio desconocido",
+        "tarifa desconocida",
+        "base desconocida",
+        "precio por token",
+        "precios por modelo",
+        "validar tarifas",
+        "importe negativo"
+      ],
+      "error": "Una tarifa de base desconocida podía ocultar un precio negativo.",
+      "causa": "La rama sin base de cálculo omitía comprobar el importe recibido.",
+      "prevencion": "Valida el importe incluso si no puedes calcular el total. Prueba una base desconocida con precio negativo y con precio válido.",
+      "prueba": "test_c1_precio_desconocido_negativo"
+    },
+    {
+      "id": "ERR-006",
+      "origen": "WP-025",
+      "hallazgo": "H1",
+      "estado": "vigente",
+      "riesgo": "medio",
+      "senales": [
+        "plan de pruebas",
+        "plan de regresiones",
+        "modo simulación",
+        "solo planificar",
+        "sin ejecutar pruebas",
+        "simular ejecución"
+      ],
+      "error": "La prueba del plan podía pasar aunque se ejecutasen pruebas durante la consulta.",
+      "causa": "Solo comprobaba la respuesta visible del planificador.",
+      "prevencion": "Vigila los puntos de carga y ejecución. Comprueba que ninguno se invoca al pedir el plan y que el plan sigue siendo correcto.",
+      "prueba": "test_c1_plan_no_carga_ni_ejecuta_pruebas"
+    },
+    {
+      "id": "ERR-007",
+      "origen": "WP-027",
+      "hallazgo": "H1",
+      "estado": "vigente",
+      "riesgo": "medio",
+      "senales": [
+        "paquete ciego",
+        "evaluación ciega",
+        "dictamen opcional",
+        "datos opcionales",
+        "campos opcionales",
+        "cegar respuestas"
+      ],
+      "error": "Se podía preparar una evaluación ciega con un dictamen incompatible.",
+      "causa": "El preparador ignoraba un valor opcional que sí verificaba el evaluador.",
+      "prevencion": "Distingue ausencia permitida de valor presente inválido. Prueba un dictamen discrepante y su control correcto en ambas operaciones.",
+      "prueba": "test_c1_cegar_rechaza_dictamen_discrepante_y_acepta_el_corregido"
+    }
+  ]
+}

@@ -33,6 +33,11 @@ CÓMO USAR ESTA PLANTILLA
      perfil previsto, fuente de uso y reserva para revisar. Manual 09 y 10.
      Solo una segunda opinión de planificación si está prevista y autorizada. -->
 
+<!-- Memoria preventiva (manual 16). Antes de programar en la FDA, anotar
+     los ID recuperados, decisión, prevención y prueba prevista, o indicar
+     ausencia de coincidencias, omisiones o consulta no disponible.
+     Usar una descripción saneada del trabajo. -->
+
 ## Alcance (incluido / fuera de alcance)
 
 **Incluido:**
@@ -180,6 +185,9 @@ BUENAS PRÁCTICAS
      Cierre en una línea de la ficha existente con inicio, demo, decisión,
      esfuerzo humano, coste, aprendizaje o fricción y siguiente paso. Distinguir
      revisión, fusión y aceptación. Sin informe ni aprobación adicionales. -->
+
+<!-- Al cerrar, indicar la prueba realizada y si alguna corrección merece
+     una ficha nueva, revisión o retirada. Respetar el alcance del WP. -->
 
 ## Condiciones de parada específicas
 

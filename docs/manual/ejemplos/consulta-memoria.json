@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "wp": "WP-028",
+  "tarea": "Validar un documento JSON. Comprobar claves duplicadas sin alterar otros campos."
+}
