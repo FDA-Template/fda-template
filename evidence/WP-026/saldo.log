@@ -1,0 +1,19 @@
+python3 -I -B - <<'PY'
+import json
+import subprocess
+import sys
+from pathlib import Path
+print("Versión", subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip())
+for techo in ("0.16", "0.164"):
+    datos = json.loads(Path("docs/manual/ejemplos/seleccion-modelos.json").read_text())
+    datos["plan"]["presupuesto_eur"] = techo
+    p = subprocess.run([sys.executable, "-I", "-B", "scripts/seleccion_modelos.py", "WP-900"],
+                       input=json.dumps(datos), capture_output=True, text=True, timeout=10)
+    r = json.loads(p.stdout)
+    print(techo, r["estado"], r["motivo"], r["total"]["llamadas"], r["pasos"][-1], "EXIT", p.returncode)
+    assert (p.returncode, r["total"]["llamadas"]) == ((1,6) if techo == "0.16" else (0,7))
+PY
+Versión e4ccfc13465f0d0bf0cead9533dbd25e5db66b0c
+0.16 detenido saldo_insuficiente 6 {'fase': 'cierre', 'modelo': 'base', 'capa': 'coordinacion', 'permiso': 'lectura', 'limite_usd': '0.04', 'saldo_antes_usd': '0.0600', 'protegido_usd': '0.0250', 'enviada': False, 'acumulado_usd': '0.14'} EXIT 1
+0.164 completo None 7 {'fase': 'cierre', 'modelo': 'base', 'capa': 'coordinacion', 'permiso': 'lectura', 'limite_usd': '0.04', 'saldo_antes_usd': '0.06500', 'protegido_usd': '0.0250', 'enviada': True, 'acumulado_usd': '0.15', 'observado': {'modelo': 'base', 'permiso': 'lectura', 'resultado': 'ok', 'tokens': {'entrada': 7000, 'cache': 0, 'salida': 1000, 'razonamiento': 200}, 'usd': '0.01'}} EXIT 0
+EXIT 0

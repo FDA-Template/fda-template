@@ -16,6 +16,10 @@ que figura en el plan puede diferir del utilizado. Verificarlo en la fuente.
 Solo lectura limita acciones. La lectura de contexto y la respuesta consumen
 tokens, incluso cuando la revisión no solicita cambios.
 
+Para probar qué petición recibiría cada proveedor simulado y cuándo se
+detendría el proceso por saldo o discrepancias, usar el [manual 14](14-seleccion-modelos.md).
+El ensayo parte de un plan sin eventos y mantiene las revisiones exigidas.
+
 Para obtener datos automáticamente de ejecuciones con salida estructurada,
 usar el [manual 12](12-captura-consumo.md). Comparte el cálculo de precios
 lineales y las reglas de acumulación. Conserva los modelos de una llamada

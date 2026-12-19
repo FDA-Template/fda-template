@@ -1,0 +1,242 @@
+{
+  "revision": "ebe58e62397a5318b0313b3f1fcfa08e1a9e3af3",
+  "simulado": true,
+  "ejecuciones": [
+    {
+      "cmd": "python3 -I -B scripts/seleccion_modelos.py WP-900 --perfil ahorro < docs/manual/ejemplos/seleccion-modelos.json",
+      "exit": 0,
+      "perfil": "ahorro",
+      "total": {
+        "llamadas": 7,
+        "fallos": 0,
+        "sin_importe": 0,
+        "tokens_conocidos": 56000,
+        "sin_tokens": 0,
+        "usd_conocido": "0.13",
+        "usd_total": "0.13",
+        "eur_total": "0.104"
+      },
+      "observaciones": [
+        [
+          "analisis",
+          "base",
+          "lectura",
+          "0.01"
+        ],
+        [
+          "plan",
+          "base",
+          "lectura",
+          "0.01"
+        ],
+        [
+          "revision_plan",
+          "experto",
+          "lectura",
+          "0.04"
+        ],
+        [
+          "implementacion",
+          "base",
+          "edicion_simulada",
+          "0.01"
+        ],
+        [
+          "qa",
+          "base",
+          "lectura",
+          "0.01"
+        ],
+        [
+          "revision_final",
+          "experto",
+          "lectura",
+          "0.04"
+        ],
+        [
+          "cierre",
+          "base",
+          "lectura",
+          "0.01"
+        ]
+      ]
+    },
+    {
+      "cmd": "python3 -I -B scripts/seleccion_modelos.py WP-900 --perfil equilibrado < docs/manual/ejemplos/seleccion-modelos.json",
+      "exit": 0,
+      "perfil": "equilibrado",
+      "total": {
+        "llamadas": 7,
+        "fallos": 0,
+        "sin_importe": 0,
+        "tokens_conocidos": 56000,
+        "sin_tokens": 0,
+        "usd_conocido": "0.15",
+        "usd_total": "0.15",
+        "eur_total": "0.12"
+      },
+      "observaciones": [
+        [
+          "analisis",
+          "base",
+          "lectura",
+          "0.01"
+        ],
+        [
+          "plan",
+          "base",
+          "lectura",
+          "0.01"
+        ],
+        [
+          "revision_plan",
+          "experto",
+          "lectura",
+          "0.04"
+        ],
+        [
+          "implementacion",
+          "medio",
+          "edicion_simulada",
+          "0.02"
+        ],
+        [
+          "qa",
+          "medio",
+          "lectura",
+          "0.02"
+        ],
+        [
+          "revision_final",
+          "experto",
+          "lectura",
+          "0.04"
+        ],
+        [
+          "cierre",
+          "base",
+          "lectura",
+          "0.01"
+        ]
+      ]
+    },
+    {
+      "cmd": "python3 -I -B scripts/seleccion_modelos.py WP-900 --perfil intensivo < docs/manual/ejemplos/seleccion-modelos.json",
+      "exit": 0,
+      "perfil": "intensivo",
+      "total": {
+        "llamadas": 7,
+        "fallos": 0,
+        "sin_importe": 0,
+        "tokens_conocidos": 56000,
+        "sin_tokens": 0,
+        "usd_conocido": "0.20",
+        "usd_total": "0.20",
+        "eur_total": "0.16"
+      },
+      "observaciones": [
+        [
+          "analisis",
+          "medio",
+          "lectura",
+          "0.02"
+        ],
+        [
+          "plan",
+          "medio",
+          "lectura",
+          "0.02"
+        ],
+        [
+          "revision_plan",
+          "experto",
+          "lectura",
+          "0.04"
+        ],
+        [
+          "implementacion",
+          "experto",
+          "edicion_simulada",
+          "0.04"
+        ],
+        [
+          "qa",
+          "medio",
+          "lectura",
+          "0.02"
+        ],
+        [
+          "revision_final",
+          "experto",
+          "lectura",
+          "0.04"
+        ],
+        [
+          "cierre",
+          "medio",
+          "lectura",
+          "0.02"
+        ]
+      ]
+    },
+    {
+      "cmd": "python3 -I -B scripts/seleccion_modelos.py WP-900 --perfil ahorro < docs/manual/ejemplos/seleccion-modelos.json",
+      "exit": 0,
+      "perfil": "ahorro",
+      "total": {
+        "llamadas": 7,
+        "fallos": 0,
+        "sin_importe": 0,
+        "tokens_conocidos": 56000,
+        "sin_tokens": 0,
+        "usd_conocido": "0.13",
+        "usd_total": "0.13",
+        "eur_total": "0.104"
+      },
+      "observaciones": [
+        [
+          "analisis",
+          "base",
+          "lectura",
+          "0.01"
+        ],
+        [
+          "plan",
+          "base",
+          "lectura",
+          "0.01"
+        ],
+        [
+          "revision_plan",
+          "experto",
+          "lectura",
+          "0.04"
+        ],
+        [
+          "implementacion",
+          "base",
+          "edicion_simulada",
+          "0.01"
+        ],
+        [
+          "qa",
+          "base",
+          "lectura",
+          "0.01"
+        ],
+        [
+          "revision_final",
+          "experto",
+          "lectura",
+          "0.04"
+        ],
+        [
+          "cierre",
+          "base",
+          "lectura",
+          "0.01"
+        ]
+      ]
+    }
+  ]
+}

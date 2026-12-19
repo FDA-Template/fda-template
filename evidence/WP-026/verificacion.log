@@ -1,0 +1,116 @@
+=== COMANDO: git diff --check 43ef163ec12059ad4a7f3e2768281e20b6e30b96 ===
+=== FECHA: 2026-12-19T18:46:46Z ===
+=== COMMIT: 46d3d6fcaa8ced96ab599f222912400eaf91d23d ===
+
+=== EXIT: 0 ===
+
+=== COMANDO: bash tests/governance/check-active.sh ===
+=== FECHA: 2026-12-19T18:46:46Z ===
+=== COMMIT: 46d3d6fcaa8ced96ab599f222912400eaf91d23d ===
+REPOSO: no hay WP activo.
+
+  Estado VÁLIDO: la fábrica no tiene trabajo en curso.
+  El guard deniega toda escritura ordinaria mientras dure (fail-closed).
+  Para iniciar un WP: escribe su ID en work-packages/ACTIVE.
+
+=== EXIT: 0 ===
+
+=== COMANDO: python3 evidence/WP-000/checks/check-manual.py ===
+=== FECHA: 2026-12-19T18:46:46Z ===
+=== COMMIT: 46d3d6fcaa8ced96ab599f222912400eaf91d23d ===
+=== SALIDA JSON por líneas (se conservan los espacios y saltos) ===
+[
+  "==============================================================\n",
+  " Manual — enlaces internos y placeholders de instalación\n",
+  "==============================================================\n",
+  "\n",
+  "--- Enlaces internos (16 archivos) ---\n",
+  "  OK    docs/manual/01-instalacion.md                \n",
+  "  OK    docs/manual/02-ciclo-de-un-wp.md             \n",
+  "  OK    docs/manual/03-redactar-un-wp.md             \n",
+  "  OK    docs/manual/04-agentes.md                    \n",
+  "  OK    docs/manual/05-bloqueos-y-parada.md          \n",
+  "  OK    docs/manual/06-costes-y-metricas.md          \n",
+  "  OK    docs/manual/07-troubleshooting.md            \n",
+  "  OK    docs/manual/08-productor-alcance-fda-wp018.md \n",
+  "  OK    docs/manual/09-piloto-supervisado.md         \n",
+  "  OK    docs/manual/10-coste-por-fase.md             \n",
+  "  OK    docs/manual/11-diagnostico.md                \n",
+  "  OK    docs/manual/12-captura-consumo.md            \n",
+  "  OK    docs/manual/13-biblioteca-regresiones.md     \n",
+  "  OK    docs/manual/14-seleccion-modelos.md          \n",
+  "  OK    docs/manual/MANUAL.md                        \n",
+  "  OK    CLAUDE.md                                    \n",
+  "\n",
+  "  Enlaces internos comprobados: 153\n",
+  "\n",
+  "--- Placeholders en docs/manual/01-instalacion.md ---\n",
+  "  OK    {{COMANDOS_VALIDACION}}\n",
+  "  OK    {{PROPIEDAD_COMPONENTES}}\n",
+  "  OK    {{PRESUPUESTOS_Y_MODELOS}}\n",
+  "\n",
+  "--- Estado de los archivos parametrizables (informativo) ---\n",
+  "  instanciado CODEOWNERS                        sin marcador (valor real aplicado)\n",
+  "  plantilla  .github/workflows/ci.yml           conserva {{COMANDOS_VALIDACION}}\n",
+  "  plantilla  .github/workflows/claude.yml       conserva {{PRESUPUESTOS_Y_MODELOS}}\n",
+  "  plantilla  .github/workflows/code-review.yml  conserva {{PRESUPUESTOS_Y_MODELOS}}\n",
+  "\n",
+  "  3 sin instanciar · 1 instanciados\n",
+  "  Nota: instalación parcial. Es lo esperado mientras el repo sirva\n",
+  "        de plantilla y de sandbox a la vez.\n",
+  "\n",
+  "==============================================================\n",
+  " RESULTADO: 0 fallos\n",
+  "==============================================================\n"
+]
+=== EXIT: 0 ===
+
+=== COMANDO: python3 -I -B -m unittest discover -s tests/seleccion -v ===
+=== FECHA: 2026-12-19T18:46:47Z ===
+=== COMMIT: 46d3d6fcaa8ced96ab599f222912400eaf91d23d ===
+test_coste_faltante_y_contexto_no_cotizable (test_seleccion_modelos.Seleccion.test_coste_faltante_y_contexto_no_cotizable) ... ok
+test_coste_y_tokens_ausentes_no_se_estiman (test_seleccion_modelos.Seleccion.test_coste_y_tokens_ausentes_no_se_estiman) ... ok
+test_entrada_cerrada_y_wp (test_seleccion_modelos.Seleccion.test_entrada_cerrada_y_wp) ... ok
+test_fallo_facturado_exceso_y_desajuste (test_seleccion_modelos.Seleccion.test_fallo_facturado_exceso_y_desajuste) ... ok
+test_limite_futuro_variable_y_saldo_real (test_seleccion_modelos.Seleccion.test_limite_futuro_variable_y_saldo_real) ... ok
+test_modelo_o_permiso_observado_incorrecto (test_seleccion_modelos.Seleccion.test_modelo_o_permiso_observado_incorrecto) ... ok
+test_perfil_personalizado_conserva_permisos (test_seleccion_modelos.Seleccion.test_perfil_personalizado_conserva_permisos) ... ok
+test_perfiles_reversibles_y_peticion_efectiva (test_seleccion_modelos.Seleccion.test_perfiles_reversibles_y_peticion_efectiva) ... ok
+test_proveedor_ausente_o_inactivo_sin_sustitucion (test_seleccion_modelos.Seleccion.test_proveedor_ausente_o_inactivo_sin_sustitucion) ... ok
+test_proveedor_no_confirma_edicion_para_revision (test_seleccion_modelos.Seleccion.test_proveedor_no_confirma_edicion_para_revision) ... ok
+test_recibo_y_desglose (test_seleccion_modelos.Seleccion.test_recibo_y_desglose) ... ok
+test_reserva_sin_duplicar_revision_y_correccion_protegida (test_seleccion_modelos.Seleccion.test_reserva_sin_duplicar_revision_y_correccion_protegida) ... ok
+test_revision_no_admite_rebaja_ni_parcial (test_seleccion_modelos.Seleccion.test_revision_no_admite_rebaja_ni_parcial) ... ok
+test_saldo_exacto_y_unidad_minima_antes_del_ultimo_envio (test_seleccion_modelos.Seleccion.test_saldo_exacto_y_unidad_minima_antes_del_ultimo_envio) ... ok
+test_sin_cambio_o_tarifa (test_seleccion_modelos.Seleccion.test_sin_cambio_o_tarifa) ... ok
+test_tarifa_con_cache_y_razonamiento_incluidos (test_seleccion_modelos.Seleccion.test_tarifa_con_cache_y_razonamiento_incluidos) ... ok
+test_tope_cero_no_envia_y_no_inventa_consumo (test_seleccion_modelos.Seleccion.test_tope_cero_no_envia_y_no_inventa_consumo) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 2.283s
+
+OK
+
+=== EXIT: 0 ===
+
+=== COMANDO: python3 -I -B scripts/seleccion_modelos.py WP-900 --perfil equilibrado < docs/manual/ejemplos/seleccion-modelos.json ===
+=== FECHA: 2026-12-19T18:46:52Z ===
+=== COMMIT: 46d3d6fcaa8ced96ab599f222912400eaf91d23d ===
+{"wp": "WP-900", "simulado": true, "perfil": "equilibrado", "pasos": [{"fase": "analisis", "modelo": "base", "capa": "coordinacion", "permiso": "lectura", "limite_usd": "0.04", "saldo_antes_usd": "0.2500", "protegido_usd": "0.1050", "enviada": true, "acumulado_usd": "0.01", "observado": {"modelo": "base", "permiso": "lectura", "resultado": "ok", "tokens": {"entrada": 7000, "cache": 0, "salida": 1000, "razonamiento": 200}, "usd": "0.01"}}, {"fase": "plan", "modelo": "base", "capa": "contrato", "permiso": "lectura", "limite_usd": "0.04", "saldo_antes_usd": "0.2400", "protegido_usd": "0.1050", "enviada": true, "acumulado_usd": "0.02", "observado": {"modelo": "base", "permiso": "lectura", "resultado": "ok", "tokens": {"entrada": 7000, "cache": 0, "salida": 1000, "razonamiento": 200}, "usd": "0.01"}}, {"fase": "revision_plan", "modelo": "experto", "capa": "contrato", "permiso": "lectura", "limite_usd": "0.04", "saldo_antes_usd": "0.2300", "protegido_usd": "0.0650", "enviada": true, "acumulado_usd": "0.06", "observado": {"modelo": "experto", "permiso": "lectura", "resultado": "ok", "tokens": {"entrada": 7000, "cache": 0, "salida": 1000, "razonamiento": 200}, "usd": "0.04"}}, {"fase": "implementacion", "modelo": "medio", "capa": "negocio", "permiso": "edicion_simulada", "limite_usd": "0.04", "saldo_antes_usd": "0.1900", "protegido_usd": "0.0650", "enviada": true, "acumulado_usd": "0.08", "observado": {"modelo": "medio", "permiso": "edicion_simulada", "resultado": "ok", "tokens": {"entrada": 7000, "cache": 0, "salida": 1000, "razonamiento": 200}, "usd": "0.02"}}, {"fase": "qa", "modelo": "medio", "capa": "negocio", "permiso": "lectura", "limite_usd": "0.04", "saldo_antes_usd": "0.1700", "protegido_usd": "0.0650", "enviada": true, "acumulado_usd": "0.10", "observado": {"modelo": "medio", "permiso": "lectura", "resultado": "ok", "tokens": {"entrada": 7000, "cache": 0, "salida": 1000, "razonamiento": 200}, "usd": "0.02"}}, {"fase": "revision_final", "modelo": "experto", "capa": "negocio", "permiso": "lectura", "limite_usd": "0.04", "saldo_antes_usd": "0.1500", "protegido_usd": "0.0250", "enviada": true, "acumulado_usd": "0.14", "observado": {"modelo": "experto", "permiso": "lectura", "resultado": "ok", "tokens": {"entrada": 7000, "cache": 0, "salida": 1000, "razonamiento": 200}, "usd": "0.04"}}, {"fase": "cierre", "modelo": "base", "capa": "coordinacion", "permiso": "lectura", "limite_usd": "0.04", "saldo_antes_usd": "0.1100", "protegido_usd": "0.0250", "enviada": true, "acumulado_usd": "0.15", "observado": {"modelo": "base", "permiso": "lectura", "resultado": "ok", "tokens": {"entrada": 7000, "cache": 0, "salida": 1000, "razonamiento": 200}, "usd": "0.01"}}], "estado": "completo", "motivo": null, "total": {"llamadas": 7, "fallos": 0, "sin_importe": 0, "tokens_conocidos": 56000, "sin_tokens": 0, "usd_conocido": "0.15", "usd_total": "0.15", "eur_total": "0.12"}, "por_fase": {"analisis": {"llamadas": 1, "fallos": 0, "sin_importe": 0, "tokens_conocidos": 8000, "sin_tokens": 0, "usd_conocido": "0.01", "usd_total": "0.01", "eur_total": "0.008"}, "plan": {"llamadas": 1, "fallos": 0, "sin_importe": 0, "tokens_conocidos": 8000, "sin_tokens": 0, "usd_conocido": "0.01", "usd_total": "0.01", "eur_total": "0.008"}, "revision_plan": {"llamadas": 1, "fallos": 0, "sin_importe": 0, "tokens_conocidos": 8000, "sin_tokens": 0, "usd_conocido": "0.04", "usd_total": "0.04", "eur_total": "0.032"}, "implementacion": {"llamadas": 1, "fallos": 0, "sin_importe": 0, "tokens_conocidos": 8000, "sin_tokens": 0, "usd_conocido": "0.02", "usd_total": "0.02", "eur_total": "0.016"}, "qa": {"llamadas": 1, "fallos": 0, "sin_importe": 0, "tokens_conocidos": 8000, "sin_tokens": 0, "usd_conocido": "0.02", "usd_total": "0.02", "eur_total": "0.016"}, "revision_final": {"llamadas": 1, "fallos": 0, "sin_importe": 0, "tokens_conocidos": 8000, "sin_tokens": 0, "usd_conocido": "0.04", "usd_total": "0.04", "eur_total": "0.032"}, "cierre": {"llamadas": 1, "fallos": 0, "sin_importe": 0, "tokens_conocidos": 8000, "sin_tokens": 0, "usd_conocido": "0.01", "usd_total": "0.01", "eur_total": "0.008"}}, "por_capa": {"coordinacion": {"llamadas": 2, "fallos": 0, "sin_importe": 0, "tokens_conocidos": 16000, "sin_tokens": 0, "usd_conocido": "0.02", "usd_total": "0.02", "eur_total": "0.016"}, "contrato": {"llamadas": 2, "fallos": 0, "sin_importe": 0, "tokens_conocidos": 16000, "sin_tokens": 0, "usd_conocido": "0.05", "usd_total": "0.05", "eur_total": "0.04"}, "negocio": {"llamadas": 3, "fallos": 0, "sin_importe": 0, "tokens_conocidos": 24000, "sin_tokens": 0, "usd_conocido": "0.08", "usd_total": "0.08", "eur_total": "0.064"}}, "por_modelo": {"base": {"llamadas": 3, "fallos": 0, "sin_importe": 0, "tokens_conocidos": 24000, "sin_tokens": 0, "usd_conocido": "0.03", "usd_total": "0.03", "eur_total": "0.024"}, "experto": {"llamadas": 2, "fallos": 0, "sin_importe": 0, "tokens_conocidos": 16000, "sin_tokens": 0, "usd_conocido": "0.08", "usd_total": "0.08", "eur_total": "0.064"}, "medio": {"llamadas": 2, "fallos": 0, "sin_importe": 0, "tokens_conocidos": 16000, "sin_tokens": 0, "usd_conocido": "0.04", "usd_total": "0.04", "eur_total": "0.032"}}}
+
+=== EXIT: 0 ===
+
+=== COMANDO: python3 -I -B scripts/regresiones.py WP-026 ejecutar --areas costes consumo --riesgo alto ===
+=== FECHA: 2026-12-19T18:46:55Z ===
+=== COMMIT: 46d3d6fcaa8ced96ab599f222912400eaf91d23d ===
+{"wp": "WP-026", "modo": "ejecutar", "riesgo": "alto", "areas": ["costes", "diagnostico", "consumo"], "origen": null, "revision": null, "estado": "correcta", "resumen": {"seleccionadas": 50, "previstas": 0, "correctas": 50, "omitidas": 0, "fallos": 0, "errores": 0}, "casos": [{"id": "COS-01", "area": "costes", "prueba": "test_historial_acumulado_y_grupos", "fuente": "WP-022", "esencial": true, "estado": "correcta"}, {"id": "COS-02", "area": "costes", "prueba": "test_perfiles_cambian_prevision_sin_tocar_historia", "fuente": "WP-022", "esencial": false, "estado": "correcta"}, {"id": "COS-03", "area": "costes", "prueba": "test_importe_ausente_no_se_sustituye_por_estimacion", "fuente": "WP-022", "esencial": true, "estado": "correcta"}, {"id": "COS-04", "area": "costes", "prueba": "test_sin_eventos_no_es_gratis", "fuente": "WP-022", "esencial": false, "estado": "correcta"}, {"id": "COS-05", "area": "costes", "prueba": "test_sin_tipo_de_cambio", "fuente": "WP-022", "esencial": false, "estado": "correcta"}, {"id": "COS-06", "area": "costes", "prueba": "test_sin_tokens_o_precio_no_inventa_simulacion", "fuente": "WP-022", "esencial": false, "estado": "correcta"}, {"id": "COS-07", "area": "costes", "prueba": "test_reserva_limite_exacto_y_exceso_incluso_si_falta_coste", "fuente": "WP-022", "esencial": true, "estado": "correcta"}, {"id": "COS-08", "area": "costes", "prueba": "test_identidad_y_perfil", "fuente": "WP-022", "esencial": false, "estado": "correcta"}, {"id": "COS-09", "area": "costes", "prueba": "test_duplicados_y_esquema_cerrado", "fuente": "WP-022", "esencial": false, "estado": "correcta"}, {"id": "COS-10", "area": "costes", "prueba": "test_valores_invalidos", "fuente": "WP-022", "esencial": false, "estado": "correcta"}, {"id": "COS-11", "area": "costes", "prueba": "test_contexto_largo_no_se_cotiza_como_corto", "fuente": "WP-022", "esencial": false, "estado": "correcta"}, {"id": "COS-12", "area": "costes", "prueba": "test_clave_wp_repetida_como_unica_diferencia", "fuente": "WP-022/C1", "esencial": true, "estado": "correcta"}, {"id": "DIA-01", "area": "diagnostico", "prueba": "test_pr90_real_y_modo_estricto", "fuente": "WP-023", "esencial": true, "estado": "correcta"}, {"id": "DIA-02", "area": "diagnostico", "prueba": "test_indicio_git_no_demuestra_fusion", "fuente": "WP-023", "esencial": false, "estado": "correcta"}, {"id": "DIA-03", "area": "diagnostico", "prueba": "test_abierta_cerrada_y_ajena", "fuente": "WP-023", "esencial": false, "estado": "correcta"}, {"id": "DIA-04", "area": "diagnostico", "prueba": "test_aceptacion_separada_y_vinculada", "fuente": "WP-023", "esencial": true, "estado": "correcta"}, {"id": "DIA-05", "area": "diagnostico", "prueba": "test_sin_pruebas_y_sin_active", "fuente": "WP-023", "esencial": false, "estado": "correcta"}, {"id": "DIA-06", "area": "diagnostico", "prueba": "test_activo_ya_integrado_y_estado_done_sin_fusion", "fuente": "WP-023", "esencial": false, "estado": "correcta"}, {"id": "DIA-07", "area": "diagnostico", "prueba": "test_fallo_truncamiento_y_comando_distinto", "fuente": "WP-023", "esencial": true, "estado": "correcta"}, {"id": "DIA-08", "area": "diagnostico", "prueba": "test_ciclo_posterior_sin_prueba_no_hereda_verde", "fuente": "WP-023", "esencial": true, "estado": "correcta"}, {"id": "DIA-09", "area": "diagnostico", "prueba": "test_pr_incompatible", "fuente": "WP-023", "esencial": false, "estado": "correcta"}, {"id": "DIA-10", "area": "diagnostico", "prueba": "test_contratos_y_estados_ambiguos", "fuente": "WP-023", "esencial": false, "estado": "correcta"}, {"id": "DIA-11", "area": "diagnostico", "prueba": "test_entrada_invalida_no_se_refleja", "fuente": "WP-023", "esencial": false, "estado": "correcta"}, {"id": "DIA-12", "area": "diagnostico", "prueba": "test_git_rechaza_enlace_sin_leer_su_destino", "fuente": "WP-023", "esencial": false, "estado": "correcta"}, {"id": "DIA-13", "area": "diagnostico", "prueba": "test_entrega_conciliada_sin_avisos", "fuente": "WP-023", "esencial": false, "estado": "correcta"}, {"id": "DIA-14", "area": "diagnostico", "prueba": "test_contrato_de_otro_wp_y_revision_invalida", "fuente": "WP-023", "esencial": false, "estado": "correcta"}, {"id": "DIA-15", "area": "diagnostico", "prueba": "test_sin_pr_en_git_y_base_desconocida", "fuente": "WP-023", "esencial": false, "estado": "correcta"}, {"id": "DIA-16", "area": "diagnostico", "prueba": "test_marcadores_incoherentes", "fuente": "WP-023", "esencial": false, "estado": "correcta"}, {"id": "DIA-17", "area": "diagnostico", "prueba": "test_c2_con_o_sin_barras_exteriores", "fuente": "WP-023/C1", "esencial": true, "estado": "correcta"}, {"id": "DIA-18", "area": "diagnostico", "prueba": "test_opciones_repetidas_en_ambos_ordenes", "fuente": "WP-023/C1", "esencial": true, "estado": "correcta"}, {"id": "DIA-19", "area": "diagnostico", "prueba": "test_c2_truncado_rechaza_el_informe_aunque_c1_sea_correcto", "fuente": "WP-023/C2", "esencial": true, "estado": "correcta"}, {"id": "USO-01", "area": "consumo", "prueba": "test_codex_saneado_y_estimacion_sin_doble_conteo", "fuente": "WP-024", "esencial": true, "estado": "correcta"}, {"id": "USO-02", "area": "consumo", "prueba": "test_claude_error_subagentes_y_conciliacion", "fuente": "WP-024", "esencial": true, "estado": "correcta"}, {"id": "USO-03", "area": "consumo", "prueba": "test_mezcla_y_acumulados", "fuente": "WP-024", "esencial": true, "estado": "correcta"}, {"id": "USO-04", "area": "consumo", "prueba": "test_codex_fallo_y_flujo_sin_final", "fuente": "WP-024", "esencial": false, "estado": "correcta"}, {"id": "USO-05", "area": "consumo", "prueba": "test_falta_cache_y_coste_no_atribuible", "fuente": "WP-024", "esencial": false, "estado": "correcta"}, {"id": "USO-06", "area": "consumo", "prueba": "test_fuente_divergente_y_modelos_no_cuadran", "fuente": "WP-024", "esencial": false, "estado": "correcta"}, {"id": "USO-07", "area": "consumo", "prueba": "test_duplicados_y_wp_ajeno", "fuente": "WP-024", "esencial": false, "estado": "correcta"}, {"id": "USO-08", "area": "consumo", "prueba": "test_validacion_de_la_entrada", "fuente": "WP-024", "esencial": false, "estado": "correcta"}, {"id": "USO-09", "area": "consumo", "prueba": "test_tarifa_ausente_y_contexto_largo", "fuente": "WP-024", "esencial": false, "estado": "correcta"}, {"id": "USO-10", "area": "consumo", "prueba": "test_extracto_historico_real", "fuente": "WP-024", "esencial": false, "estado": "correcta"}, {"id": "USO-11", "area": "consumo", "prueba": "test_cruce_y_modelo_observado", "fuente": "WP-024", "esencial": true, "estado": "correcta"}, {"id": "USO-12", "area": "consumo", "prueba": "test_precio_no_identificado_no_equivale_a_cero", "fuente": "WP-024", "esencial": false, "estado": "correcta"}, {"id": "USO-13", "area": "consumo", "prueba": "test_invocacion_ausente_impide_total_del_wp", "fuente": "WP-024", "esencial": true, "estado": "correcta"}, {"id": "USO-14", "area": "consumo", "prueba": "test_c1_unicode_en_jsonl", "fuente": "WP-024/C1", "esencial": true, "estado": "correcta"}, {"id": "USO-15", "area": "consumo", "prueba": "test_c1_metadatos_claude_incompletos", "fuente": "WP-024/C1", "esencial": true, "estado": "correcta"}, {"id": "USO-16", "area": "consumo", "prueba": "test_c1_precio_desconocido_negativo", "fuente": "WP-024/C1", "esencial": true, "estado": "correcta"}, {"id": "USO-17", "area": "consumo", "prueba": "test_c1_sesion_no_es_modelo_claude", "fuente": "WP-024/C1", "esencial": true, "estado": "correcta"}, {"id": "USO-18", "area": "consumo", "prueba": "test_c1_hilo_no_es_modelo_codex", "fuente": "WP-024/C1", "esencial": true, "estado": "correcta"}, {"id": "USO-19", "area": "consumo", "prueba": "test_c1_sesion_no_es_etiqueta", "fuente": "WP-024/C1", "esencial": true, "estado": "correcta"}]}
+
+=== EXIT: 0 ===
+
+=== COMANDO: python3 scripts/check_scope.py WP-026 "${WP026_CONTRACT_BASE:?}...HEAD" ===
+=== FECHA: 2026-12-19T18:47:09Z ===
+=== COMMIT: 46d3d6fcaa8ced96ab599f222912400eaf91d23d ===
+OK
+{"base": "c73fcb2d4fc1f7aa1ca136305bb363a8f49c7757", "contrato": "work-packages/WP-026-seleccion-modelos.md", "contrato_blob": "4ddb60460bf8c8f1993b20ecaf5bff202bb3d2c9", "head": "HEAD", "merge_base": "c73fcb2d4fc1f7aa1ca136305bb363a8f49c7757", "violaciones": [], "wp": "WP-026"}
+
+=== EXIT: 0 ===
