@@ -170,3 +170,29 @@ class Captura(unittest.TestCase):
         self.assertEqual(Decimal(r["total"]["usd_total"]), Decimal("5.6754402"))
         self.assertEqual(Decimal(r["por_modelo"]["claude-sonnet-5"]["usd_total"]), Decimal("5.6693732"))
         self.assertIsNone(r["usd_por_entrega_aceptada"])
+
+    def test_cruce_y_modelo_observado(self):
+        self.fin["model"] = "otro"
+        data = lineas(*self.inicio, self.fin)
+        self.cli(self.codex, data, 2)
+        p = self.cli(self.codex[:-2], data)
+        r = self.resumen(p, self.revision())
+        cruce = {(x["fase"], x["capa"], x["modelo"]): x for x in r["por_fase_capa_modelo"]}
+        self.assertEqual(cruce["plan", "negocio", "otro"]["tokens_conocidos"], 11000)
+        self.assertEqual(cruce["revision_final", "negocio", "dos"]["tokens_conocidos"], 15)
+
+    def test_precio_no_identificado_no_equivale_a_cero(self):
+        self.result["modelUsage"]["uno"]["costBasis"] = "unknown"
+        self.control.update(ids=["revision-1"], usd_referencia="0.25")
+        registro = self.revision()
+        self.assertEqual(Decimal(registro["usd"]), Decimal(".25"))
+        informe = self.resumen(registro, estricto=True, code=3)
+        self.assertIn("precio_desconocido", informe["avisos"])
+        self.assertIsNone(informe["usd_wp"])
+
+    def test_invocacion_ausente_impide_total_del_wp(self):
+        self.control.update(usd_referencia="0.25", aceptada=True)
+        r = self.resumen(self.revision(), estricto=True, code=3)
+        self.assertIsNone(r["usd_wp"])
+        self.assertEqual(r["conciliacion"], "incompleta")
+        self.assertIsNone(r["usd_por_entrega_aceptada"])
