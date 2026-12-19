@@ -165,3 +165,20 @@ class Descubrimiento(unittest.TestCase):
             enlaces = iter([False, True])
             with self.assertRaises(ValueError):
                 d.recoger(["scripts"])
+
+    def test_c1_alias_condicional_no_se_atribuye(self):
+        for alternativa in ("import src.b as u", "from src import b as u"):
+            with self.subTest(alternativa=alternativa):
+                fuentes = {"src/a.py": "def reservar(): pass", "src/b.py": "def reservar(): pass",
+                           "src/uso.py": f"import src.a as u\nif condicion:\n    {alternativa}\nu.reservar()"}
+                a, b = d.buscar("reservar", fuentes)["resultados"]
+                self.assertEqual((a["usos"], b["usos"]), ([], []))
+
+    def test_c1_submodulos_de_una_raiz_conservan_llamadas(self):
+        for cabecera in ("import src.a\nimport src.b", "import src.b\nimport src.a"):
+            with self.subTest(cabecera=cabecera):
+                fuentes = {"src/a.py": "def reservar(): pass", "src/b.py": "def reservar(): pass",
+                           "src/uso.py": cabecera + "\nsrc.a.reservar()\nsrc.b.reservar()"}
+                a, b = d.buscar("reservar", fuentes)["resultados"]
+                self.assertEqual(a["usos"], [{"ruta": "src/uso.py", "linea": 3}])
+                self.assertEqual(b["usos"], [{"ruta": "src/uso.py", "linea": 4}])
