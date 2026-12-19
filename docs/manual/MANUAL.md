@@ -73,6 +73,7 @@ práctica obligatoria; no demuestra una barrera automática de integración.
 | [12 — Captura automática de consumo](12-captura-consumo.md) | Al preparar cada invocación y al conciliar el consumo por WP |
 | [13 — Biblioteca de regresiones](13-biblioteca-regresiones.md) | Al fijar las pruebas de un WP y al repetirlas después de una corrección |
 | [14 — Selección de modelos por fase](14-seleccion-modelos.md) | Para ensayar perfiles, límites y reservas sin enviar llamadas reales |
+| [15 — Aprendizaje](15-aprendizaje.md) | Para contrastar una instrucción sobre los mismos casos antes de proponer su adopción |
 
 ## Documentos fundacionales
 
