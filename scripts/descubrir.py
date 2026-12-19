@@ -136,7 +136,11 @@ def enlaces(arbol, ruta):
         elif isinstance(nodo, ast.Import):
             for alias in nodo.names:
                 base = alias.name.split(".")[0]
-                nombres[alias.asname or base].append((alias.name if alias.asname else base, ""))
+                # Importar dos submódulos sin alias conserva la misma raíz.
+                clave = alias.asname or base
+                enlace = (alias.name if alias.asname else base, "")
+                if enlace not in nombres[clave]:
+                    nombres[clave].append(enlace)
         elif isinstance(nodo, ast.ImportFrom):
             partes = []
             if nodo.level:
@@ -147,7 +151,15 @@ def enlaces(arbol, ruta):
                 partes.append(nodo.module)
             for alias in nodo.names:
                 nombres[alias.asname or alias.name].append((".".join(partes), alias.name))
+    directos = set(arbol.body)
     for nodo in cuerpo(arbol):
+        # Un import bajo if, try, etc. puede cambiar el destino de un alias.
+        if isinstance(nodo, (ast.Import, ast.ImportFrom)) and nodo not in directos:
+            for alias in nodo.names:
+                clave = alias.asname or alias.name.split(".")[0]
+                if isinstance(nodo, ast.Import) and not alias.asname and (clave, "") in nombres[clave]:
+                    continue
+                nombres[clave].append(None)
         if isinstance(nodo, ast.Name) and isinstance(nodo.ctx, (ast.Store, ast.Del)):
             nombres[nodo.id].append(None)
         if isinstance(nodo, ast.ClassDef):
