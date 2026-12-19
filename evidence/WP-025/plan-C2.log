@@ -1,0 +1,34 @@
+Simulación en memoria de H1. Este registro sustituye a plan-C1.log.
+python3 -I -B - <<'PY'
+import subprocess
+import sys
+sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+print("Revisión comprobada", sha)
+import unittest
+sys.path.insert(0, "tests/regresiones")
+import test_regresiones as t
+original = t.r.informe
+for nombre in ("ejecutar", "cargar_clase", "ejecutar_prueba", "ui.comprobar"):
+    def simular(args):
+        if nombre == "ui.comprobar":
+            t.r.ui.comprobar({}, {})
+        else:
+            if nombre == "ejecutar":
+                t.r.ejecutar([], {})
+            else:
+                getattr(t.r, nombre)(None)
+        return original(args)
+    t.r.informe = simular
+    resultado = unittest.TestResult()
+    t.Biblioteca("test_c1_plan_no_carga_ni_ejecuta_pruebas").run(resultado)
+    assert not resultado.errors and len(resultado.failures) == 1
+    assert "to not have been called" in resultado.failures[0][1]
+    print(nombre, "-> llamada indebida detectada sin cambiar el informe")
+    t.r.informe = original
+PY
+Revisión comprobada 6d387f131a75afd3dc41ec019ef85440a42441bd
+ejecutar -> llamada indebida detectada sin cambiar el informe
+cargar_clase -> llamada indebida detectada sin cambiar el informe
+ejecutar_prueba -> llamada indebida detectada sin cambiar el informe
+ui.comprobar -> llamada indebida detectada sin cambiar el informe
+EXIT 0
