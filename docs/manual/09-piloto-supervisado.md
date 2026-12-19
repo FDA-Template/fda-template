@@ -102,12 +102,13 @@ la puede modificar. `ACTIVE` de `fda-template` sigue en reposo. Contrato y
 pruebas de aceptación se fijan antes de implementar, y el revisor contrasta
 contra esa versión, no contra una modificación propuesta por el autor.
 
-Antes de fijar la aceptación, consultar la [biblioteca de regresiones](13-biblioteca-regresiones.md).
-Registrar en el contrato áreas afectadas, riesgo y su motivo, identificadores y
-comandos elegidos junto con los casos propios del encargo. Conservar la revisión
-del catálogo y las expectativas. Una selección abreviada no sustituye pruebas
-obligatorias. Si se corrige un fallo, reproducirlo, comprobar que el caso lo
-detecta y repetir la selección fijada sin retirar casos para lograr un aprobado.
+Si el encargo afecta a un área cubierta, se recomienda consultar la
+[biblioteca de regresiones](13-biblioteca-regresiones.md) antes de fijar la
+aceptación. Si el WP acuerda usarla, registrar en el contrato áreas, riesgo y
+motivo, identificadores, comandos y revisión del catálogo junto con los casos
+propios. Conservar las expectativas y repetir esa selección tras cada corrección,
+sin retirar casos para lograr un aprobado. Las pruebas obligatorias se mantienen
+con independencia del uso de la biblioteca.
 
 ## 5. Ejecución, revisión y entrega
 

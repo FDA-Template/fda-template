@@ -3,8 +3,9 @@
 # 13 — Biblioteca de regresiones
 
 Cuando se corrige un fallo, conservar una prueba capaz de detectarlo si vuelve.
-Antes de implementar el siguiente cambio, coordinación selecciona qué pruebas
-repetir y fija el motivo en el WP. QA contrasta los resultados con esa selección.
+El uso de la biblioteca es opcional. Si el WP la incluye, coordinación elige
+antes de implementar qué pruebas repetir y documenta el motivo en el contrato.
+QA contrasta los resultados con esa selección.
 
 ## Elegir las pruebas
 
@@ -125,8 +126,12 @@ de autorización del servidor.
 2. Para una clase interna ya admitida, añadir un método de prueba y una entrada
    única en el catálogo, con ID estable, área, nombre de método, WP de origen
    y marca `esencial`. Conservar los ID publicados. Las correcciones C1/C2
-   llevan el sufijo correspondiente en `fuente` y son esenciales. Una clase
-   nueva requiere revisar explícitamente el registro de clases del selector.
+   llevan el sufijo correspondiente en `fuente` y son esenciales. El selector
+   admite hoy un solo WP por área y sus dos ciclos. Si la regresión procede
+   de otro WP, incluso en la misma clase, incluir en el contrato la ampliación
+   de fuentes de `SUITES` y `validar_catalogo`. Conservar los orígenes anteriores
+   y probar que acepta el nuevo y rechaza uno ajeno. Una clase nueva requiere
+   ampliar también el registro de clases. Actualizar recuentos, pruebas y manual.
 3. Para otro escenario de interfaz, fijar los pasos esperados, el ensayo
    independiente y la alteración de una sola condición. Actualizar recuentos,
    aceptación y manual. Verificar selección básica y completa.

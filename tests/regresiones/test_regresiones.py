@@ -184,3 +184,19 @@ class Biblioteca(unittest.TestCase):
         self.assertEqual(salida["estado"], "incompleta_o_fallida")
         self.assertEqual(salida["resumen"]["omitidas"], salida["resumen"]["seleccionadas"])
         self.assertEqual(salida["resumen"]["correctas"], 0)
+
+    def test_c1_plan_no_carga_ni_ejecuta_pruebas(self):
+        from argparse import Namespace
+        from unittest.mock import patch
+        args = Namespace(areas=["todas"], riesgo="alto", modo="plan",
+                         origen=None, revision=None, wp="WP-025")
+        with (patch.object(r, "ejecutar") as ejecutar,
+              patch.object(r, "cargar_clase") as cargar,
+              patch.object(r, "ejecutar_prueba") as probar,
+              patch.object(r.ui, "comprobar") as comparar):
+            salida = r.informe(args)
+        self.assertEqual(salida["resumen"]["previstas"], 55)
+        ejecutar.assert_not_called()
+        cargar.assert_not_called()
+        probar.assert_not_called()
+        comparar.assert_not_called()
