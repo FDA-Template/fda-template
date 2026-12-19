@@ -24,6 +24,12 @@ Ejemplo de petición, no autorización ya concedida: «Quiero descargar las
 oportunidades pendientes para revisarlas en Excel. Examina lo existente,
 propón el cambio más pequeño que resuelva esto y cómo comprobaremos el resultado».
 
+Al retomar un encargo, [contrastar en lectura](11-diagnostico.md) la revisión
+de origen, el contrato, el último intento, la PR y la aceptación. Comunicar
+al operador la discrepancia y la decisión pendiente. Enlazar la evidencia en
+la ficha existente cuando el contrato lo permita. Un aviso por sí solo no
+autoriza cambios de estado ni una nueva ejecución.
+
 ## 2. Decidir una solución proporcionada
 
 Primero reutilizar la arquitectura adecuada existente. Si hace falta una
