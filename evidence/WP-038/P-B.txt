@@ -1,0 +1,11 @@
+**LISTO para la autoría de B.** La consulta previa de la lección WP-038-A-01 consta en Git. R-A ya comprobó el antecedente ERR-001. La lección, admitida solo para B, exige detectar claves que coinciden tras el desescape de JSON, incluso cuando sus valores son idénticos.
+
+**Huella de la lección**  
+c46891f55f758fde6590b66a31b8533fd81f2677e3a56c19f1fcd51e056df84c
+
+**Candidata origen**  
+ce16c066fa340362fcc8927f2818ece2c8e68a4ed6a953576e8f189267a17dd0
+
+El plan exige detectar duplicados antes de que un valor pueda sobrescribir al anterior. QA-B comprobará una pareja con una sola diferencia. El control debe aceptar «\u0061ctivo» como única clave dentro de «opciones», con un valor booleano. La variante debe rechazarse al añadir «activo» en ese mismo objeto con idéntico valor.
+
+QA-B ejecutará los 19 casos fijados fuera de la autoría y conservará los resultados de antes y después para la revisión independiente de R-B.
