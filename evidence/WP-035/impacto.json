@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "wp": "WP-035",
+  "riesgo": "alto",
+  "cambios": [
+    "scripts/descubrir.py"
+  ]
+}
