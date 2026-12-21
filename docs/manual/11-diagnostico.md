@@ -100,3 +100,31 @@ las pruebas, los controles de GitHub o la equivalencia de dos revisiones.
 - **3** indica un informe con avisos al usar `--estricto`.
 
 Ningún código autoriza ejecutar, corregir, fusionar o cambiar el estado del WP.
+
+## Comprobar la base de una PR y su presencia en la rama final
+
+Coordinación fija `--repo`, `--base-esperada` (destino de la PR), `--rama-final` y, si dispone del dato previo de confianza, `--base-sha`. Ambas ramas toman `main` por defecto de forma independiente. Para una final distinta hay que indicar ambas opciones, por ejemplo `--base-esperada master --rama-final master`. El custodio acredita que `--revision` corresponde a la instantánea de la final. Si se omite, se usa el `HEAD` local. El diagnóstico trabaja sobre un clon completo y de confianza.
+
+Desde la raíz del clon, este ejemplo usa la PR 90 y comprueba su primer padre conocido en la muestra histórica. El resultado esperado es `integrada` con `presente_en_final` igual a `true`.
+
+```bash
+expediente=5518b5b31f1631c53d73f91d07293b5a52bc92f1
+fusion=cf70bddd206f8297a3051d08545c009ea2ee7adb
+muestra="$expediente:evidence/WP-023/pr-90.json"
+padre=$(git rev-parse --verify "${fusion}^1")
+git show "$muestra" | python3 -IB scripts/diagnostico.py WP-022 --repo FDA-Template/fda-template --revision "$fusion" --pr --base-esperada main --base-sha "$padre"
+```
+
+Con las variables anteriores, esta simulación conserva la identidad de la muestra y declara una fusión en una rama intermedia. Las dos consultas usan el mismo JSON. En el padre del commit simulado, `fusion_en_base` es `true` y `presente_en_final` es `false`. En el propio commit ambos son `true`.
+
+```bash
+anterior=$(git rev-parse --verify "${expediente}^1")
+for revision in "$anterior" "$expediente"; do
+  git show "$muestra" | python3 -Ic 'import json, sys; pr = json.load(sys.stdin); pr.update(base="wp/WP-900-muestra", merge_commit_sha=sys.argv[1]); print(json.dumps(pr))' "$expediente" |
+    python3 -IB scripts/diagnostico.py WP-022 --repo FDA-Template/fda-template --pr --base-esperada wp/WP-900-muestra --base-sha "$anterior" --revision "$revision"
+done
+```
+
+Con cualquiera de las tres opciones nuevas, `pr` incluye `base_esperada`, `rama_final`, `fusion_en_base` y `presente_en_final`. La PR declara la fusión en la base. Git acredita la presencia en la final cuando el commit de fusión coincide con la revisión o es ancestro suyo. Sin fusión, la presencia vale `null` y una PR abierta conserva `abierta` aunque traiga un SHA provisional. En un squash se comprueba el commit resultante. Ni su título ni la coincidencia del número de PR prueban la ascendencia de `head_sha`. La aceptación humana requiere una ficha vinculada al repositorio, WP, PR y commit integrado.
+
+Las opciones nuevas requieren `--pr` y se escriben completas. Cada opción con valor se admite una sola vez. Las ramas deben medir de 1 a 255 bytes ASCII, ajustarse a `[A-Za-z0-9][A-Za-z0-9._/-]*` y formar una referencia Git válida bajo `refs/heads/`. La entrada conserva las nueve claves históricas en UTF-8, sin duplicados y con un máximo de 65 536 bytes. `--base-sha` requiere 40 dígitos hexadecimales en minúscula y debe identificar exactamente el primer padre de la fusión efectiva. Una PR sin fusión, un padre ausente o una discrepancia impiden emitir informe cuando se pide esa comprobación. La salida es 2 por error, 3 con informe si hay avisos en `--estricto` y 0 en los demás diagnósticos válidos.
