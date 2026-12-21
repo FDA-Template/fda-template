@@ -1,6 +1,6 @@
 # WP-038 — Ciclo supervisado y aprendizaje comprobable
 
-estado: draft
+estado: ready
 prioridad: P0
 base_git: 5518b5b31f1631c53d73f91d07293b5a52bc92f1
 agente_responsable: GPT-6.2 Astra, autoría separada de planificación y QA
@@ -51,7 +51,7 @@ A y B son ejercicios encadenados de este contrato. A debe rechazar en todo nivel
 
 ## Contratos técnicos
 
-Cada ejercicio expone validar(texto) que devuelve exactamente bool y solo acepta la estructura convenida. A admite un objeto no vacío de claves no vacías cuyos valores sean enteros o más objetos de la misma forma. B admite exactamente {"opciones":{"activo":true}} con un booleano de cualquier valor. Rechazar JSON inválido, valores de otros tipos, duplicados y claves equivalentes tras desescape. Sin efectos externos. La candidata técnica incluye una guía consumible por las cinco funciones de la FDA y la propuesta de perfil temporal. El verificador local recibe el WP y dos ficheros, una expectativa de confianza congelada por coordinación y una observación sin autoridad propia. Se fijará el esquema antes de la implementación.
+Cada ejercicio expone validar(texto) que devuelve exactamente bool y solo acepta la estructura convenida. A admite un objeto no vacío de claves no vacías cuyos valores sean enteros o más objetos de la misma forma. B admite exactamente {"opciones":{"activo":true}} con un booleano de cualquier valor. Rechazar JSON inválido, valores de otros tipos, duplicados y claves equivalentes tras desescape. Sin efectos externos. La candidata técnica incluye una guía consumible por las cinco funciones de la FDA y la propuesta de perfil temporal. El verificador local recibe el WP y dos ficheros, una expectativa de confianza congelada por coordinación y una observación sin autoridad propia. El esquema consta al final.
 
 ## Entorno autorizado
 
@@ -63,7 +63,7 @@ Solo Python 3.11 estándar, Git local y bash. Pruebas sobre material sintético 
 bash tests/governance/check-active.sh
 python3 -IB evidence/WP-000/checks/check-manual.py
 python3 -IB -m unittest discover -s tests/ciclo_supervisado -v
-python3 -IB scripts/ciclo_supervisado.py WP-038 evidence/WP-038/expectativa.json evidence/WP-038/observacion.json
+python3 -IB scripts/ciclo_supervisado.py WP-038 evidence/WP-038/expectativa.json evidence/WP-038/observacion.json "${HUELLA_CUSTODIA:?}"
 python3 -IB scripts/regresiones_auto.py WP-038 ejecutar < evidence/WP-038/impacto.json
 python3 -IB scripts/duplicaciones.py WP-038 5518b5b31f1631c53d73f91d07293b5a52bc92f1 HEAD scripts tests/ciclo_supervisado
 python3 scripts/check_scope.py WP-038 "${CONTRACT_BASE:?}...HEAD"
@@ -82,3 +82,11 @@ Aplicar la decisión de instancia y el manual 05. No extender el encargo en caso
 ## Migración / rollback
 
 Descartar la rama provisional y mantener la base sin activar cambios. Conservar expediente y no trasladar una regla propuesta a otro equipo.
+
+## Esquema cerrado y autoridad
+
+El comprobador de evidencia sirve en un WP cualquiera. Entrada por dos archivos JSON regulares de hasta 128 KiB cada uno, sin enlaces ni claves duplicadas. El primer archivo lo custodia coordinación fuera del autor. El segundo es la relación observada. Ambos respetan el mismo esquema, la misma identidad y los mismos valores. Comparar estructuras tipadas. Añadir a la orden el argumento obligatorio final de huella SHA-256 hexadecimal minúscula del primer archivo, suministrada por el custodio desde fuera de la candidata. El lector no concede autoridad a quien controla los dos archivos y la huella. No interpreta rutas, módulos u órdenes del contenido.
+
+Raíz exacta con version (entero 1), wp (WP y tres cifras ASCII), encargos (lista de una o dos fichas, orden de entrega). Cada ficha contiene exclusivamente id (A y, si la hay, B), candidata (SHA-256 del artefacto), oraculo (SHA-256 de los casos), prueba (SHA-256 del recibo de QA), fases (lista de cuatro objetos en orden plan, autor, qa, revision), antes (entero de fallos positivos), total (entero positivo hasta 10000), correctas (entero igual al total), leccion (SHA-256 de lección del primero que debe conservar el segundo), procede (null para A, para B la candidata de A). Los hash son hexadecimales minúsculos de 64 caracteres. No repetir candidata, oráculo ni prueba entre encargos. Cada fase contiene exactamente rol, modelo, contexto (SHA-256 único entre todos los contextos) y resultado (literal conforme). Los tres primeros perfiles son gpt-6.2-astra y el último gpt-6.3-astra. No se admiten campos extra, falseados ni valores con tipos ambiguos. Conservar soporte de un encargo para futuras entregas unitarias. La aceptación de WP-038 exige dos. Cero solo ante conciliación, uno para discrepancia y dos para uso o datos inválidos. Sin trazas ni datos recibidos en errores. No comprobar identidades a partir de declaraciones sin contraste con los recibos de coordinación.
+
+Usar los recibos de revisión de cada ejercicio antes de la revisión del comprobador. Identificadores adicionales previstos P-A, R-A y R-B. La entrega de la mejora de proceso se revisa aparte. Los casos de QA se fijan en oraculo.json y el ejemplo de impacto declara el control de dependencias de regresiones. No se atribuirá al mapa cobertura propia de rutas nuevas. Mantener el doble control con las pruebas propias. El material de los dos ejercicios es sintético. No hay integración automática ni adopción de política.
