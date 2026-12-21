@@ -1,6 +1,6 @@
 # WP-036 — Base esperada y alcance de la integración de una PR
 
-estado: draft
+estado: ready
 prioridad: P1
 base_git: 5518b5b31f1631c53d73f91d07293b5a52bc92f1
 agente_responsable: gpt-6.2-astra
@@ -49,6 +49,8 @@ Preservar las interfaces por defecto. Rechazar errores en lugar de declarar éxi
 ## Entorno autorizado
 
 Python 3.11 estándar, Git y bash en copias aisladas sin red, sin credenciales ni datos de usuario. La llamada de modelo se realiza separadamente en lectura con material seleccionado. Autoría solo propone contenido para rutas técnicas y documentación. Las pruebas fijas y la aceptación pertenecen a coordinación y QA.
+
+El plan de aceptación fijado en evidence/WP-036/plan.md y evidence/WP-036/criterios.md forma parte del contrato. Oráculo externo de QA congelado con SHA-256 505d5ebe52af828f06f06f7d8846a413506f35d873c5789bfd2357cb0e45b261.
 
 ## Verificación
 
