@@ -1,0 +1,7 @@
+{
+  "decision": "RATIFICAR",
+  "script": "SHA-256 íntegro de la cabecera suministrada de ciclo_supervisado.py (c7027b0dd79e…eec08cb4)",
+  "tests": "SHA-256 íntegro de la cabecera suministrada de test_ciclo.py (6a59357c3370…4aff8029)",
+  "motivo": "Tras R-A y R-B, ambos APTO, ratifico el comprobador y sus pruebas por lectura. La expectativa y la observación coinciden en ambas fichas. A y B pasaron de 15/19 a 19/19. P-B incorporó la lección de A y los casos 2 y 3 comprobaron el rechazo de la clave duplicada con idéntico valor booleano. El código y las pruebas cubren la lectura acotada sin enlaces, el esquema tipado, las fases, los contextos, la procedencia, la huella de custodia y los códigos de salida. La ejecución registrada corresponde a c3818489.",
+  "cambios": []
+}
