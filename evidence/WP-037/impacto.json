@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "wp": "WP-037",
+  "riesgo": "alto",
+  "cambios": [
+    "scripts/regresiones_auto.py"
+  ]
+}

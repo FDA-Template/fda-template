@@ -1,0 +1,35 @@
+{
+  "id": "037-memoria",
+  "herramienta": "memoria_errores",
+  "argumentos": [
+    "WP-037"
+  ],
+  "entrada": {
+    "version": 1,
+    "wp": "WP-037",
+    "tarea": "Selección de regresiones por ruta, claves duplicadas y omisión de pruebas"
+  },
+  "salida": 0,
+  "resultado": {
+    "wp": "WP-037",
+    "estado": "revisar",
+    "avisos": [
+      {
+        "id": "ERR-001",
+        "origen": "WP-022",
+        "hallazgo": "H1",
+        "riesgo": "medio",
+        "error": "Una prueba de rechazo de claves repetidas podía pasar por otra causa.",
+        "causa": "La entrada conservaba un campo prohibido de un caso anterior.",
+        "prevencion": "Parte de un documento válido y repite solo una clave con el mismo valor. Comprueba que el original se acepta y la variante se rechaza.",
+        "prueba": "tests/finops/test_coste_fases.py::test_clave_wp_repetida_como_unica_diferencia",
+        "motivos": [
+          "claves duplicadas"
+        ],
+        "fuente": "evidence/WP-022/ciclos.md"
+      }
+    ],
+    "omitidos": 0
+  },
+  "aviso": ""
+}
