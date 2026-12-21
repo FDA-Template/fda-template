@@ -1,0 +1,5 @@
+**P-A · LISTO para iniciar A**
+
+1. Fijar el contrato de `validar(texto)`. Devuelve exactamente `bool`. Acepta objetos no vacíos con claves no vacías y valores enteros u objetos de igual forma. Rechaza booleanos, otros tipos, JSON inválido y claves duplicadas a cualquier profundidad, incluidas las equivalentes tras desescape.
+2. Reproducir el antecedente «prevalece la última clave». Aplicar ERR-001 añadiendo solo una segunda aparición de la clave por pareja, incluso con igual valor. El control debe aceptarse y la variante rechazarse.
+3. En copia aislada de lectura, con Python 3.11 sin red, QA independiente documentará fallos iniciales y exigirá 19/19 tras corregir. R-A contrastará huellas y recibos. Antes de B, fijar una lección nueva demostrada. Bloquear la transferencia si falta evidencia o discrepa la revisión.
