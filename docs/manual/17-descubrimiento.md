@@ -99,3 +99,23 @@ llamada y otros lenguajes. El análisis aproximado no reproduce el entorno de
 importación, decoradores ni todos los cambios de ámbito. Un cálculo dentro
 de otra operación puede dar un falso positivo. Revisar la implementación,
 sus condiciones de uso y la cobertura real antes de tomar una decisión.
+
+## Descubrir un paquete de primer nivel
+
+Desde la raíz de la FDA, este ejemplo crea una copia temporal y localiza `media` en `paquete_demo/calculos.py:1` sin importar el módulo.
+
+```bash
+(
+  set -eu
+  fda=$PWD
+  cd "$(mktemp -d)"
+  mkdir paquete_demo
+  printf 'def media(xs):\n    return sum(xs) / len(xs)\n' > paquete_demo/calculos.py
+  printf '%s\n' '{"version":1,"wp":"WP-035","tarea":"Calcular la media"}' |
+    python3 -IB "$fda/scripts/descubrir.py" WP-035 paquete_demo --paquete paquete_demo
+)
+```
+
+Coordinación concede el permiso con un único sufijo `--paquete NOMBRE`. El directorio debe figurar una vez entre las raíces con su grafía literal. Su nombre debe ser un identificador ASCII de hasta 100 caracteres, ajeno a las palabras reservadas y contextuales de Python 3.11, las raíces históricas y los nombres excluidos. El JSON y las importaciones son datos. Las referencias son indicios estáticos que requieren cotejo con las fuentes.
+
+Se admiten de 1 a 8 raíces, hasta 12 componentes por raíz y profundidad 24. El inventario admite 5000 entradas, 400 fuentes, 256000 bytes por archivo y 4000000 en total. La consulta admite 16384 bytes. Una opción mal situada, un alias de mayúsculas, un solapamiento, un enlace simbólico encontrado o una fuente con varios enlaces físicos produce código 2 sin JSON. Una búsqueda válida devuelve 0, incluso sin coincidencias.

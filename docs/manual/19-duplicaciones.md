@@ -103,3 +103,29 @@ descartaron 7 de 8 coincidencias legítimas. La tasa de falsas alarmas fue
 una comisión que comparten temporalmente porcentaje se señalaron pese a
 tener reglas independientes. Esta muestra pequeña y dirigida no estima el
 rendimiento en producto. Medir en cambios reales antes de plantear un veto.
+
+## Comparar un paquete entre commits
+
+Desde la raíz de la FDA, este ejemplo crea dos revisiones locales y obtiene un aviso `exacta` para `paquete_demo/copia.py`.
+
+```bash
+(
+  set -eu
+  fda=$PWD
+  cd "$(mktemp -d)"
+  git init -q --template=
+  mkdir paquete_demo
+  printf 'def media(xs):\n    return sum(xs) / len(xs)\n' > paquete_demo/calculos.py
+  git add paquete_demo
+  git -c user.name=QA -c user.email=qa@example.invalid commit -qm base
+  base=$(git rev-parse HEAD)
+  cp paquete_demo/calculos.py paquete_demo/copia.py
+  git add paquete_demo/copia.py
+  git -c user.name=QA -c user.email=qa@example.invalid commit -qm copia
+  python3 -IB "$fda/scripts/duplicaciones.py" WP-035 "$base" HEAD paquete_demo --paquete paquete_demo
+)
+```
+
+Solo el sufijo final concede permiso para el paquete literal en ambos commits. Cada componente existente de la raíz debe ser un árbol con grafía exacta. Una raíz puede faltar en una revisión si contiene una fuente admisible en la otra. Un padre sustituido por un enlace invalida la comparación aunque haya desaparecido el archivo solicitado.
+
+Cada inventario admite hasta 5000 entradas, profundidad 24, 400 fuentes, 256000 bytes por archivo y 4000000 en total. El informe muestra hasta 20 avisos. `exacta` expresa coincidencia estructural según el analizador estático y requiere revisión humana. Una comparación válida devuelve 0 con o sin avisos. Una revisión, un enlace o un alcance inválidos producen código 2 sin JSON parcial.

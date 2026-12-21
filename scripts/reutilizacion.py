@@ -73,7 +73,7 @@ def sitio(item):
     return f'{item["ruta"]}:{item["linea"]}'
 
 
-def preparar(datos, raices, fuentes):
+def preparar(datos, raices, fuentes, paquete=None):
     informe = d.buscar(datos["tarea"], fuentes)
     incompleta = bool(informe["omitidos"])
     candidatas, rutas = {}, set()
@@ -89,6 +89,9 @@ def preparar(datos, raices, fuentes):
     # Vincular todos los archivos citados. Si no hay resultados, vincular todo el alcance.
     material = [{k: datos[k] for k in BASE}, sorted(raices), informe["resultados"],
                 informe["omitidos"], {ruta: fuentes[ruta] for ruta in rutas or fuentes}]
+    if paquete is not None:
+        d.validar_raices(raices, paquete)
+        material.append({"paquete": paquete})
     huella = hashlib.sha256(json.dumps(material, sort_keys=True).encode()).hexdigest()
     return dict(wp=datos["wp"], estado="preparado", candidatas=candidatas, huella=huella,
                 archivos=informe["archivos"], omitidas=informe["omitidos"],
@@ -155,12 +158,12 @@ def decidir(datos, resultados, pendientes):
             pendientes.add("faltan_consumidores")
 
 
-def comprobar(datos, wp, modo, raices, fuentes=None):
+def comprobar(datos, wp, modo, raices, fuentes=None, paquete=None):
     validar(datos, wp, modo)
     excluidas = 0
     if fuentes is None:
-        fuentes, excluidas = d.recoger(raices)
-    informe = preparar(datos, raices, fuentes)
+        fuentes, excluidas = d.recoger(raices, paquete)
+    informe = preparar(datos, raices, fuentes, paquete)
     informe["entradas_excluidas"] = excluidas
     if modo == "preparar":
         return informe
@@ -179,9 +182,10 @@ def comprobar(datos, wp, modo, raices, fuentes=None):
 def main(args):
     try:
         cf.exigir(len(args) >= 3)
-        wp, modo, *raices = args
+        wp, modo, *argumentos = args
+        raices, paquete = d.separar_paquete(argumentos)
         datos = memoria.leer(sys.stdin.buffer, 65_536)
-        salida = comprobar(datos, wp, modo, raices)
+        salida = comprobar(datos, wp, modo, raices, paquete=paquete)
     except (ValueError, OSError, SyntaxError, RuntimeError, OverflowError, Warning):
         print("Plan, referencias o alcance inválidos. Consulta el manual 18.", file=sys.stderr)
         return 2

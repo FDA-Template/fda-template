@@ -16,8 +16,9 @@ from diagnostico import SHA, WP, exigir, git  # noqa: E402
 LIMITE = 20
 
 
-def fuentes(revision, raices):
+def fuentes(revision, raices, paquete=None):
     """Solo blobs de rutas autorizadas. Validar el inventario antes de abrirlos."""
+    d.validar_raices(raices, paquete)
     filas = git("ls-tree", "-r", "-l", "-z", "--full-tree", revision, "--", *raices)
     exigir(not filas or filas.endswith("\0"))
     entradas = filas.split("\0")[:-1]
@@ -38,16 +39,24 @@ def fuentes(revision, raices):
         total += int(tam)
         exigir(int(tam) <= d.MAX_ARCHIVO and total <= d.MAX_TOTAL and len(seleccion) < 400)
         seleccion[ruta] = oid, int(tam)
-    # Una raíz anidada puede desaparecer porque su padre se convirtió en enlace.
+    # Comprobar cada componente en su árbol, incluso si falta la ruta completa.
+    directorios = {}
     for raiz in raices:
-        if "/" in raiz and not any(r.startswith(raiz + "/") for r in vistas):
-            partes = raiz.split("/")
-            for nivel in range(1, len(partes)):
-                padre = "/".join(partes[:nivel])
-                entrada = git("ls-tree", "-z", "--full-tree", revision, "--", padre)
-                if not entrada:
-                    break
-                exigir(re.fullmatch(r"040000 tree " + SHA + r"\t" + re.escape(padre) + r"\x00", entrada))
+        arbol = revision
+        for parte in raiz.split("/"):
+            if arbol not in directorios:
+                listado = git("ls-tree", "-z", "--full-tree", arbol)
+                exigir(not listado or listado.endswith("\0"))
+                hijos = {}
+                for fila in listado.split("\0")[:-1]:
+                    meta, nombre = fila.split("\t", 1)
+                    hijos[nombre] = meta
+                directorios[arbol] = hijos
+            hijos = directorios[arbol]
+            if not d.presente_literal(parte, hijos):
+                break
+            modo, clase, arbol = hijos[parte].split()
+            exigir(modo == "040000" and clase == "tree" and re.fullmatch(SHA, arbol))
     archivos = {}
     for ruta, (oid, tam) in seleccion.items():
         texto = git("cat-file", "blob", oid)
@@ -187,16 +196,17 @@ def comparar(base, candidata):
 
 def verificar(args):
     exigir(len(args) >= 4)
-    wp, base, candidata, *raices = args
+    wp, base, candidata, *argumentos = args
     exigir(re.fullmatch(WP, wp) and re.fullmatch(SHA, base))
-    d.validar_raices(raices)
+    raices, paquete = d.separar_paquete(argumentos)
+    d.validar_raices(raices, paquete)
     if candidata == "HEAD":
         candidata = git("rev-parse", "--verify", "HEAD").strip()
     exigir(re.fullmatch(SHA, candidata))
     exigir(git("cat-file", "-t", base).strip() == git("cat-file", "-t", candidata).strip() == "commit")
     git("merge-base", "--is-ancestor", base, candidata)
-    anterior, fuera_base = fuentes(base, raices)
-    actual, fuera_actual = fuentes(candidata, raices)
+    anterior, fuera_base = fuentes(base, raices, paquete)
+    actual, fuera_actual = fuentes(candidata, raices, paquete)
     for raiz in raices:
         exigir(any(r.startswith(raiz + "/") for r in anterior.keys() | actual.keys()))
     informe = comparar(anterior, actual)

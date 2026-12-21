@@ -1,6 +1,7 @@
 """Descubrimiento estático de funciones Python en una copia local. Manual 17."""
 import ast
 import json
+import keyword
 import re
 import sys
 import warnings
@@ -27,24 +28,48 @@ def permitido(nombre):
             and nombre.lower() not in EXCLUIR)
 
 
-def validar_raices(raices):
+def separar_paquete(argumentos):
+    if len(argumentos) >= 2 and argumentos[-2] == "--paquete":
+        return argumentos[:-2], argumentos[-1]
+    return argumentos, None
+
+
+def presente_literal(nombre, nombres):
+    """Distinguir ausencia de una grafía ambigua o distinta en el directorio padre."""
+    clave = nombre.casefold()
+    presente = False
+    for hijo in nombres:
+        if hijo.casefold() == clave:
+            cf.exigir(hijo == nombre)
+            presente = True
+    return presente
+
+
+def validar_raices(raices, paquete=None):
     cf.exigir(1 <= len(raices) <= 8)
+    if paquete is not None:
+        cf.exigir(re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]{0,99}", paquete))
+        # Palabras contextuales de Python 3.11, incluso al usar un intérprete posterior.
+        cf.exigir(not keyword.iskeyword(paquete) and paquete not in ("_", "case", "match"))
+        cf.exigir(paquete.casefold() not in RAICES | EXCLUIR and raices.count(paquete) == 1)
     vistas = []
     for ruta in raices:
         partes = ruta.split("/")
-        cf.exigir(partes[0] in RAICES and len(partes) <= 12 and all(map(permitido, partes)))
+        cf.exigir((partes[0] in RAICES or ruta == paquete)
+                  and len(partes) <= 12 and all(map(permitido, partes)))
         actual = ruta.casefold() + "/"
         cf.exigir(not any(actual.startswith(x) or x.startswith(actual) for x in vistas))
         vistas.append(actual)
 
 
-def recoger(raices):
+def recoger(raices, paquete=None):
     """Recorrer solo raíces declaradas de una copia estable, sin seguir enlaces."""
-    validar_raices(raices)
+    validar_raices(raices, paquete)
     pendientes = []
     for raiz in raices:
         ruta = Path()
         for parte in raiz.split("/"):
+            cf.exigir(presente_literal(parte, (hijo.name for hijo in ruta.iterdir())))
             ruta /= parte
             cf.exigir(not ruta.is_symlink() and ruta.is_dir())
         pendientes.append(ruta)
@@ -255,9 +280,10 @@ def main(args):
         cf.campos(datos, ("version", "wp", "tarea"))
         cf.exigir(type(datos["version"]) is int and datos["version"] == 1 and datos["wp"] == args[0])
         memoria.validar_texto(datos["tarea"], 2000)
-        fuentes, excluidos = recoger(args[1:])
+        raices, paquete = separar_paquete(args[1:])
+        fuentes, excluidos = recoger(raices, paquete)
         salida = buscar(datos["tarea"], fuentes)
-        salida.update(wp=args[0], raices=args[1:], entradas_excluidas=excluidos)
+        salida.update(wp=args[0], raices=raices, entradas_excluidas=excluidos)
     except (ValueError, OSError, SyntaxError, RuntimeError, OverflowError, Warning):
         print("Consulta, alcance o código Python inválido. Consulta el manual 17.", file=sys.stderr)
         return 2
