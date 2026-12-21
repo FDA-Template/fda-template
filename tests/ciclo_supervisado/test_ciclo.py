@@ -59,7 +59,7 @@ def codificar(objeto):
 class Conciliacion(unittest.TestCase):
     def ejecutar(self, original, observada, wp="WP-038", custodia=None):
         argumentos = [wp, "esperada", "observada", sha(original) if custodia is None else custodia]
-        archivos = {"esperada": original, "observada": observada}
+        archivos = {"esperada": (original, (1, 7)), "observada": (observada, (1, 8))}
         with patch.object(ciclo, "leer_archivo", side_effect=archivos.__getitem__):
             with redirect_stderr(io.StringIO()) as errores:
                 codigo = ciclo.main(argumentos)
@@ -73,6 +73,17 @@ class Conciliacion(unittest.TestCase):
         self.assertEqual(self.ejecutar(original, reordenada), 0)
         self.assertEqual(self.ejecutar(reordenada, original, custodia=sha(original)), 1)
         self.assertEqual(self.ejecutar(original, original, wp="WP-039"), 1)
+
+    def test_rechaza_el_mismo_archivo_por_rutas_equivalentes(self):
+        carpeta = Path(__file__).resolve().parents[2] / "evidence" / "WP-038"
+        expectativa = str(carpeta / "expectativa.json")
+        huella = sha(Path(expectativa).read_bytes())
+        with redirect_stderr(io.StringIO()):
+            self.assertEqual(ciclo.main(["WP-038", expectativa, str(carpeta / "observacion.json"), huella]), 0)
+        for ruta in (expectativa, os.path.join(carpeta, ".", "expectativa.json")):
+            with self.subTest(ruta=ruta), redirect_stderr(io.StringIO()) as errores:
+                self.assertEqual(ciclo.main(["WP-038", expectativa, ruta, huella]), 2)
+                self.assertEqual(errores.getvalue(), "Entrada inválida.\n")
 
     def test_entregas_generales_y_wp_038(self):
         for wp, cantidad, codigo in (
@@ -213,7 +224,7 @@ class Lectura(unittest.TestCase):
 
     def test_componentes_sin_enlaces_y_lecturas_parciales(self):
         self.read.side_effect = [b"a", b"bc", b""]
-        self.assertEqual(ciclo.leer_archivo("/evidencia/recibo"), b"abc")
+        self.assertEqual(ciclo.leer_archivo("/evidencia/recibo"), (b"abc", (1, 7)))
         directorio = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
         fichero = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK
         self.assertEqual(self.open.call_args_list, [
@@ -264,7 +275,7 @@ class Lectura(unittest.TestCase):
     def test_limite_sobre_bytes_leidos(self):
         lleno = b"x" * ciclo.LIMITE
         self.read.side_effect = [lleno, b""]
-        self.assertEqual(ciclo.leer_archivo("recibo"), lleno)
+        self.assertEqual(ciclo.leer_archivo("recibo"), (lleno, (1, 7)))
         self.open.side_effect = [10, 11]
         self.read.side_effect = [lleno, b"x"]
         with self.assertRaises(ValueError):

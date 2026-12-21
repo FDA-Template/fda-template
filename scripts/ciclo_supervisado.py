@@ -58,7 +58,7 @@ def leer_archivo(ruta):
             while len(datos) <= LIMITE:
                 bloque = os.read(descriptor, LIMITE + 1 - len(datos))
                 if not bloque:
-                    return bytes(datos)
+                    return bytes(datos), (actual.st_dev, actual.st_ino)
                 datos.extend(bloque)
             raise ValueError("archivo demasiado grande")
         finally:
@@ -140,9 +140,11 @@ def main(argv=None):
     wp, expectativa, observacion, huella = argv
     try:
         exigir(coincide(WP, wp) and coincide(HUELLA, huella))
-        original = leer_archivo(expectativa)
+        original, identidad_expectativa = leer_archivo(expectativa)
         esperada = decodificar(original)
-        observada = decodificar(leer_archivo(observacion))
+        recibida, identidad_observacion = leer_archivo(observacion)
+        exigir(identidad_expectativa != identidad_observacion)
+        observada = decodificar(recibida)
     except (OSError, ValueError, RecursionError):
         print("Entrada inválida.", file=sys.stderr)
         return 2
