@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "wp": "WP-036",
+  "riesgo": "alto",
+  "cambios": [
+    "scripts/diagnostico.py"
+  ]
+}
