@@ -1,0 +1,13 @@
+{
+  "veredicto": "NO APTO",
+  "motivo": "En ecc230f6 pasaron las cuatro suites (10, 16, 20 y 18 pruebas) y las 53 regresiones seleccionadas. La prueba de copia detectó el aviso exacta y la de ancestros rechazó el enlace en ambas revisiones. El cotejo externo vincula esos resultados con 967274c5 y confirma el alcance. Persisten tres bloqueos.",
+  "hallazgos": [
+    "La comprobación de grafía introduce recorridos sin el límite de 5000 entradas. En scripts/descubrir.py, recoger enumera los hermanos de cada componente antes de iniciar el contador. En scripts/duplicaciones.py, fuentes almacena listados completos de los padres en directorios sin contabilizarlos. Acotar la enumeración local y la lectura de la salida de Git antes de materializarla. Verificar el límite con un paquete pequeño en un padre ancho.",
+    "evidence/WP-035/impacto.json declara solo scripts/descubrir.py. También cambian scripts/reutilizacion.py y scripts/duplicaciones.py. El selector informa únicamente descubrimiento y duplicaciones como áreas afectadas. Las 53 correctas acreditan esa selección. Declarar el conjunto real de cambios y repetir la selección y ejecución para comprobar las dependencias del cambio completo.",
+    "En tests/raices/test_raices.py, test_historico calcula la huella de referencia a partir de la salida de la propia candidata y elige dinámicamente si espera éxito o actualizar_busqueda. Una variación en las referencias que conserve las claves de candidatas puede pasar. Complementar el oráculo congelado con un cotejo independiente de la salida, la huella y el estado obtenidos sobre la base sin opción."
+  ],
+  "limites": [
+    "Revisión documental sin herramientas. La renovación del ejemplo FDA está respaldada por la enmienda, el cotejo de referencias y el cambio exclusivo de huella.",
+    "La cuota carece de atribución global. Los archivos del expediente no acreditan por sí solos firma ni protección efectiva."
+  ]
+}
