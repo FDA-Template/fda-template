@@ -1,0 +1,51 @@
+{
+  "id": "035-buscar",
+  "herramienta": "descubrir",
+  "argumentos": [
+    "WP-035",
+    "scripts",
+    "tests"
+  ],
+  "entrada": {
+    "version": 1,
+    "wp": "WP-035",
+    "tarea": "validar_raices"
+  },
+  "salida": 0,
+  "resultado": {
+    "estado": "revisar",
+    "archivos": 38,
+    "resultados": [
+      {
+        "ruta": "scripts/descubrir.py",
+        "linea": 30,
+        "funcion": "validar_raices",
+        "motivos": [
+          "nombre"
+        ],
+        "definicion_ambigua": false,
+        "usos": [
+          {
+            "ruta": "scripts/descubrir.py",
+            "linea": 43
+          },
+          {
+            "ruta": "scripts/duplicaciones.py",
+            "linea": 192
+          }
+        ],
+        "usos_omitidos": 0,
+        "pruebas": [],
+        "pruebas_omitidas": 0
+      }
+    ],
+    "omitidos": 0,
+    "wp": "WP-035",
+    "raices": [
+      "scripts",
+      "tests"
+    ],
+    "entradas_excluidas": 13
+  },
+  "aviso": ""
+}

@@ -1,0 +1,40 @@
+{
+  "revision": "c3ea5894574cf004dbf4134f07eace1f343f4ba1",
+  "casos": [
+    {
+      "caso": "control",
+      "entradas_con_directorios": 1,
+      "salida": 0,
+      "resultado": "{\"estado\": \"sin_avisos\", \"avisos\": [], \"omitidos\": 0, \"archivos_base\": 1, \"archivos_candidata\": 1, \"funciones_base\": 1, \"funciones_candidata\": 1, \"triviales_base\": 0, \"triviales_candidata\": 0, \"wp\": \"WP-035\", \"base\": \"617d0377945bafef04bc3ccfc3d0b5bff78d534c\", \"candidata\": \"617d0377945bafef04bc3ccfc3d0b5bff78d534c\", \"raices\": [\"paquete_demo\"], \"entradas_excluidas_base\": 0, \"entradas_excluidas_candidata\": 0}",
+      "error": ""
+    },
+    {
+      "caso": "2500 subdirectorios y 2500 archivos",
+      "entradas_con_directorios": 5000,
+      "salida": 0,
+      "resultado": "{\"estado\": \"sin_avisos\", \"avisos\": [], \"omitidos\": 0, \"archivos_base\": 1, \"archivos_candidata\": 1, \"funciones_base\": 1, \"funciones_candidata\": 1, \"triviales_base\": 0, \"triviales_candidata\": 0, \"wp\": \"WP-035\", \"base\": \"7804abc2b7dabe6b905ce43c585a35ded472ec6f\", \"candidata\": \"7804abc2b7dabe6b905ce43c585a35ded472ec6f\", \"raices\": [\"paquete_demo\"], \"entradas_excluidas_base\": 2499, \"entradas_excluidas_candidata\": 2499}",
+      "error": ""
+    },
+    {
+      "caso": "2500 subdirectorios y 2501 archivos",
+      "entradas_con_directorios": 5001,
+      "salida": 0,
+      "resultado": "{\"estado\": \"sin_avisos\", \"avisos\": [], \"omitidos\": 0, \"archivos_base\": 1, \"archivos_candidata\": 1, \"funciones_base\": 1, \"funciones_candidata\": 1, \"triviales_base\": 0, \"triviales_candidata\": 0, \"wp\": \"WP-035\", \"base\": \"aa7a5cf809858ca8cd0c7519057acd350bca1b9a\", \"candidata\": \"aa7a5cf809858ca8cd0c7519057acd350bca1b9a\", \"raices\": [\"paquete_demo\"], \"entradas_excluidas_base\": 2500, \"entradas_excluidas_candidata\": 2500}",
+      "error": ""
+    },
+    {
+      "caso": "hermano ajeno con byte no UTF-8",
+      "entradas_con_directorios": 1,
+      "salida": 2,
+      "resultado": "",
+      "error": "Revisiones, alcance o fuentes no válidos. Consulta el manual 19."
+    },
+    {
+      "caso": "alias de mayúsculas",
+      "entradas_con_directorios": 1,
+      "salida": 2,
+      "resultado": "",
+      "error": "Revisiones, alcance o fuentes no válidos. Consulta el manual 19."
+    }
+  ]
+}

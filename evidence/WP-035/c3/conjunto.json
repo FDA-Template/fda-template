@@ -1,0 +1,209 @@
+{
+  "sha256": "5716ff39468def373baba559767bfe9f92a5c16f36dd70e319438f098e2b4039",
+  "base": "5518b5b31f1631c53d73f91d07293b5a52bc92f1",
+  "tecnica": "7d06ca547cee565e9c5341ee6f91a588595e9fc3",
+  "archivos": {
+    "docs/03-hoja-de-ruta.md": {
+      "wp": "038",
+      "sha256": "8d6312285e9350e2b848760a05273a391d423b034cc268f77f0d3741cfbbd472",
+      "cabeza": "c9c10ab5802713955da648cf721cba9944f14e03"
+    },
+    "docs/manual/09-piloto-supervisado.md": {
+      "wp": "038",
+      "sha256": "a08a795b48310641e2b758889ace920cfba05b31d066aa48f1ab2b84d5708600",
+      "cabeza": "c9c10ab5802713955da648cf721cba9944f14e03"
+    },
+    "docs/manual/23-ciclo-supervisado.md": {
+      "wp": "038",
+      "sha256": "b3eb6a0cbe4c39b3b3cc7bd8452cfc0b44b56f3207b13146ca09318227529fca",
+      "cabeza": "c9c10ab5802713955da648cf721cba9944f14e03"
+    },
+    "docs/manual/MANUAL.md": {
+      "wp": "038",
+      "sha256": "60c573af813ac2b491ca8483657548d8c700a0119f090f4c257305d09e04cf6e",
+      "cabeza": "c9c10ab5802713955da648cf721cba9944f14e03"
+    },
+    "evidence/WP-038/expectativa.json": {
+      "wp": "038",
+      "sha256": "e32340b342fc8bd193ee4def7f2e3de9d108b670057e40342b5d31578fd59d40",
+      "cabeza": "c9c10ab5802713955da648cf721cba9944f14e03"
+    },
+    "evidence/WP-038/observacion.json": {
+      "wp": "038",
+      "sha256": "e32340b342fc8bd193ee4def7f2e3de9d108b670057e40342b5d31578fd59d40",
+      "cabeza": "c9c10ab5802713955da648cf721cba9944f14e03"
+    },
+    "scripts/ciclo_supervisado.py": {
+      "wp": "038",
+      "sha256": "686719cb3b6e40c11005cf6673e234d30d67fb21e65f6d28a5c5d5223f18bd34",
+      "cabeza": "c9c10ab5802713955da648cf721cba9944f14e03"
+    },
+    "specs/adr/ADR-003-perfil-astra-local.md": {
+      "wp": "038",
+      "sha256": "f471b3103a9c1e1a578745f8aa99fde900503ad96781916898fe47606ea96e18",
+      "cabeza": "c9c10ab5802713955da648cf721cba9944f14e03"
+    },
+    "tests/ciclo_supervisado/ejercicio_a.py": {
+      "wp": "038",
+      "sha256": "ce16c066fa340362fcc8927f2818ece2c8e68a4ed6a953576e8f189267a17dd0",
+      "cabeza": "c9c10ab5802713955da648cf721cba9944f14e03"
+    },
+    "tests/ciclo_supervisado/ejercicio_b.py": {
+      "wp": "038",
+      "sha256": "ae02f9c58d5b18c44f72ab6a3073d85f4e3a25f535e3447b41c76cd52bced7c0",
+      "cabeza": "c9c10ab5802713955da648cf721cba9944f14e03"
+    },
+    "tests/ciclo_supervisado/test_ciclo.py": {
+      "wp": "038",
+      "sha256": "611100583551b6983ae3c08b6dc68fa013805334c5909a407b48fb52434e68ec",
+      "cabeza": "c9c10ab5802713955da648cf721cba9944f14e03"
+    },
+    "docs/manual/17-descubrimiento.md": {
+      "wp": "035",
+      "sha256": "d64c62c6d7702571ae77b61a04d0072490577d9664862730bb8a063ce75e5e2c",
+      "cabeza": "7d06ca547cee565e9c5341ee6f91a588595e9fc3"
+    },
+    "docs/manual/18-reutilizacion.md": {
+      "wp": "035",
+      "sha256": "0d98b364bc7ab8067688c69a3b5bc1ee19916a8909bf22466f8bbd2bb9b68451",
+      "cabeza": "7d06ca547cee565e9c5341ee6f91a588595e9fc3"
+    },
+    "docs/manual/19-duplicaciones.md": {
+      "wp": "035",
+      "sha256": "f29468a5fe7edbfd7033b37dce6e18484190eb8d2fcc54004590af6da7b069d3",
+      "cabeza": "7d06ca547cee565e9c5341ee6f91a588595e9fc3"
+    },
+    "docs/manual/ejemplos/reutilizacion-fda.json": {
+      "wp": "035",
+      "sha256": "f88100d914098229103fc34f8d179c1010922b1cd7ecca18bf4442fdb9c3e19b",
+      "cabeza": "7d06ca547cee565e9c5341ee6f91a588595e9fc3"
+    },
+    "evidence/WP-035/c3/probar.py": {
+      "wp": "035",
+      "sha256": "02e52383cfc6acff49dbe3e6bc0ce0eb2a1f4b57a830e32a024321b93a813fd4",
+      "cabeza": "7d06ca547cee565e9c5341ee6f91a588595e9fc3"
+    },
+    "scripts/descubrir.py": {
+      "wp": "035",
+      "sha256": "e543d299036938c2d43002391ca2cbaf9e5edf91b54c3fdc4d72557c3279af46",
+      "cabeza": "7d06ca547cee565e9c5341ee6f91a588595e9fc3"
+    },
+    "scripts/duplicaciones.py": {
+      "wp": "035",
+      "sha256": "efe1e2c338ed9cb9b2797dbb705668ab0fb542193257f40d1a42a31fecc02501",
+      "cabeza": "7d06ca547cee565e9c5341ee6f91a588595e9fc3"
+    },
+    "scripts/reutilizacion.py": {
+      "wp": "035",
+      "sha256": "b30381145e835bb41ea9be55b51cebf4ab6eb9991912fb74bb747b396dbba211",
+      "cabeza": "7d06ca547cee565e9c5341ee6f91a588595e9fc3"
+    },
+    "tests/raices/test_raices.py": {
+      "wp": "035",
+      "sha256": "09160dd3437a657089fc84a4a527722d1e64383a690bccbd2b38c3e85f66b188",
+      "cabeza": "7d06ca547cee565e9c5341ee6f91a588595e9fc3"
+    },
+    "docs/manual/11-diagnostico.md": {
+      "wp": "036",
+      "sha256": "6614191ee3dc5d0fe5bd28181cd04dce5e703ecb2954347b5113465829e1f6db",
+      "cabeza": "d23db39dd92ad38c35666d5fb5e90a8050646eb2"
+    },
+    "scripts/diagnostico.py": {
+      "wp": "036",
+      "sha256": "b4d2234fbc93c89a03dffe10a00e3d7e6040d5290f6f0add992c056808f714ee",
+      "cabeza": "d23db39dd92ad38c35666d5fb5e90a8050646eb2"
+    },
+    "tests/bases/test_bases.py": {
+      "wp": "036",
+      "sha256": "505d5ebe52af828f06f06f7d8846a413506f35d873c5789bfd2357cb0e45b261",
+      "cabeza": "d23db39dd92ad38c35666d5fb5e90a8050646eb2"
+    },
+    "docs/manual/20-regresiones-automaticas.md": {
+      "wp": "037",
+      "sha256": "76c26ecd56118d810564c0ff7c7ee11792678120be44f0f17b0eb8b48db46358",
+      "cabeza": "aae594d5a4f11777c87f7939ec78ab0bad26008e"
+    },
+    "scripts/cobertura_local.py": {
+      "wp": "037",
+      "sha256": "f6aede56b4391ad02622cfc8291f09da056a0b79c84c6453ecf0d2319b7845a0",
+      "cabeza": "aae594d5a4f11777c87f7939ec78ab0bad26008e"
+    },
+    "tests/cobertura/test_cobertura.py": {
+      "wp": "037",
+      "sha256": "89ff16affb45b220578e40fd76227612b946c8bc4b20c34eab2b7924ae2fb021",
+      "cabeza": "aae594d5a4f11777c87f7939ec78ab0bad26008e"
+    }
+  },
+  "mandatos": [
+    {
+      "comando": "bash tests/governance/check-active.sh",
+      "salida": 0,
+      "pruebas": 0
+    },
+    {
+      "comando": "/usr/local/bin/python3 -IB evidence/WP-000/checks/check-manual.py",
+      "salida": 0,
+      "pruebas": 0
+    },
+    {
+      "comando": "/usr/local/bin/python3 -IB evidence/WP-035/c3/probar.py",
+      "salida": 0,
+      "pruebas": 0
+    },
+    {
+      "comando": "/usr/local/bin/python3 -IB -m unittest discover -s tests/ciclo_supervisado -v",
+      "salida": 0,
+      "pruebas": 16
+    },
+    {
+      "comando": "/usr/local/bin/python3 -IB -m unittest discover -s tests/cobertura -v",
+      "salida": 0,
+      "pruebas": 8
+    },
+    {
+      "comando": "/usr/local/bin/python3 -IB -m unittest discover -s tests/bases -v",
+      "salida": 0,
+      "pruebas": 10
+    },
+    {
+      "comando": "/usr/local/bin/python3 -IB -m unittest discover -s tests/diagnostico -v",
+      "salida": 0,
+      "pruebas": 19
+    },
+    {
+      "comando": "/usr/local/bin/python3 -IB -m unittest discover -s tests/duplicaciones -v",
+      "salida": 0,
+      "pruebas": 18
+    },
+    {
+      "comando": "/usr/local/bin/python3 -IB -m unittest discover -s tests/raices -v",
+      "salida": 0,
+      "pruebas": 10
+    },
+    {
+      "comando": "/usr/local/bin/python3 -IB -m unittest discover -s tests/descubrimiento -v",
+      "salida": 0,
+      "pruebas": 16
+    },
+    {
+      "comando": "/usr/local/bin/python3 -IB -m unittest discover -s tests/reutilizacion -v",
+      "salida": 0,
+      "pruebas": 20
+    },
+    {
+      "comando": "/usr/local/bin/python3 -IB -m unittest discover -s tests/regresiones_auto -v",
+      "salida": 0,
+      "pruebas": 11
+    },
+    {
+      "comando": "/usr/local/bin/python3 -IB -m unittest discover -s tests/regresiones -v",
+      "salida": 0,
+      "pruebas": 14
+    },
+    {
+      "comando": "/usr/local/bin/python3 -IB scripts/regresiones_auto.py WP-034 ejecutar",
+      "salida": 0,
+      "pruebas": 0
+    }
+  ]
+}
