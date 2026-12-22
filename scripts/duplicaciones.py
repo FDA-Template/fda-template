@@ -39,11 +39,24 @@ def fuentes(revision, raices, paquete=None):
         total += int(tam)
         exigir(int(tam) <= d.MAX_ARCHIVO and total <= d.MAX_TOTAL and len(seleccion) < 400)
         seleccion[ruta] = oid, int(tam)
-    # Comprobar cada componente en su árbol, incluso si falta la ruta completa.
     directorios = {}
     for raiz in raices:
+        partes = raiz.split("/")
+        if paquete is None:
+            # El inventario ya comprueba la raíz. Verificar sus ancestros por ruta exacta.
+            for i in range(1, len(partes)):
+                padre = "/".join(partes[:i])
+                fila = git("ls-tree", "-z", "--full-tree", revision, "--", padre)
+                if not fila:
+                    break
+                meta, nombre = fila.split("\t", 1)
+                modo, clase, oid = meta.split()
+                exigir(nombre == padre + "\0" and modo == "040000" and clase == "tree"
+                       and re.fullmatch(SHA, oid))
+            continue
+        # Con permiso, comprobar también la grafía de cada componente y de la raíz.
         arbol = revision
-        for parte in raiz.split("/"):
+        for parte in partes:
             if arbol not in directorios:
                 listado = git("ls-tree", "-z", "--full-tree", arbol)
                 exigir(not listado or listado.endswith("\0"))

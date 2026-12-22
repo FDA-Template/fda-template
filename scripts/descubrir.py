@@ -69,7 +69,8 @@ def recoger(raices, paquete=None):
     for raiz in raices:
         ruta = Path()
         for parte in raiz.split("/"):
-            cf.exigir(presente_literal(parte, (hijo.name for hijo in ruta.iterdir())))
+            if paquete is not None:
+                cf.exigir(presente_literal(parte, (hijo.name for hijo in ruta.iterdir())))
             ruta /= parte
             cf.exigir(not ruta.is_symlink() and ruta.is_dir())
         pendientes.append(ruta)
