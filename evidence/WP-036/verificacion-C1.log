@@ -13,30 +13,30 @@ REPOSO: no hay WP activo.
 ==============================================================
 
 --- Enlaces internos (24 archivos) ---
-  OK    docs/manual/01-instalacion.md                
-  OK    docs/manual/02-ciclo-de-un-wp.md             
-  OK    docs/manual/03-redactar-un-wp.md             
-  OK    docs/manual/04-agentes.md                    
-  OK    docs/manual/05-bloqueos-y-parada.md          
-  OK    docs/manual/06-costes-y-metricas.md          
-  OK    docs/manual/07-troubleshooting.md            
-  OK    docs/manual/08-productor-alcance-fda-wp018.md 
-  OK    docs/manual/09-piloto-supervisado.md         
-  OK    docs/manual/10-coste-por-fase.md             
-  OK    docs/manual/11-diagnostico.md                
-  OK    docs/manual/12-captura-consumo.md            
-  OK    docs/manual/13-biblioteca-regresiones.md     
-  OK    docs/manual/14-seleccion-modelos.md          
-  OK    docs/manual/15-aprendizaje.md                
-  OK    docs/manual/16-memoria-errores.md            
-  OK    docs/manual/17-descubrimiento.md             
-  OK    docs/manual/18-reutilizacion.md              
-  OK    docs/manual/19-duplicaciones.md              
-  OK    docs/manual/20-regresiones-automaticas.md    
-  OK    docs/manual/21-transferencia.md              
-  OK    docs/manual/22-metricas.md                   
-  OK    docs/manual/MANUAL.md                        
-  OK    CLAUDE.md                                    
+  OK    docs/manual/01-instalacion.md
+  OK    docs/manual/02-ciclo-de-un-wp.md
+  OK    docs/manual/03-redactar-un-wp.md
+  OK    docs/manual/04-agentes.md
+  OK    docs/manual/05-bloqueos-y-parada.md
+  OK    docs/manual/06-costes-y-metricas.md
+  OK    docs/manual/07-troubleshooting.md
+  OK    docs/manual/08-productor-alcance-fda-wp018.md
+  OK    docs/manual/09-piloto-supervisado.md
+  OK    docs/manual/10-coste-por-fase.md
+  OK    docs/manual/11-diagnostico.md
+  OK    docs/manual/12-captura-consumo.md
+  OK    docs/manual/13-biblioteca-regresiones.md
+  OK    docs/manual/14-seleccion-modelos.md
+  OK    docs/manual/15-aprendizaje.md
+  OK    docs/manual/16-memoria-errores.md
+  OK    docs/manual/17-descubrimiento.md
+  OK    docs/manual/18-reutilizacion.md
+  OK    docs/manual/19-duplicaciones.md
+  OK    docs/manual/20-regresiones-automaticas.md
+  OK    docs/manual/21-transferencia.md
+  OK    docs/manual/22-metricas.md
+  OK    docs/manual/MANUAL.md
+  OK    CLAUDE.md
 
   Enlaces internos comprobados: 246
 
