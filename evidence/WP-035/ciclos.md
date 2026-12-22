@@ -7,3 +7,12 @@ IDs C1-autor, QA-C1 y R0 en el mismo alcance y presupuesto. Repetir las comproba
 ## C1 cerrada con hallazgos de QA. C2 abierta el 22 de diciembre de 2026 antes del autor
 
 H1, limitar el inventario adicional de los directorios padre, incluida la lectura Git antes de materializar la salida. H2, conservar el plan inicial de dependencias y añadir una selección sobre el diff técnico real con pruebas propias donde no hay mapa. H3, cotejar la vía sin opción byte a byte con la base sin afectar al oráculo. IDs C2-autor, QA-C2 y R0. C2 es la última corrección autorizada. No cambiar el ejemplo ni las pruebas fijadas.
+
+## C2 cerrada sin conformidad el 22 de diciembre de 2026
+
+Resultado de QA-C2 y R0 en lectura sobre la revisión 69c8df617f6faab2041430d817e6934b48dccf59. Se han agotado dos correcciones de dos. Se detiene el WP. No hay permiso de integración. Solo el operador puede decidir su replanteamiento.
+
+- F1. El recorrido de Git con permiso explícito admite 2500 directorios y 2501 archivos. Las filas recursivas cuentan únicamente los archivos. Se debe respetar el límite de 5000 entradas sumando ambos y conservar la compatibilidad sin permiso.
+- F2. La inspección del padre interpreta los nombres ajenos como UTF-8 obligatorio. Un hermano ajeno con un byte no UTF-8 impide analizar el paquete válido. La grafía y la detección de alias deben mantenerse.
+
+Se conserva la reproducción en git-C2.json. Las baterías verdes no anulan los hallazgos independientes. El oráculo inicial, el ejemplo de reutilización y las ramas de otros expedientes se mantienen intactos.
