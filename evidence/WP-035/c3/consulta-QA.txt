@@ -1,0 +1,3 @@
+# ¿Puedes dar una invocación válida del lector con --paquete y dos raíces que compartan un ancestro?
+# El fragmento delega la sintaxis de la opción y las rutas admitidas en separar_paquete y validar_raices.
+# Sin ese ejemplo, un código 2 por argumentos inválidos podría confundirse con el rechazo esperado en F1 o F2.

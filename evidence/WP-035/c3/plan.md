@@ -1,0 +1,7 @@
+**F1.** En `scripts/duplicaciones.py`, con `--paquete`, contar durante la lectura cada archivo y cada árbol Git descendiente, incluidos los árboles vacíos. Sumar todas las raíces autorizadas en un único inventario por revisión. Excluir del cómputo las propias raíces, sus ancestros y los hermanos ajenos. Validar tipo, ruta y profundidad antes de abrir cualquier blob. Conservar los límites de lectura, el plazo y el significado de `entradas_excluidas`.
+
+Aceptar con código 0 exactamente 5000 descendientes repartidos entre varias raíces. Añadir un árbol vacío como entrada 5001 debe producir código 2 sin JSON, tanto si el exceso está solo en base como si está solo en candidata. Comprobar también el caso de R0 con 2500 directorios y 2501 archivos.
+
+**F2.** Al inspeccionar cada padre, preservar con `surrogateescape` los bytes de los nombres y recorrer todos los hermanos. Exigir grafía literal y rechazar cualquier alias por `casefold`, incluso si coexiste con el nombre exacto. Mantener el rechazo de enlaces y la validación UTF-8 del contenido. Admitir una raíz genuinamente ausente en una revisión cuando la otra contiene fuentes y sus ancestros existentes son válidos.
+
+Cambiar únicamente un hermano ajeno por un nombre con byte no UTF-8 debe conservar código 0 y resultados equivalentes, salvo identificadores de revisión. Un alias o ancestro enlazado en cualquiera de las revisiones debe devolver 2 sin JSON. Cotejar la vía histórica con el oráculo congelado. Ante cualquier fallo final, detener WP-035.

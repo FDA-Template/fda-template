@@ -1,0 +1,29 @@
+{
+  "sustituciones": [
+    {
+      "ruta": "scripts/duplicaciones.py",
+      "antes": "    if raices:\n        orden.extend((\"-r\", \"-l\"))",
+      "despues": "    prefijos = set()\n    if raices:\n        orden.extend((\"-r\", \"-t\", \"-l\"))\n        for raiz in raices:\n            partes = raiz.split(\"/\")\n            prefijos.update(\"/\".join(partes[:i]) for i in range(1, len(partes) + 1))\n    errores = \"strict\" if raices else \"surrogateescape\""
+    },
+    {
+      "ruta": "scripts/duplicaciones.py",
+      "antes": "                    exigir(recibidos <= limite and entradas + completos <= d.MAX_ENTRADAS)\n                    entradas += completos\n                    exigir(entradas < d.MAX_ENTRADAS or bloque.endswith(b\"\\0\"))\n                    inicio = 0\n                    for _ in range(completos):\n                        fin = bloque.index(b\"\\0\", inicio)\n                        pendiente.extend(bloque[inicio:fin])\n                        yield pendiente.decode(\"utf-8\")\n                        pendiente.clear()\n                        inicio = fin + 1\n                    pendiente.extend(bloque[inicio:])",
+      "despues": "                    exigir(recibidos <= limite and entradas + completos <= d.MAX_ENTRADAS + len(prefijos))\n                    inicio = 0\n                    for _ in range(completos):\n                        fin = bloque.index(b\"\\0\", inicio)\n                        pendiente.extend(bloque[inicio:fin])\n                        fila = pendiente.decode(\"utf-8\", errors=errores)\n                        pendiente.clear()\n                        inicio = fin + 1\n                        if prefijos:\n                            meta, ruta = fila.split(\"\\t\", 1)\n                            if ruta in prefijos:\n                                modo, clase, oid, tam = meta.split()\n                                exigir(modo == \"040000\" and clase == \"tree\" and re.fullmatch(SHA, oid) and tam == \"-\")\n                                prefijos.remove(ruta)\n                                continue\n                        entradas += 1\n                        exigir(entradas <= d.MAX_ENTRADAS)\n                        yield fila\n                    pendiente.extend(bloque[inicio:])\n                    exigir(not pendiente or entradas < d.MAX_ENTRADAS or prefijos)"
+    },
+    {
+      "ruta": "scripts/duplicaciones.py",
+      "antes": "    seleccion, vistas = {}, set()\n    total = 0",
+      "despues": "    seleccion, vistas = {}, set()\n    total = arboles = 0"
+    },
+    {
+      "ruta": "scripts/duplicaciones.py",
+      "antes": "            exigir(modo in (\"100644\", \"100755\") and clase == \"blob\" and re.fullmatch(SHA, oid))\n            exigir(ruta not in vistas and any(ruta.startswith(r + \"/\") for r in raices))\n            vistas.add(ruta)\n            partes = ruta.split(\"/\")\n            exigir(len(partes) <= 24 and not set(partes) & {\"\", \".\", \"..\"})",
+      "despues": "            exigir(re.fullmatch(SHA, oid))\n            exigir(ruta not in vistas and any(ruta.startswith(r + \"/\") for r in raices))\n            vistas.add(ruta)\n            partes = ruta.split(\"/\")\n            exigir(len(partes) <= 24 and not set(partes) & {\"\", \".\", \"..\"})\n            if paquete is not None and clase == \"tree\":\n                exigir(modo == \"040000\" and tam == \"-\")\n                arboles += 1\n                continue\n            exigir(modo in (\"100644\", \"100755\") and clase == \"blob\")"
+    },
+    {
+      "ruta": "scripts/duplicaciones.py",
+      "antes": "    return archivos, len(vistas) - len(archivos)",
+      "despues": "    return archivos, len(vistas) - arboles - len(archivos)"
+    }
+  ]
+}

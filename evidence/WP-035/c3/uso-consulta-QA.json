@@ -1,0 +1,33 @@
+{
+  "sesion_sha256": "1a1b5aac8ce2149fe0e45019455a651934587cb331e401275dafebf9dad1c7dc",
+  "resultado": "ok",
+  "turnos": 1,
+  "duracion_ms": null,
+  "subtipo": "turn.completed",
+  "usd": null,
+  "parcial": false,
+  "modelos": {
+    "gpt-6.2-astra": {
+      "entrada": 16385,
+      "cache": 0,
+      "creacion": 0,
+      "salida": 2450,
+      "razonamiento": 2366,
+      "usd": null
+    }
+  },
+  "wp": "WP-035",
+  "id": "pruebas-C3",
+  "ciclo": 3,
+  "inicio_utc": "2026-12-22T09:15:26+00:00",
+  "fin_utc": "2026-12-22T09:16:22+00:00",
+  "medicion_segundos": 55.87,
+  "entrada_sha256": "6f92a737f9636563fab0985c7508c8ab550eda875e58fa49bd4aee348c4971f7",
+  "huella_salida_cliente": "ad3e333421865eed0be6b74f427767407ff4e444e09c48cc4d361418f61642f3",
+  "instrumento": "codex exec",
+  "version_cli": "0.167.0-alpha.3.2",
+  "presupuesto_extra_eur": 0,
+  "esfuerzo": "high",
+  "formato": "Anexo excepcional C3. Extracción de telemetría con la función codex de la base sin cambiar su validador 0–2.",
+  "salida_sha256": "67154006ddce4dc1794f20b3b359d513c57a0c7e005843dae23654d23ac7391b"
+}

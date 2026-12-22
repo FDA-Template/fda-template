@@ -1,0 +1,11 @@
+{
+  "veredicto": "APTO",
+  "motivo": "R-C3 revalida favorablemente este intento. La excepción humana se versionó antes de la intervención, conserva el máximo ordinario de dos correcciones y autoriza exclusivamente C3 para F1 y F2, con una única pasada del autor, 0 € adicionales y sin C4. La consulta inicial de QA aclaró la sintaxis. El recibo externo identifica el ciclo 3 y conserva el capturador estable 0–2. Frente a C2, el único cambio de implementación corresponde a scripts/duplicaciones.py. La cabeza 4c0dc01a conserva la versión técnica 7d06ca54 y añade únicamente evidencias. F1 queda resuelto mediante el recuento acotado de archivos y árboles descendientes de todas las raíces por revisión, excluyendo raíces y ancestros validados. Se admiten 5000 entradas y se rechazan 5001 con código 2 sin JSON, incluso con un árbol vacío adicional. Se conserva el significado de entradas_excluidas. F2 queda resuelto mediante surrogateescape limitado a la inspección de padres. Los hermanos ajenos con bytes no UTF-8 conservan resultados equivalentes, mientras los alias y ancestros enlazados siguen rechazándose en ambas revisiones. La misma prueba congelada reprodujo ocho fallos en C2 y superó los 20 casos en C3. Pasaron las 64 pruebas y las 53 regresiones contractuales. Las tres comparaciones históricas de duplicaciones coinciden byte a byte con C2. No se acreditan regresiones directas ni desvíos de alcance.",
+  "hallazgos": [],
+  "limites": [
+    "Revisión documental independiente sin ejecución propia. Coordinación externa contrasta orden, origen y huellas. Los archivos no constituyen firmas.",
+    "El selector completo devuelve 1 por tres rutas sin mapa, complementadas con pruebas específicas. La cobertura automática es parcial.",
+    "La cuota global sigue sin atribuirse y no permite cierre económico.",
+    "R0 permanece desfavorable para C2. El dictamen se limita a C3. La copia conjunta constituye un ensayo separado. No se valida integración ni producto."
+  ]
+}

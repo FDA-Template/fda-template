@@ -107,3 +107,24 @@ Comprobar el significado de las etiquetas, la independencia de los consumidores,
 el motivo del descarte y el efecto sobre los usos actuales. Un resultado
 coherente no autoriza a programar, gastar ni fusionar. Se mantienen los
 límites del [piloto supervisado](09-piloto-supervisado.md).
+
+## Preparar y revisar con permiso de paquete
+
+Desde la raíz de la FDA, este ejemplo toma los requisitos del plan de media y prepara una búsqueda nueva sobre una copia temporal.
+
+```bash
+(
+  set -eu
+  fda=$PWD
+  cd "$(mktemp -d)"
+  mkdir paquete_demo
+  printf 'def media(xs):\n    return sum(xs) / len(xs)\n' > paquete_demo/calculos.py
+  printf 'from paquete_demo.calculos import media\ndef test_media(): assert media([1]) == 1\n' > paquete_demo/test_media.py
+  python3 -IB -c 'import json, sys; p=json.load(sys.stdin); print(json.dumps(dict(version=1, wp="WP-035", tarea="Calcular la media", requisitos=p["requisitos"])))' < "$fda/docs/manual/ejemplos/reutilizacion-media.json" |
+    python3 -IB "$fda/scripts/reutilizacion.py" WP-035 preparar paquete_demo --paquete paquete_demo
+)
+```
+
+La ficha debe citar `paquete_demo/calculos.py:1` y `paquete_demo/test_media.py:2`. Para revisar el plan completo se usa `revisar` con las mismas raíces y el mismo sufijo final. La huella vincula las raíces ordenadas y, al conceder el permiso, añade `{"paquete":"paquete_demo"}` al material histórico. Una huella coincidente acredita la correspondencia con ese material. La adecuación de la función exige comprobar el contrato y las referencias.
+
+Si un ejemplo con huella antigua devuelve `actualizar_busqueda`, hay que ejecutar `preparar` de nuevo, cotejar candidatas, usos y pruebas con los archivos y revisar las evaluaciones antes de incorporar la huella al plan. Nunca se debe sustituir la huella sin esa revisión. La entrada admite 65536 bytes y hasta ocho raíces con los límites de inventario del descubrimiento. La preparación válida o revisión coherente devuelve 0, una revisión pendiente devuelve 1 y una entrada o alcance inválidos devuelven 2 sin JSON.
