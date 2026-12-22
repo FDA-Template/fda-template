@@ -134,6 +134,38 @@
       "causa": "El preparador ignoraba un valor opcional que sí verificaba el evaluador.",
       "prevencion": "Distingue ausencia permitida de valor presente inválido. Prueba un dictamen discrepante y su control correcto en ambas operaciones.",
       "prueba": "test_c1_cegar_rechaza_dictamen_discrepante_y_acepta_el_corregido"
+    },
+    {
+      "id": "ERR-008",
+      "origen": "WP-039",
+      "hallazgo": "H1",
+      "estado": "vigente",
+      "riesgo": "alto",
+      "senales": [
+        "rutas de gobierno",
+        "contrato permisivo",
+        "plantilla de trabajo protegida"
+      ],
+      "error": "La entrega podía recibir CONFORME al cambiar un ADR, una decisión o la plantilla de WP si el contrato permitía la ruta.",
+      "causa": "La protección independiente del contrato omitía specs/adr/, specs/decisions/ y work-packages/_TEMPLATE.md.",
+      "prevencion": "Mantén las tres rutas en la lista de permitidas. Exige CONFORME (0) al control sin cambios de gobierno. Cambia una sola ruta protegida por variante y exige DENEGADO (1) en las tres.",
+      "prueba": "test_c1_gobierno_permitido_por_contrato"
+    },
+    {
+      "id": "ERR-009",
+      "origen": "WP-039",
+      "hallazgo": "H2",
+      "estado": "vigente",
+      "riesgo": "alto",
+      "senales": [
+        "permiso ejecutable",
+        "bit de ejecución",
+        "modo git"
+      ],
+      "error": "La entrega podía recibir CONFORME al añadir o quitar el bit de ejecución, cambiar solo el modo del contrato o crear un archivo con modo 100755.",
+      "causa": "El control admitía los modos regulares sin comprobar la transición entre ellos ni exigir 100644 en una ruta nueva.",
+      "prevencion": "Compara los modos Git desde cada base hasta la candidata, incluso con blobs idénticos. Exige CONFORME (0) con los modos originales y DENEGADO (1) al cambiar entre 100644 y 100755 en ambos sentidos, al cambiar solo el modo del contrato o al añadir una ruta regular con modo distinto de 100644.",
+      "prueba": "test_c1_transiciones_de_permiso"
     }
   ]
 }

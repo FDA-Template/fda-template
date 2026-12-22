@@ -1,0 +1,167 @@
+{
+  "wp": "WP-040",
+  "base": "956783deedb7b94871c7b9b54b167038c4f153de",
+  "base_contractual": "31c6aa3db6fb30b8c4158608e5a772325c480b5a",
+  "revision_tecnica": "ee0b0ec2e69cf147cdda9761e6b407eb8a68b349",
+  "arbol": "a4898fce04f8d900aed0ecb28ee8f563d99191ef",
+  "archivos": {
+    "docs/manual/16-memoria-errores.md": "a431fa492a7207e5d24a9ee0a4599f927b43e26d4cc8b49b1731b9235309180a",
+    "evidence/WP-039/aceptacion.json": "d79bc6e9ca51bc628f606337c0ec86bd5f9971f9dd166130d8f06f381623c55e",
+    "evidence/WP-039/ciclos.md": "4c5519a3fa7bb27302e37f93a1afd65b2194c882fe8086fadaa40553bff0b20d",
+    "evidence/WP-040/instancia.md": "fbf2a9b2cc8c626203bc876e6f2c055459b5d4615a7fbf5a3981f2a4f96531b0",
+    "memoria/errores.json": "b5a6f0cd31ac4d39a0830414db820b48b1ab04f9632e1ac704bea56199f816a3",
+    "scripts/memoria_errores.py": "cfe030ed9202e6318c6237e0241b9682ba6c9d4d112a0fccfc05ed127b3f4305",
+    "scripts/transferencia.py": "d8b55c5982a23316ce4910b051bdbaaf4d354fb160e5b28abdd275c7d385c4a8",
+    "tests/memoria/test_cumplimiento.py": "f963f238b46c527e07eaaeb29da3fe2f9cb7d221349cc4d4b9e9f803448c3e1b",
+    "work-packages/WP-039-cumplimiento.md": "8d4e2297e3596c2f3ae4a6573e96a337fb520970a9c8fbd0810699e7508b535c",
+    "work-packages/WP-040-memoria-cumplimiento.md": "233efcfd011e2be23c93b3359573433e01291f11f9ed3a8465e2ec5e679ef72b"
+  },
+  "estado_entrega": "in_review",
+  "fecha": "2026-12-22T22:49:22+00:00",
+  "evidencia": {
+    "antes": 1,
+    "despues": 0,
+    "pruebas": 13,
+    "resultado_sha256": "36d60e057178ac34038f32b07849dfabc5b855c17d06711f523b50ec4d28fad7",
+    "alcance": [],
+    "selector": {
+      "estado": "incompleta_o_fallida",
+      "codigo": 1,
+      "seleccionadas": 0,
+      "correctas": 0,
+      "sin_cobertura": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "cierre": {
+      "repo": "FDA-Template/fda-template",
+      "wp": "WP-039",
+      "pr": 107,
+      "merge": "956783deedb7b94871c7b9b54b167038c4f153de",
+      "decision": "aceptada"
+    },
+    "metodos_por_bateria": {
+      "memoria": 24,
+      "transferencia": 12,
+      "reutilizacion": 20,
+      "regresiones_auto": 11,
+      "cumplimiento": 14
+    },
+    "oraculo_incluido_en_memoria": true,
+    "altas": [
+      "ERR-008",
+      "ERR-009"
+    ],
+    "consultas": [
+      "revisar",
+      "revisar",
+      "sin_coincidencias"
+    ],
+    "misma_transferencia": true,
+    "fallos_previos": 5,
+    "originales": 7,
+    "manual": 0,
+    "reposo": 0,
+    "duplicaciones": 0
+  },
+  "oraculo": {
+    "tests/memoria/test_cumplimiento.py": "f963f238b46c527e07eaaeb29da3fe2f9cb7d221349cc4d4b9e9f803448c3e1b"
+  },
+  "fases": {
+    "autor": {
+      "fase": "autor",
+      "rol": "autor",
+      "modelo": "gpt-6.2-astra",
+      "resultado": "conforme",
+      "inicio": "2026-12-22T22:43:47+00:00",
+      "fin": "2026-12-22T22:46:08+00:00",
+      "segundos": 141.0,
+      "llamadas": 1,
+      "adicional_eur": 0,
+      "contexto_sha256": "d95ebf9a971ca5a1ff12c30f005f619d5646041a0eadb4b66431137056b507ee",
+      "recibo_sha256": "faa8e57a245f1489a0f7da3d40ad965e41d41d54b30a24e582014cc17dd919bf"
+    },
+    "qaA1": {
+      "fase": "qaA1",
+      "rol": "qa",
+      "modelo": "gpt-6.2-astra",
+      "resultado": "conforme",
+      "inicio": "2026-12-22T22:47:52+00:00",
+      "fin": "2026-12-22T22:48:58+00:00",
+      "segundos": 66.0,
+      "llamadas": 1,
+      "adicional_eur": 0,
+      "contexto_sha256": "205a3dd44d1757e788854c46e0601ec99670b2a80a4420fe170484447f97c930",
+      "recibo_sha256": "bf834c8b0f111bec300bbc484ed682da98ba231a70e7639e39a715d5dc386162"
+    },
+    "plan": {
+      "fase": "plan",
+      "rol": "plan",
+      "modelo": "gpt-6.2-astra",
+      "resultado": "conforme",
+      "inicio": "2026-12-22T22:38:16+00:00",
+      "fin": "2026-12-22T22:41:18+00:00",
+      "segundos": 182.0,
+      "llamadas": 1,
+      "adicional_eur": 0,
+      "contexto_sha256": "e104c5a1bf7c189bfd5d68b1087c11812ecd5e1c8246e9f8d81bdd9e2b97b66d",
+      "recibo_sha256": "9499bf84b64c3de54562b3bb199edb9d51bc611d49668c33348d598fc6749980"
+    },
+    "revisionA1": {
+      "fase": "revisionA1",
+      "rol": "revision",
+      "modelo": "gpt-6.3-astra",
+      "resultado": "conforme",
+      "inicio": "2026-12-22T22:47:52+00:00",
+      "fin": "2026-12-22T22:49:06+00:00",
+      "segundos": 74.0,
+      "llamadas": 1,
+      "adicional_eur": 0,
+      "contexto_sha256": "0d9fcbd1014e9477d73d50b10175ddc618606fe4a06c70755ddfc3afd7140a11",
+      "recibo_sha256": "59945ead7d493a29935c0316097572fc8f1c6337d93dd5e4a4da9f13a8673c09"
+    },
+    "qa0": {
+      "fase": "qa0",
+      "rol": "qa",
+      "modelo": "gpt-6.2-astra",
+      "resultado": "conforme",
+      "inicio": "2026-12-22T22:41:24+00:00",
+      "fin": "2026-12-22T22:43:38+00:00",
+      "segundos": 134.0,
+      "llamadas": 1,
+      "adicional_eur": 0,
+      "contexto_sha256": "205a3dd44d1757e788854c46e0601ec99670b2a80a4420fe170484447f97c930",
+      "recibo_sha256": "67d1e6e1c6f1f02d97bf4ef2f13251e3c350bdeceb8e0947a07752c0f07c9572"
+    },
+    "seguridadA1": {
+      "fase": "seguridadA1",
+      "rol": "seguridad",
+      "modelo": "gpt-6.3-astra",
+      "resultado": "conforme",
+      "inicio": "2026-12-22T22:48:07+00:00",
+      "fin": "2026-12-22T22:49:21+00:00",
+      "segundos": 74.0,
+      "llamadas": 1,
+      "adicional_eur": 0,
+      "contexto_sha256": "b967ff2af289cc8218f086e0c5a7dddf5a475af873d41fff9792026b0cb745f1",
+      "recibo_sha256": "806905f46b3e9bbb9f22f07f2ac8f3f3623af18092234b2ddf91cb8d4097bdfd"
+    }
+  },
+  "dictamenes": {
+    "qa": "QA técnica favorable para ee0b0ec2e69cf147cdda9761e6b407eb8a68b349. El oráculo congelado registró cinco fallos esperados en la base y superó sus 13 pruebas en la candidata. Confirmó las dos altas, la integridad de las siete fichas históricas, el rechazo de referencias rotas y la conservación del paquete público de transferencia. El cierre de WP-039 corresponde a la PR 107. A1 verificó el alcance con código 0 sobre el mismo commit.\n\nQueda pendiente corregir el recibo de impacto. El selector recibió once rutas y seleccionó cero pruebas. Una ruta correspondía al futuro archivo de resultados. Para cerrar la evidencia de este OID, procede repetir el selector con las diez rutas que cambiaron desde la base del mandato. Las baterías directas de memoria, transferencia y cumplimiento aprobaron.",
+    "revision": "APTO técnico para WP-040 en ee0b0ec2e69cf147cdda9761e6b407eb8a68b349. Sin bloqueantes. El cierre de WP-039 coincide con la PR 107. ERR-008 y ERR-009 corresponden a los siete rechazos de C1. Se conservan las siete fichas previas y el paquete de WP-033. El emisor solo cambia la huella autorizada.\n\nEl oráculo congelado pasó de cinco fallos esperados a 13 de 13 pruebas correctas. Las cinco baterías sumaron 81 pruebas correctas, incluidas esas 13. A1 corrigió la invocación del control de alcance sobre el mismo commit y obtuvo cero infracciones.\n\nEl selector devolvió código 1 y dejó las 11 rutas declaradas sin cobertura automática. La verificación procede de las pruebas directas y del cotejo documental. El commit que archive el resultado requiere revalidación independiente. Revisión en lectura, 0 € adicionales.",
+    "seguridad": "Seguridad conforme para WP-040 en ee0b0ec2e69cf147cdda9761e6b407eb8a68b349. Sin bloqueantes ni filtraciones detectadas en los cambios o el borrador de PR. La memoria conserva las siete fichas anteriores y sus límites. El emisor solo renueva la huella, mantiene idéntico el paquete ERR-001 y rechaza ambas altas.\n\nEl oráculo congelado pasó de cinco fallos esperados a 13 aciertos. El selector histórico devolvió código 1 y dejó 11 rutas sin cobertura automática. La verificación procede de pruebas directas. Conservar en privado las trazas iniciales que contienen rutas locales. Dictamen limitado a la candidata técnica, con 0 € adicionales."
+  },
+  "limites": "Pruebas directas y revisión manual para rutas sin selección automática. Los recibos del commit de entrega quedan fuera de la candidata. Integración y aceptación del nuevo WP pendientes. Control supervisado local sin cambios de permisos o CI.",
+  "cuota": "suscripción sin atribución individual",
+  "adicional_eur": 0
+}

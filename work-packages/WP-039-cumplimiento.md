@@ -1,6 +1,6 @@
 # WP-039 — Control local del cumplimiento de una entrega FDA
 
-estado: in_progress
+estado: done
 prioridad: P0
 base_git: 550ab34184234027487cc2700ba0d30c8d6f311b
 rama: wp/WP-039-cumplimiento
