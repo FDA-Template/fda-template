@@ -1,0 +1,12 @@
+{
+  "veredicto": "NO APTO",
+  "motivo": "Los ocho controles terminaron con código 0 en 367fb4a2, incluidas las 8 pruebas de cobertura y las 53 regresiones de dependencias. El código exige una regla para cada ruta prevista o real y un recibo «ok» de la candidata para cada caso exigido. Falta vincular esos resultados y el control de alcance a la revisión presentada, b65b4b65.",
+  "hallazgos": [
+    "El último check_scope identifica como cabeza 5d78a4b0. La comparación de árboles se refiere a esa cabeza, mientras que la nota de procedencia sitúa el registro íntegro en b65b4b65 y menciona el aviso C052. Coordinación debe contrastar b65b4b65 con el árbol técnico probado, enumerar sus diferencias y aportar el resultado de check_scope desde bf28f16e hasta b65b4b65, incluido el resultado de C052. Si el código, el oráculo y el manual coinciden, pueden conservarse los resultados técnicos existentes.",
+    "El apartado «Autoridad» de plan.md exige registrar en instancia.md las entradas fijadas por coordinación. El archivo mostrado describe los roles y el entorno, pero omite el origen, la candidata esperada, la declaración íntegra y la identificación de catálogo y recibos con sus dos huellas. Incorporar los valores previamente custodiados y distinguirlos de la huella del oráculo QA0."
+  ],
+  "limites": [
+    "Revisión documental sin herramientas. La coincidencia comunicada del SHA-256 identifica el oráculo cotejado. La autenticidad de los recibos depende de su custodia externa.",
+    "La cuota carece de atribución global y no permite un cierre económico."
+  ]
+}
