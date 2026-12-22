@@ -1,0 +1,176 @@
+[
+  {
+    "wp": "WP-037",
+    "id": "A0",
+    "fase": "implementacion",
+    "capa": "fabrica",
+    "ciclo": 0,
+    "instrumento": "codex",
+    "version_cli": "0.167.0-alpha.3.2",
+    "fecha_utc": "2026-12-21T23:57:07Z",
+    "sesion_sha256": "76b971a84ececcb518f5de995be15f8bcb39c3e39a85cc892c9a73440eb6938f",
+    "resultado": "ok",
+    "turnos": 1,
+    "duracion_ms": null,
+    "subtipo": "turn.completed",
+    "usd": null,
+    "parcial": false,
+    "modelos": {
+      "gpt-6.2-astra": {
+        "entrada": 20384,
+        "cache": 14464,
+        "creacion": 0,
+        "salida": 2979,
+        "razonamiento": 449,
+        "usd": null
+      }
+    },
+    "entrada_sha256": "855ccfa6f4493c6eccbc06ea903f5022e7a79d9a214162e7229deb31b4d4b010",
+    "salida_sha256": "b8a7606d8ec7db632801dc0b1343f574494e40ab59c38e4f5645af168566c079"
+  },
+  {
+    "wp": "WP-037",
+    "id": "P0",
+    "fase": "plan",
+    "capa": "fabrica",
+    "ciclo": 0,
+    "instrumento": "codex",
+    "version_cli": "0.167.0-alpha.3.2",
+    "fecha_utc": "2026-12-21T23:52:30Z",
+    "sesion_sha256": "b2236561d12908eaa4ff52009d727c8bfb95a176ccb504f7506dd1083de0105c",
+    "resultado": "ok",
+    "turnos": 1,
+    "duracion_ms": null,
+    "subtipo": "turn.completed",
+    "usd": null,
+    "parcial": false,
+    "modelos": {
+      "gpt-6.2-astra": {
+        "entrada": 17561,
+        "cache": 14464,
+        "creacion": 0,
+        "salida": 945,
+        "razonamiento": 97,
+        "usd": null
+      }
+    },
+    "entrada_sha256": "63a0febd66182da32c813fc253f11ed1def7510d4e9db6a421a732b28b4a299c",
+    "salida_sha256": "9813c8f733a2c839b0080599470be917b10c30e1d41268c49a7bc6588ab7318a"
+  },
+  {
+    "wp": "WP-037",
+    "id": "QA-C1",
+    "fase": "qa",
+    "capa": "fabrica",
+    "ciclo": 1,
+    "instrumento": "codex",
+    "version_cli": "0.167.0-alpha.3.2",
+    "fecha_utc": "2026-12-22T00:06:47Z",
+    "sesion_sha256": "3730f03fd12fedaf9f9ebbacafcb5e9880a697a2400eff550404ea24592dc7ce",
+    "resultado": "ok",
+    "turnos": 1,
+    "duracion_ms": null,
+    "subtipo": "turn.completed",
+    "usd": null,
+    "parcial": false,
+    "modelos": {
+      "gpt-6.2-astra": {
+        "entrada": 41985,
+        "cache": 14464,
+        "creacion": 0,
+        "salida": 374,
+        "razonamiento": 67,
+        "usd": null
+      }
+    },
+    "entrada_sha256": "f58b31167a5347adcc247da525c7dd406bc97c754d3346776b6918e453c8342e",
+    "salida_sha256": "481de87162bc1fd97320f83b442409a08e4670c6896871991eea193479f778f8"
+  },
+  {
+    "wp": "WP-037",
+    "id": "QA0",
+    "fase": "qa",
+    "capa": "fabrica",
+    "ciclo": 0,
+    "instrumento": "codex",
+    "version_cli": "0.167.0-alpha.3.2",
+    "fecha_utc": "2026-12-21T23:54:33Z",
+    "sesion_sha256": "7939a08da8ba858cded2a1fc65c972406b069ba66dbe6c0a32f2ee31348c71b4",
+    "resultado": "ok",
+    "turnos": 1,
+    "duracion_ms": null,
+    "subtipo": "turn.completed",
+    "usd": null,
+    "parcial": false,
+    "modelos": {
+      "gpt-6.2-astra": {
+        "entrada": 17564,
+        "cache": 14464,
+        "creacion": 0,
+        "salida": 3965,
+        "razonamiento": 1373,
+        "usd": null
+      }
+    },
+    "entrada_sha256": "439232418417b9e4f06045a27dcf6cb2db29bcd39d73d74479d6bb6ca416755a",
+    "salida_sha256": "648774bfb663ea729789892016039f8ce0a9120580b9878a955f700f5a483fc7"
+  },
+  {
+    "wp": "WP-037",
+    "id": "QA1",
+    "fase": "qa",
+    "capa": "fabrica",
+    "ciclo": 0,
+    "instrumento": "codex",
+    "version_cli": "0.167.0-alpha.3.2",
+    "fecha_utc": "2026-12-22T00:03:40Z",
+    "sesion_sha256": "a79220061245541ce413e1a42f662f39cc65683d582daf5401e2ffdd99d8aec4",
+    "resultado": "ok",
+    "turnos": 1,
+    "duracion_ms": null,
+    "subtipo": "turn.completed",
+    "usd": null,
+    "parcial": false,
+    "modelos": {
+      "gpt-6.2-astra": {
+        "entrada": 31198,
+        "cache": 14464,
+        "creacion": 0,
+        "salida": 599,
+        "razonamiento": 208,
+        "usd": null
+      }
+    },
+    "entrada_sha256": "205239aaf083f0bfde404a7506cc1a198b1c39024022e610cbf4ffc3a5ecf123",
+    "salida_sha256": "371fa0a73f196ca3bd1078cd506aa0ccebb44c15cbf517a5e7c46da5a3c0bc9e"
+  },
+  {
+    "wp": "WP-037",
+    "id": "R0",
+    "fase": "revision_final",
+    "capa": "fabrica",
+    "ciclo": 1,
+    "instrumento": "codex",
+    "version_cli": "0.167.0-alpha.3.2",
+    "fecha_utc": "2026-12-22T00:07:40Z",
+    "sesion_sha256": "20e162df41bebab23bb46c00a34ca1e9eb3bda4250b5520a83c07b693ea93f57",
+    "resultado": "ok",
+    "turnos": 1,
+    "duracion_ms": null,
+    "subtipo": "turn.completed",
+    "usd": null,
+    "parcial": false,
+    "modelos": {
+      "gpt-6.3-astra": {
+        "entrada": 40657,
+        "cache": 0,
+        "creacion": 0,
+        "salida": 627,
+        "razonamiento": 182,
+        "usd": null
+      }
+    },
+    "entrada_sha256": "7a0f1f97c875332eae7f1f58723758cea59429fe8eeaae2ebf36c915ecbae7c7",
+    "salida_sha256": "0d7abedb2dfe3e4e408188e4973d760d2338694ff988ca974e2b5062542503d1"
+  }
+]
