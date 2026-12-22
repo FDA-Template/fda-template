@@ -1,6 +1,6 @@
 # WP-037 — Cobertura externa local y ejecución acreditada
 
-estado: ready
+estado: in_review
 prioridad: P1
 base_git: 5518b5b31f1631c53d73f91d07293b5a52bc92f1
 agente_responsable: gpt-6.2-astra

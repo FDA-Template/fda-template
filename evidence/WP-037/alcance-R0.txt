@@ -1,0 +1,13 @@
+La revisión técnica probada es cb7f67f006d55939c41c71bce599a35b6d06cb88. En cec976760ea31e1242eb96bc7b1a16e5b20cfa7c se ha repetido check_scope desde el contrato de confianza. Todos los cambios posteriores a las pruebas se enumeran aquí. Se ha comprobado por el árbol Git que el código, pruebas y manuales son idénticos.
+[
+  "evidence/WP-037/QA-C1.json",
+  "evidence/WP-037/perimetro-1.txt",
+  "evidence/WP-037/uso-QA-C1.json",
+  "evidence/WP-037/verificacion-C1.log"
+]
+OK
+{"base": "bf28f16e2a8e47f39f87c7e0b50ee19b983179f1", "contrato": "work-packages/WP-037-cobertura.md", "contrato_blob": "93da049ead951b2f8597e39da2ce6c4176c86289", "head": "cec976760ea31e1242eb96bc7b1a16e5b20cfa7c", "merge_base": "bf28f16e2a8e47f39f87c7e0b50ee19b983179f1", "violaciones": [], "wp": "WP-037"}
+SHA-256 del archivo de pruebas en el commit ejecutado, contrato y custodia externa coincidentes 89ff16affb45b220578e40fd76227612b946c8bc4b20c34eab2b7924ae2fb021
+# Aislamiento del ensayo
+
+El primer entorno denegó la apertura de los propios directorios antecesores para rutas absolutas. Se reprodujo el fallo del entorno con aperturas de directorio sin listar contenido y se conservó el intento. Se repitió la misma batería, con las mismas fuentes y pruebas en un clon desechable del mismo árbol Git. Se permitió abrir los directorios temporales padres, manteniendo inaccesible su archivo testigo. Sin cambios del producto ni en las cuentas o permisos persistentes. Se repitieron las sondas antes de verificar. El primer fallo no se atribuye a un defecto del lector.
