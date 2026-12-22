@@ -1,0 +1,47 @@
+{
+  "id": "036-buscar",
+  "herramienta": "descubrir",
+  "argumentos": [
+    "WP-036",
+    "scripts",
+    "tests"
+  ],
+  "entrada": {
+    "version": 1,
+    "wp": "WP-036",
+    "tarea": "integrar"
+  },
+  "salida": 0,
+  "resultado": {
+    "estado": "revisar",
+    "archivos": 38,
+    "resultados": [
+      {
+        "ruta": "scripts/diagnostico.py",
+        "linea": 150,
+        "funcion": "integrar",
+        "motivos": [
+          "nombre"
+        ],
+        "definicion_ambigua": false,
+        "usos": [
+          {
+            "ruta": "scripts/diagnostico.py",
+            "linea": 196
+          }
+        ],
+        "usos_omitidos": 0,
+        "pruebas": [],
+        "pruebas_omitidas": 0
+      }
+    ],
+    "omitidos": 0,
+    "wp": "WP-036",
+    "raices": [
+      "scripts",
+      "tests"
+    ],
+    "entradas_excluidas": 13
+  },
+  "aviso": ""
+}

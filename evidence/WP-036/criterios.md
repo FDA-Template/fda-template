@@ -1,0 +1,1 @@
+El objeto Git probado debe ser real. Usa la muestra conocida de tests/diagnostico y sus commits de la base con historial completo. Usa revisiones reales diferentes para el estado sin y con promoción. El parser rechazará --base-sha sin fusión comprobable y abreviaturas de las opciones nuevas. Sin modificar el historial.

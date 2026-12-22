@@ -1,0 +1,29 @@
+{
+  "wp": "WP-036",
+  "id": "C1-autor",
+  "fase": "implementacion",
+  "capa": "fabrica",
+  "ciclo": 1,
+  "instrumento": "codex",
+  "version_cli": "0.167.0-alpha.3.2",
+  "fecha_utc": "2026-12-22T00:02:28Z",
+  "sesion_sha256": "5af204f733a0ea11ad62df91e6c6a64a0a5feb16c8375bdfbd7c087cb53d82cd",
+  "resultado": "ok",
+  "turnos": 1,
+  "duracion_ms": null,
+  "subtipo": "turn.completed",
+  "usd": null,
+  "parcial": false,
+  "modelos": {
+    "gpt-6.2-astra": {
+      "entrada": 24327,
+      "cache": 14464,
+      "creacion": 0,
+      "salida": 598,
+      "razonamiento": 385,
+      "usd": null
+    }
+  },
+  "entrada_sha256": "8177d737c971dd005edfbddc57cb2d6faafe9b2431a1455085f1247717069964",
+  "salida_sha256": "0411c8e466530b18c79c05d2c68f96c9ced0f521d0a7046595fc68b8f5e386be"
+}
