@@ -1,5 +1,7 @@
 # Manual de la Fábrica de Desarrollo Agéntica
 
+**Instancia supervisada local del 21 de diciembre de 2026** · [Ciclo y límites del perfil Astra](23-ciclo-supervisado.md). Solo WP-038 y los encargos separados WP-035 a WP-037. Se conserva la pausa ordinaria.
+
 Este manual permite operar la FDA **sin memoria conversacional**. Todo el conocimiento operativo vive aquí; si algo solo se sabe porque se dijo en un chat, no se sabe.
 
 **Entrada actual:** [09 — Piloto supervisado](09-piloto-supervisado.md), bajo

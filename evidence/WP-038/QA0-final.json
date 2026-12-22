@@ -1,0 +1,12 @@
+{
+  "veredicto": "NO APTO",
+  "motivo": "A y B pasan de 15/19 a 19/19. Los cuatro fallos iniciales corresponden a duplicados. P-B cita la lección antes de la autoría de B, y los casos 2 y 3 comprueban su aplicación con un booleano idéntico. La evidencia de ejecución y de secuencia deja dos bloqueos para aceptar el cambio completo.",
+  "hallazgos": [
+    "Todos los bloques de verificacion.log identifican c3818489, incluida la comprobación de alcance. La revisión solicitada es 6593faf2. Las 15 pruebas propias, las 53 regresiones y la conciliación constan para el primer commit. Aportar el diferencial entre ambos, acreditar qué resultados siguen siendo aplicables y ejecutar sobre 6593faf2 el control de alcance y las comprobaciones afectadas.",
+    "El apartado 4 del manual 23 sitúa la propuesta del comprobador después de R-A y R-B. Sin embargo, uso-A0.json fecha esa autoría a las 23:49:03 UTC, antes de R-A (23:49:52) y R-B (23:52:12). Conciliar los recibos con el historial de la propuesta. Si A0 fue la entrega anticipada que indican los registros, registrar la desviación y someter el comprobador a una intervención de autoría posterior a ambas revisiones antes de su QA y revisión independiente."
+  ],
+  "limites": [
+    "Dictamen local por lectura del material suministrado. trazabilidad.json figura en el inventario, pero su contenido no se muestra. La conciliación con la huella custodiada no acredita por sí sola una firma ni una protección del repositorio.",
+    "Los contadores disponibles corresponden a intervenciones individuales. El consumo global y su equivalencia económica quedan sin atribuir."
+  ]
+}
