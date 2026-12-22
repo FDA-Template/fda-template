@@ -1,0 +1,12 @@
+{
+  "veredicto": "NO APTO",
+  "motivo": "A y B pasan de 15/19 a 19/19. P-B cita la lección antes de la autoría de B. Los casos 2 y 3 comprueban que añadir la misma clave tras el desescape, con idéntico booleano, cambia la aceptación a rechazo. C1 ratificó el comprobador después de R-A y R-B. Las 15 pruebas propias, las 53 regresiones y la conciliación pasaron en 15b0627f. El contraste de árboles y el control de alcance sobre cd7b7888 resuelven la objeción anterior sobre la revisión probada.",
+  "hallazgos": [
+    "En scripts/ciclo_supervisado.py, main compara los contenidos sin comprobar que expectativa y observación sean dos archivos distintos. Si ambas entradas designan el mismo archivo regular, la huella custodiada y el esquema pueden pasar, y el lector devuelve 0 aunque falte la observación. Conservar la identidad de cada archivo abierto, rechazar la coincidencia de dispositivo e inodo con código 2 y añadir una prueba que cubra dos rutas al mismo archivo.",
+    "Falta el vínculo verificable entre el campo prueba y los recibos de QA. En expectativa.json y observacion.json, las huellas empiezan por 79a8b8db para A y 4ec0dfba para B. En la trazabilidad de QA-A y QA-B, salida_sha256 empieza por d614c382 y baa9c4c5. Identificar los bytes del recibo que representa prueba en cada ejercicio y documentar su cotejo con la llamada correspondiente. Si prueba designa la salida registrada, coordinar la corrección de las referencias y repetir la conciliación bajo custodia."
+  ],
+  "limites": [
+    "Dictamen local por lectura. La coincidencia con una huella custodiada no acredita firma ni protección del repositorio.",
+    "Los contadores disponibles son individuales. El consumo global de cuota y su equivalencia económica quedan sin atribuir."
+  ]
+}
