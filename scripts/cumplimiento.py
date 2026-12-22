@@ -36,7 +36,8 @@ CAMPOS_MANIFIESTO = {
 PROTEGIDOS = (
     "work-packages/ACTIVE", "fda.lock.json", ".github", ".claude", ".codex",
     ".agents", "CODEOWNERS", "docs/CODEOWNERS", "CLAUDE.md", "AGENTS.md",
-    ".githooks", "docs/PROCESO-FDA.md",
+    ".githooks", "docs/PROCESO-FDA.md", "specs/adr", "specs/decisions",
+    "work-packages/_TEMPLATE.md",
 )
 REGULAR = {"100644", "100755"}
 ARBOL_VACIO = "4b825dc642cb6eb9a060e54bf8d69288fbee4904"
@@ -212,6 +213,10 @@ def verificar_diff(git, inicio, fin, arboles, reglas, scope, permitidos, prohibi
         antes, despues = anterior.get(ruta), final.get(ruta)
         if antes == despues:
             continue
+        if despues is not None and despues[0] in REGULAR:
+            # Un archivo nuevo solo puede nacer 100644. Uno existente conserva su modo.
+            modo_previo = antes[0] if antes and antes[0] in REGULAR else "100644"
+            exigir(despues[0] == modo_previo)
         for entrada in (antes, despues):
             if entrada is None:
                 continue
@@ -230,8 +235,9 @@ def verificar_diff(git, inicio, fin, arboles, reglas, scope, permitidos, prohibi
     ))
     exigir(cambios)
     for estado, origen, destino in cambios:
-        if estado == "C":
+        if estado in ("R", "C"):
             juzgar(origen, anterior[origen])
+            exigir(anterior[origen][0] == final[destino][0])
 
 
 
