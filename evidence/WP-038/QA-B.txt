@@ -1,0 +1,5 @@
+{
+  "veredicto": "APTO",
+  "motivo": "En B, el lector de referencia acertó 15/19 y aceptó indebidamente los cuatro duplicados (índices 1, 3, 5 y 7, desde cero). La candidata coincide con el oráculo en los 19 casos. Su código detecta claves repetidas tras el desescape en cada objeto y exige que «activo» sea booleano.",
+  "prevencion": "Conservar la pareja de índices 2 y 3. El control acepta «\\u0061ctivo» con valor false. La variante añade «activo» con el mismo valor y debe rechazarse. Así se comprueba que dos grafías de la misma clave anidada cuentan como duplicado incluso cuando sus valores coinciden."
+}

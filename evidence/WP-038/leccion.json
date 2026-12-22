@@ -1,0 +1,9 @@
+{
+  "id": "WP-038-A-01",
+  "estado": "admitida_solo_para_el_ensayo_B",
+  "antecedente": "ERR-001",
+  "origen": "ce16c066fa340362fcc8927f2818ece2c8e68a4ed6a953576e8f189267a17dd0",
+  "prueba": "79a8b8db606b2c77878db28809c6e8a13439fcc1a1051e0c40a0a040576d5b09",
+  "revision": "c042494ec84930a8868f8b10fdb7216d6d46462d9cf20d13e8f6fb0c267cf2d0",
+  "prevencion": "Incluir en el plan y las pruebas de B una pareja que acepte la clave anidada «\\u0061ctivo» y rechace añadir «activo» con el mismo booleano. Los índices 2 y 3 de A demuestran la necesidad de comprobar duplicados tras el desescape: la candidata acepta «\\u006e» sola y rechaza su repetición como «n», incluso con idéntico valor."
+}

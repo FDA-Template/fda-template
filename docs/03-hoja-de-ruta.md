@@ -1,5 +1,7 @@
 # Hoja de ruta — FDA mediante entregas supervisadas
 
+**Instancia supervisada local del 21 de diciembre de 2026** · [Ciclo y límites del perfil Astra](manual/23-ciclo-supervisado.md). Solo WP-038 y los encargos separados WP-035 a WP-037. Se conserva la pausa ordinaria.
+
 **Revisión:** 2026-12-19 · **Decisión:** [DEC-018](../specs/decisions/DEC-018-entregas-supervisadas.md).
 **Vigencia:** modo supervisado integrado por PR87 y excepción de instancia por
 PR88. La pausa ordinaria se conserva; las entregas externas necesitan su contrato
