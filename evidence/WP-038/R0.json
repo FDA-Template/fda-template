@@ -1,0 +1,11 @@
+{
+  "veredicto": "APTO",
+  "motivo": "WP-038 cumple el contrato local en la revisión 0f9a65104100e223652e8fffc48776f07b167e85. El control externo de alcance sobre esa cabeza registra cero violaciones y confirma que los únicos cuatro cambios posteriores a 0b947ccb son evidencias. La última batería acredita 16 pruebas propias, 53 regresiones de dependencias, conciliación con código 0, manual válido y ausencia de avisos de duplicación. Ambos ejercicios pasan de 15/19 a 19/19, con fallos iniciales en los índices 1, 3, 5 y 7. El código rechaza duplicados tras desescape y respeta los tipos exigidos. P-B cita la lección admitida y la candidata de A después de R-A y antes de A0-B. Los casos 2 y 3 de B acreditan su aplicación con idéntico booleano y una sola diferencia. Los ocho contextos y perfiles concuerdan con los recibos aportados. C1 documenta la desviación temporal de A0 y ratifica la propuesta después de ambas revisiones. C2 resuelve los bloqueos restantes mediante comprobación de dispositivo e inodo y correspondencia explícita entre informes de ejecución y respuestas de QA. El lector limita la lectura, rechaza enlaces, duplicados, esquemas abiertos y tipos ambiguos, comprueba la huella externa y evita ejecutar contenido recibido. La instancia conserva la separación de funciones, la pausa ordinaria y los límites de autoridad. No identifico bloqueos vigentes.",
+  "hallazgos": [],
+  "limites": [
+    "Revisión independiente por lectura del material suministrado, sin reejecución ni recálculo autónomo de huellas.",
+    "La conciliación depende de la custodia externa declarada. Los archivos por sí solos no acreditan firma, protección del repositorio ni aislamiento del cliente de modelos.",
+    "La cuota global y su equivalencia económica permanecen sin atribución.",
+    "El dictamen se limita a WP-038 y no autoriza integración, publicación, adopción normativa ni reanudación de producto."
+  ]
+}

@@ -1,6 +1,6 @@
-# Cuota de la instancia local
+# Consumo de WP-038
 
 estado_coste: no_disponible
 presupuesto_eur: 0
 
-El techo es de 0 EUR adicionales. Solo se ha empleado la suscripción. Los recibos de captura registran los contadores atribuibles de los contextos efímeros. El total de coordinación y del primer análisis P0, el tiempo humano y la equivalencia en dinero no se conocen. Sin cierre económico ni estimación de ahorro.
+Suscripción existente, sin llamada facturable adicional autorizada ni realizada. Las 18 invocaciones con captura del cliente suman 460468 tokens de entrada y salida, incluida la entrada reutilizada. El detalle se conserva en invocaciones.json. El cliente de coordinación y las consultas sin contador atribuible quedan fuera de ese subtotal. Se desconocen el total global, equivalencia económica y tiempo humano. Sin cierre económico ni estimación de ahorro.

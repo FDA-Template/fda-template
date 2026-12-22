@@ -1,6 +1,6 @@
 # WP-038 — Ciclo supervisado y aprendizaje comprobable
 
-estado: ready
+estado: in_review
 prioridad: P0
 base_git: 5518b5b31f1631c53d73f91d07293b5a52bc92f1
 agente_responsable: GPT-6.2 Astra, autoría separada de planificación y QA
