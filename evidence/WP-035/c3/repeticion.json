@@ -1,0 +1,40 @@
+{
+  "revision": "7d06ca547cee565e9c5341ee6f91a588595e9fc3",
+  "casos": [
+    {
+      "caso": "control",
+      "entradas_con_directorios": 1,
+      "salida": 0,
+      "resultado": "{\"estado\": \"sin_avisos\", \"avisos\": [], \"omitidos\": 0, \"archivos_base\": 1, \"archivos_candidata\": 1, \"funciones_base\": 1, \"funciones_candidata\": 1, \"triviales_base\": 0, \"triviales_candidata\": 0, \"wp\": \"WP-035\", \"base\": \"63663fd43009080da7d913292da2f4eda519f70b\", \"candidata\": \"63663fd43009080da7d913292da2f4eda519f70b\", \"raices\": [\"paquete_demo\"], \"entradas_excluidas_base\": 0, \"entradas_excluidas_candidata\": 0}",
+      "error": ""
+    },
+    {
+      "caso": "2500 subdirectorios y 2500 archivos",
+      "entradas_con_directorios": 5000,
+      "salida": 0,
+      "resultado": "{\"estado\": \"sin_avisos\", \"avisos\": [], \"omitidos\": 0, \"archivos_base\": 1, \"archivos_candidata\": 1, \"funciones_base\": 1, \"funciones_candidata\": 1, \"triviales_base\": 0, \"triviales_candidata\": 0, \"wp\": \"WP-035\", \"base\": \"bd437d0f48817efc2eace9f90cbd1feb9fd668ae\", \"candidata\": \"bd437d0f48817efc2eace9f90cbd1feb9fd668ae\", \"raices\": [\"paquete_demo\"], \"entradas_excluidas_base\": 2499, \"entradas_excluidas_candidata\": 2499}",
+      "error": ""
+    },
+    {
+      "caso": "2500 subdirectorios y 2501 archivos",
+      "entradas_con_directorios": 5001,
+      "salida": 2,
+      "resultado": "",
+      "error": "Revisiones, alcance o fuentes no válidos. Consulta el manual 19."
+    },
+    {
+      "caso": "hermano ajeno con byte no UTF-8",
+      "entradas_con_directorios": 1,
+      "salida": 0,
+      "resultado": "{\"estado\": \"sin_avisos\", \"avisos\": [], \"omitidos\": 0, \"archivos_base\": 1, \"archivos_candidata\": 1, \"funciones_base\": 1, \"funciones_candidata\": 1, \"triviales_base\": 0, \"triviales_candidata\": 0, \"wp\": \"WP-035\", \"base\": \"454be1e40ceacef9b151f9b1dd6c434560667264\", \"candidata\": \"454be1e40ceacef9b151f9b1dd6c434560667264\", \"raices\": [\"paquete_demo\"], \"entradas_excluidas_base\": 0, \"entradas_excluidas_candidata\": 0}",
+      "error": ""
+    },
+    {
+      "caso": "alias de mayúsculas",
+      "entradas_con_directorios": 1,
+      "salida": 2,
+      "resultado": "",
+      "error": "Revisiones, alcance o fuentes no válidos. Consulta el manual 19."
+    }
+  ]
+}

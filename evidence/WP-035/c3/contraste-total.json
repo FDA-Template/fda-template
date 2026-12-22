@@ -1,0 +1,182 @@
+{
+  "revision": "7d06ca547cee565e9c5341ee6f91a588595e9fc3",
+  "historico": [
+    {
+      "argumentos": [
+        "5518b5b31f1631c53d73f91d07293b5a52bc92f1",
+        "7d06ca547cee565e9c5341ee6f91a588595e9fc3",
+        "scripts",
+        "tests/raices"
+      ],
+      "salida": 0,
+      "sha256_ambas_salidas": "91fc75dfbbed006726f79fd79c66ec9c84389833e5dffae39d86c6b58d3262b3",
+      "bytes": 429
+    },
+    {
+      "argumentos": [
+        "57942f79f21f5f2daf0c797f29c885d2a37f9f51",
+        "7d06ca547cee565e9c5341ee6f91a588595e9fc3",
+        "scripts"
+      ],
+      "salida": 0,
+      "sha256_ambas_salidas": "a2a3eb2c43bbce4db6d22391f9dbee73aa909f8cf471cfa8c36516b38445e2c7",
+      "bytes": 412
+    },
+    {
+      "argumentos": [
+        "5518b5b31f1631c53d73f91d07293b5a52bc92f1",
+        "5518b5b31f1631c53d73f91d07293b5a52bc92f1",
+        "tests/regresiones"
+      ],
+      "salida": 0,
+      "sha256_ambas_salidas": "c074b9f873dc45c1d6979e8c11b747b875624030d27e54c34f82f01a18b344ef",
+      "bytes": 418
+    }
+  ],
+  "declaracion": {
+    "version": 1,
+    "wp": "WP-035",
+    "riesgo": "alto",
+    "cambios": [
+      "scripts/descubrir.py",
+      "scripts/reutilizacion.py",
+      "scripts/duplicaciones.py",
+      "tests/raices/test_raices.py",
+      "evidence/WP-035/c3/probar.py"
+    ]
+  },
+  "seleccion": {
+    "plan": {
+      "salida": 1,
+      "sha256": "77147af364ec407f4d9a7d55109fa957e7d6208a2ed5c4064c857ab1d3e518ce",
+      "sin_cobertura": [
+        2,
+        4,
+        5
+      ],
+      "seleccionadas": 53,
+      "correctas": 0,
+      "ids": [
+        "COS-01",
+        "COS-02",
+        "COS-03",
+        "COS-04",
+        "COS-05",
+        "COS-06",
+        "COS-07",
+        "COS-08",
+        "COS-09",
+        "COS-10",
+        "COS-11",
+        "COS-12",
+        "DIA-01",
+        "DIA-02",
+        "DIA-03",
+        "DIA-04",
+        "DIA-05",
+        "DIA-06",
+        "DIA-07",
+        "DIA-08",
+        "DIA-09",
+        "DIA-10",
+        "DIA-11",
+        "DIA-12",
+        "DIA-13",
+        "DIA-14",
+        "DIA-15",
+        "DIA-16",
+        "DIA-17",
+        "DIA-18",
+        "DIA-19",
+        "USO-01",
+        "USO-02",
+        "USO-03",
+        "USO-04",
+        "USO-05",
+        "USO-06",
+        "USO-07",
+        "USO-08",
+        "USO-09",
+        "USO-10",
+        "USO-11",
+        "USO-12",
+        "USO-13",
+        "USO-14",
+        "USO-15",
+        "USO-16",
+        "USO-17",
+        "USO-18",
+        "USO-19",
+        "DES-test_c1_alias_condicional_no_se_atribuye",
+        "DES-test_c1_submodulos_de_una_raiz_conservan_llamadas",
+        "DUP-test_c1_arbol_valido_pero_modulo_no_compilable"
+      ]
+    },
+    "ejecutar": {
+      "salida": 1,
+      "sha256": "b1a4806fff7d25563b76d6adbfcd854a815d7606560cd47bf2c323fc152b8372",
+      "sin_cobertura": [
+        2,
+        4,
+        5
+      ],
+      "seleccionadas": 53,
+      "correctas": 53,
+      "ids": [
+        "COS-01",
+        "COS-02",
+        "COS-03",
+        "COS-04",
+        "COS-05",
+        "COS-06",
+        "COS-07",
+        "COS-08",
+        "COS-09",
+        "COS-10",
+        "COS-11",
+        "COS-12",
+        "DIA-01",
+        "DIA-02",
+        "DIA-03",
+        "DIA-04",
+        "DIA-05",
+        "DIA-06",
+        "DIA-07",
+        "DIA-08",
+        "DIA-09",
+        "DIA-10",
+        "DIA-11",
+        "DIA-12",
+        "DIA-13",
+        "DIA-14",
+        "DIA-15",
+        "DIA-16",
+        "DIA-17",
+        "DIA-18",
+        "DIA-19",
+        "USO-01",
+        "USO-02",
+        "USO-03",
+        "USO-04",
+        "USO-05",
+        "USO-06",
+        "USO-07",
+        "USO-08",
+        "USO-09",
+        "USO-10",
+        "USO-11",
+        "USO-12",
+        "USO-13",
+        "USO-14",
+        "USO-15",
+        "USO-16",
+        "USO-17",
+        "USO-18",
+        "USO-19",
+        "DES-test_c1_alias_condicional_no_se_atribuye",
+        "DES-test_c1_submodulos_de_una_raiz_conservan_llamadas",
+        "DUP-test_c1_arbol_valido_pero_modulo_no_compilable"
+      ]
+    }
+  }
+}

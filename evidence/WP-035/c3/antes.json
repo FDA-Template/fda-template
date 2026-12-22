@@ -1,0 +1,282 @@
+{
+  "revision": "7a1c3c512b1ec0094710d2ee03d4d42fb77476a6",
+  "preimagen": "57942f79f21f5f2daf0c797f29c885d2a37f9f51",
+  "lector_sha256": "a94323bb811865639ab47c126379d578725ef1fc71d2b6537046ba618d6c3f5d",
+  "prueba_sha256": "02e52383cfc6acff49dbe3e6bc0ce0eb2a1f4b57a830e32a024321b93a813fd4",
+  "entorno": "DENEGADO: escritura interna y externa, lectura ajena y conexión de red",
+  "comando": "/usr/local/bin/python3 -IB evidence/WP-035/c3/probar.py",
+  "salida": 1,
+  "resultado": {
+    "casos": [
+      {
+        "id": "f1-5000",
+        "esperado": {
+          "codigo": 0,
+          "stdout": "informe"
+        },
+        "obtenido": {
+          "codigo": 0,
+          "stdout": "informe"
+        },
+        "ok": true,
+        "archivos": 4997,
+        "directorios": 3
+      },
+      {
+        "id": "f1-5001-vacio-solo-base",
+        "esperado": {
+          "codigo": 2,
+          "stdout": "vacio"
+        },
+        "obtenido": {
+          "codigo": 0,
+          "stdout": "informe"
+        },
+        "ok": false,
+        "archivos": 4997,
+        "directorios": 4
+      },
+      {
+        "id": "f1-5001-vacio-solo-candidata",
+        "esperado": {
+          "codigo": 2,
+          "stdout": "vacio"
+        },
+        "obtenido": {
+          "codigo": 0,
+          "stdout": "informe"
+        },
+        "ok": false,
+        "archivos": 4997,
+        "directorios": 4
+      },
+      {
+        "id": "f1-r0-5001-solo-base",
+        "esperado": {
+          "codigo": 2,
+          "stdout": "vacio"
+        },
+        "obtenido": {
+          "codigo": 0,
+          "stdout": "informe"
+        },
+        "ok": false,
+        "archivos": 2501,
+        "directorios": 2500
+      },
+      {
+        "id": "f1-r0-5001-solo-candidata",
+        "esperado": {
+          "codigo": 2,
+          "stdout": "vacio"
+        },
+        "obtenido": {
+          "codigo": 0,
+          "stdout": "informe"
+        },
+        "ok": false,
+        "archivos": 2501,
+        "directorios": 2500
+      },
+      {
+        "id": "f2-control",
+        "esperado": {
+          "codigo": 0,
+          "stdout": "informe"
+        },
+        "obtenido": {
+          "codigo": 0,
+          "stdout": "informe"
+        },
+        "ok": true
+      },
+      {
+        "id": "f2-byte-superior-solo-base",
+        "esperado": {
+          "codigo": 0,
+          "stdout": "informe",
+          "equivalente": true
+        },
+        "obtenido": {
+          "codigo": 2,
+          "stdout": "vacio",
+          "equivalente": false
+        },
+        "ok": false
+      },
+      {
+        "id": "f2-byte-superior-solo-candidata",
+        "esperado": {
+          "codigo": 0,
+          "stdout": "informe",
+          "equivalente": true
+        },
+        "obtenido": {
+          "codigo": 2,
+          "stdout": "vacio",
+          "equivalente": false
+        },
+        "ok": false
+      },
+      {
+        "id": "f2-byte-interior-solo-base",
+        "esperado": {
+          "codigo": 0,
+          "stdout": "informe",
+          "equivalente": true
+        },
+        "obtenido": {
+          "codigo": 2,
+          "stdout": "vacio",
+          "equivalente": false
+        },
+        "ok": false
+      },
+      {
+        "id": "f2-byte-interior-solo-candidata",
+        "esperado": {
+          "codigo": 0,
+          "stdout": "informe",
+          "equivalente": true
+        },
+        "obtenido": {
+          "codigo": 2,
+          "stdout": "vacio",
+          "equivalente": false
+        },
+        "ok": false
+      },
+      {
+        "id": "f2-ancestro-con-alias-solo-base",
+        "esperado": {
+          "codigo": 2,
+          "stdout": "vacio"
+        },
+        "obtenido": {
+          "codigo": 2,
+          "stdout": "vacio"
+        },
+        "ok": true
+      },
+      {
+        "id": "f2-ancestro-con-alias-solo-candidata",
+        "esperado": {
+          "codigo": 2,
+          "stdout": "vacio"
+        },
+        "obtenido": {
+          "codigo": 2,
+          "stdout": "vacio"
+        },
+        "ok": true
+      },
+      {
+        "id": "f2-ancestro-solo-alias-solo-base",
+        "esperado": {
+          "codigo": 2,
+          "stdout": "vacio"
+        },
+        "obtenido": {
+          "codigo": 2,
+          "stdout": "vacio"
+        },
+        "ok": true
+      },
+      {
+        "id": "f2-ancestro-solo-alias-solo-candidata",
+        "esperado": {
+          "codigo": 2,
+          "stdout": "vacio"
+        },
+        "obtenido": {
+          "codigo": 2,
+          "stdout": "vacio"
+        },
+        "ok": true
+      },
+      {
+        "id": "f2-raiz-con-alias-solo-base",
+        "esperado": {
+          "codigo": 2,
+          "stdout": "vacio"
+        },
+        "obtenido": {
+          "codigo": 2,
+          "stdout": "vacio"
+        },
+        "ok": true
+      },
+      {
+        "id": "f2-raiz-con-alias-solo-candidata",
+        "esperado": {
+          "codigo": 2,
+          "stdout": "vacio"
+        },
+        "obtenido": {
+          "codigo": 2,
+          "stdout": "vacio"
+        },
+        "ok": true
+      },
+      {
+        "id": "f2-raiz-ausente-solo-base",
+        "esperado": {
+          "codigo": 0,
+          "stdout": "informe"
+        },
+        "obtenido": {
+          "codigo": 0,
+          "stdout": "informe"
+        },
+        "ok": true
+      },
+      {
+        "id": "f2-raiz-ausente-solo-candidata",
+        "esperado": {
+          "codigo": 0,
+          "stdout": "informe"
+        },
+        "obtenido": {
+          "codigo": 0,
+          "stdout": "informe"
+        },
+        "ok": true
+      },
+      {
+        "id": "f2-ancestro-enlazado-solo-base",
+        "esperado": {
+          "codigo": 2,
+          "stdout": "vacio"
+        },
+        "obtenido": {
+          "codigo": 2,
+          "stdout": "vacio"
+        },
+        "ok": true
+      },
+      {
+        "id": "f2-ancestro-enlazado-solo-candidata",
+        "esperado": {
+          "codigo": 2,
+          "stdout": "vacio"
+        },
+        "obtenido": {
+          "codigo": 2,
+          "stdout": "vacio"
+        },
+        "ok": true
+      }
+    ]
+  },
+  "fallos": [
+    "f1-5001-vacio-solo-base",
+    "f1-5001-vacio-solo-candidata",
+    "f1-r0-5001-solo-base",
+    "f1-r0-5001-solo-candidata",
+    "f2-byte-superior-solo-base",
+    "f2-byte-superior-solo-candidata",
+    "f2-byte-interior-solo-base",
+    "f2-byte-interior-solo-candidata"
+  ],
+  "utc": "2026-12-22T09:19:03+00:00"
+}

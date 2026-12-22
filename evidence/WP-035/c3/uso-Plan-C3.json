@@ -1,0 +1,13 @@
+{
+  "id": "Plan-C3",
+  "wp": "WP-035",
+  "ciclo": 3,
+  "contexto": "plan035c3",
+  "modelo": "gpt-6.2-astra",
+  "esfuerzo": "high",
+  "modo": "Planificación en la aplicación, en lectura",
+  "tokens": null,
+  "cuota": "no atribuible",
+  "registrado_utc": "2026-12-22T09:15:14+00:00",
+  "salida_sha256": "66d1e9612b46aacde715dba4cb6b388679d5b3d2998f9165c92e0f786fa9fb1b"
+}

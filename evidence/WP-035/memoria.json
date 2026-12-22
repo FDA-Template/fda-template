@@ -1,0 +1,20 @@
+{
+  "id": "035-memoria",
+  "herramienta": "memoria_errores",
+  "argumentos": [
+    "WP-035"
+  ],
+  "entrada": {
+    "version": 1,
+    "wp": "WP-035",
+    "tarea": "Raíz de paquete Python. Módulo inválido y enlaces simbólicos"
+  },
+  "salida": 0,
+  "resultado": {
+    "wp": "WP-035",
+    "estado": "sin_coincidencias",
+    "avisos": [],
+    "omitidos": 0
+  },
+  "aviso": ""
+}

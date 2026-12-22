@@ -1,0 +1,13 @@
+{
+  "veredicto": "NO APTO",
+  "motivo": "La revisión 69c8df617f6faab2041430d817e6934b48dccf59 conserva el código, pruebas y manuales verificados en 05795ff6. El control externo confirma el alcance autorizado y la coincidencia del oráculo congelado. La enmienda se limita a la huella cotejada. Pasaron 64 pruebas y 53 regresiones seleccionadas. La autorización explícita, la vinculación de la huella, la compatibilidad histórica cotejada y el rechazo de ancestros enlazados tienen respaldo. Persisten dos incumplimientos reproducidos en duplicaciones con permiso de paquete. C2 agota las correcciones autorizadas. Procede detener WP-035.",
+  "hallazgos": [
+    "scripts/duplicaciones.py, filas_acotadas y fuentes. El recorrido mediante ls-tree -r omite los directorios del contador. El ensayo externo acepta 2500 directorios y 2501 archivos con código 0. El plan fija 5000 entradas por inventario. La implementación heredada explica la diferencia, pero el permiso nuevo debe respetar ese límite. Contabilizar también los directorios descendientes autorizados durante la lectura acotada y comprobar aceptación de 5000 y rechazo de 5001 en ambas revisiones.",
+    "scripts/duplicaciones.py, filas_acotadas y subarbol_literal. La decodificación UTF-8 estricta de cada fila del padre permite que un hermano ajeno al alcance invalide una raíz válida. El ensayo externo cambia únicamente ese hermano y obtiene código 2 frente al control 0. El contrato exige grafía literal y ausencia de alias, sin imponer UTF-8 a nombres ajenos. Preservar los bytes mediante surrogateescape al inspeccionar padres y verificar que el hermano ajeno se admite y el alias sigue rechazándose."
+  ],
+  "limites": [
+    "Revisión documental independiente, sin ejecución propia. Los archivos aportados no acreditan por sí solos firmas ni protecciones efectivas.",
+    "El selector adicional del cambio completo devuelve 1 por dos rutas sin mapa, cubiertas por suites específicas superadas.",
+    "La cuota carece de atribución global y no permite cierre económico."
+  ]
+}

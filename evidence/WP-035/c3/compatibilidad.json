@@ -1,0 +1,209 @@
+{
+  "commit": "7d06ca547cee565e9c5341ee6f91a588595e9fc3",
+  "inventario": [
+    {
+      "local": 5000,
+      "git": 4999,
+      "descubrir": 0,
+      "reutilizacion": 0,
+      "duplicaciones": 0
+    },
+    {
+      "local": 5001,
+      "git": 5000,
+      "descubrir": 2,
+      "reutilizacion": 2,
+      "duplicaciones": 0
+    },
+    {
+      "local": 5002,
+      "git": 5001,
+      "descubrir": 2,
+      "reutilizacion": 2,
+      "duplicaciones": 2
+    }
+  ],
+  "previo": {
+    "commit": "9decaa55fd1878dc0b2302ee87c4c11bdf3ba9d4",
+    "inventario": [
+      {
+        "local": 5000,
+        "git": 4999,
+        "descubrir": 0,
+        "reutilizacion": 0,
+        "duplicaciones": 0
+      },
+      {
+        "local": 5001,
+        "git": 5000,
+        "descubrir": 0,
+        "reutilizacion": 0,
+        "duplicaciones": 0
+      },
+      {
+        "local": 5002,
+        "git": 5001,
+        "descubrir": 0,
+        "reutilizacion": 0,
+        "duplicaciones": 0
+      }
+    ]
+  },
+  "sin_opcion": {
+    "descubrir WP-030 tests/descubrimiento/ejemplo": {
+      "sha256_stdout_base_y_candidata": "3fcb442541d7bda2f5327c67114d11785dd8848a3c9f4d7914218d14ec172cec",
+      "bytes": 711,
+      "estado": "revisar",
+      "huella": null,
+      "salida": 0
+    },
+    "reutilizacion WP-030 preparar tests/descubrimiento/ejemplo": {
+      "sha256_stdout_base_y_candidata": "1b65695e2495d6a509c5f9f6f0e2465026b3a374a3aa52d4927fdf23e2006d9a",
+      "bytes": 634,
+      "estado": "preparado",
+      "huella": "17ffde015a47d800cd8bdc46c33252422e30a0150aade162e5703510202e2b12",
+      "salida": 0
+    },
+    "reutilizacion WP-030 revisar tests/descubrimiento/ejemplo": {
+      "sha256_stdout_base_y_candidata": "755335241c6bf900148dc26ae39234a5bd71ab1034fd9f24d54c673fef207fe7",
+      "bytes": 328,
+      "estado": "coherente",
+      "huella": null,
+      "salida": 0
+    }
+  },
+  "impacto": {
+    "plan": {
+      "sin_cobertura": [
+        2,
+        4
+      ],
+      "correctas": 0,
+      "seleccionadas": 53,
+      "pendientes": [],
+      "salida": 1,
+      "sha256": "c7750d1568527b9df3a3627281d6fa2e8ae35ef8a4c1b1e1638e5d1c127ee2ea",
+      "ids": [
+        "COS-01",
+        "COS-02",
+        "COS-03",
+        "COS-04",
+        "COS-05",
+        "COS-06",
+        "COS-07",
+        "COS-08",
+        "COS-09",
+        "COS-10",
+        "COS-11",
+        "COS-12",
+        "DIA-01",
+        "DIA-02",
+        "DIA-03",
+        "DIA-04",
+        "DIA-05",
+        "DIA-06",
+        "DIA-07",
+        "DIA-08",
+        "DIA-09",
+        "DIA-10",
+        "DIA-11",
+        "DIA-12",
+        "DIA-13",
+        "DIA-14",
+        "DIA-15",
+        "DIA-16",
+        "DIA-17",
+        "DIA-18",
+        "DIA-19",
+        "USO-01",
+        "USO-02",
+        "USO-03",
+        "USO-04",
+        "USO-05",
+        "USO-06",
+        "USO-07",
+        "USO-08",
+        "USO-09",
+        "USO-10",
+        "USO-11",
+        "USO-12",
+        "USO-13",
+        "USO-14",
+        "USO-15",
+        "USO-16",
+        "USO-17",
+        "USO-18",
+        "USO-19",
+        "DES-test_c1_alias_condicional_no_se_atribuye",
+        "DES-test_c1_submodulos_de_una_raiz_conservan_llamadas",
+        "DUP-test_c1_arbol_valido_pero_modulo_no_compilable"
+      ]
+    },
+    "ejecutar": {
+      "sin_cobertura": [
+        2,
+        4
+      ],
+      "correctas": 53,
+      "seleccionadas": 53,
+      "pendientes": [],
+      "salida": 1,
+      "sha256": "8d15b8925374b172959537f5c12e1538b39074cfdeaad897a8d89cdeab0fbaf3",
+      "ids": [
+        "COS-01",
+        "COS-02",
+        "COS-03",
+        "COS-04",
+        "COS-05",
+        "COS-06",
+        "COS-07",
+        "COS-08",
+        "COS-09",
+        "COS-10",
+        "COS-11",
+        "COS-12",
+        "DIA-01",
+        "DIA-02",
+        "DIA-03",
+        "DIA-04",
+        "DIA-05",
+        "DIA-06",
+        "DIA-07",
+        "DIA-08",
+        "DIA-09",
+        "DIA-10",
+        "DIA-11",
+        "DIA-12",
+        "DIA-13",
+        "DIA-14",
+        "DIA-15",
+        "DIA-16",
+        "DIA-17",
+        "DIA-18",
+        "DIA-19",
+        "USO-01",
+        "USO-02",
+        "USO-03",
+        "USO-04",
+        "USO-05",
+        "USO-06",
+        "USO-07",
+        "USO-08",
+        "USO-09",
+        "USO-10",
+        "USO-11",
+        "USO-12",
+        "USO-13",
+        "USO-14",
+        "USO-15",
+        "USO-16",
+        "USO-17",
+        "USO-18",
+        "USO-19",
+        "DES-test_c1_alias_condicional_no_se_atribuye",
+        "DES-test_c1_submodulos_de_una_raiz_conservan_llamadas",
+        "DUP-test_c1_arbol_valido_pero_modulo_no_compilable"
+      ]
+    }
+  }
+}
