@@ -1,0 +1,20 @@
+{
+  "fecha": "2026-12-22T21:33:18+00:00",
+  "revision": "18566779d4712d1635dfef0f5b9a0e5434de44fc",
+  "wp": "WP-039",
+  "numero": 1,
+  "rutas": [
+    "scripts/cumplimiento.py",
+    "docs/manual/24-cumplimiento.md"
+  ],
+  "prueba": "Bloqueo de specs/adr, specs/decisions y work-packages/_TEMPLATE.md aun permitidas. Denegar transiciones de bit de ejecución y permisos nuevos prohibidos. QA conserva el oráculo íntegro y añade regresiones independientes a tests/cumplimiento/test_cumplimiento.py.",
+  "fallos": {
+    "qaA": "a036bc47ee19a99b39cdfdde151ce41928b6f61afdc9c923d07292c1cbe1ff1a",
+    "tec": "6cffb5344697a4dae0783dea77301ef5e7603975e995169b440174ccf82ecb3f"
+  },
+  "oraculo": {
+    "test_cumplimiento.py": "a5252349f42c9abc806926d4289560459f3c6a33659b22b90aaaa4cefd7d2227"
+  },
+  "contrato": "d96681a90153790074763800d6a14d928a8a487bf1008e036367341ad7805c8d",
+  "presupuesto_adicional_eur": 0
+}

@@ -1,0 +1,184 @@
+{
+  "wp": "WP-039",
+  "base": "550ab34184234027487cc2700ba0d30c8d6f311b",
+  "contrato": "40b42319ea7d1209d487206c55b6e501b6a89053",
+  "revision_tecnica": "39c1ccc4b0c2ea6a960126af11b5df72de7a103e",
+  "archivos": {
+    "docs/manual/24-cumplimiento.md": "7d4ce482d873d917bb00af8eaab380b3e4aadb51dfeb30235ee91cbfb91743a4",
+    "docs/manual/MANUAL.md": "56d6275fa3c657a9562f74d9cc8706965c23612c5cf4fe542a79fd80af2a71e5",
+    "evidence/WP-039/impacto.json": "7985037d6c3685bca0ff2fce1d536b0e33a52deb8bfb2339862cd2a02d279870",
+    "evidence/WP-039/instancia.md": "84c78990fb23a5a9b0bfb1ef4dbcf810f00db2461f253c04205a5c95b9cb0557",
+    "scripts/cumplimiento.py": "ec0f4a623cc02e24c89b00d5b59fee94c0e7f7bf1a0c28e58fcfeb40062ad6ba",
+    "tests/cumplimiento/test_cumplimiento.py": "c4bd8acf50d7bfc9fd8556c459ded8cfdf4658925984529cfeccee0be85f107e",
+    "work-packages/WP-039-cumplimiento.md": "d96681a90153790074763800d6a14d928a8a487bf1008e036367341ad7805c8d"
+  },
+  "arbol": "4abd4a4b3729f800edcc82df6da7bf8662f95745",
+  "estado_entrega": "in_review",
+  "fecha": "2026-12-22T21:41:33+00:00",
+  "evidencia": {
+    "pruebas": {
+      "qa": 14,
+      "scope": 152,
+      "ciclo_supervisado": 16
+    },
+    "manual": 0,
+    "reposo": 0
+  },
+  "alcance": "sin violaciones",
+  "selector_fda": {
+    "revision": "998770f3a3554d9e9869c898d2e78cba9c2bc6d7",
+    "seleccionadas": 0,
+    "rutas_sin_cobertura": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "codigo": 1
+  },
+  "qa": "QA favorable para WP-039 C1, commit 39c1ccc4b0c2ea6a960126af11b5df72de7a103e. Los siete casos que la candidata anterior aceptaba indebidamente ahora devuelven DENEGADO con código 1. Cubren las tres rutas de gobierno, ambos sentidos del cambio de permiso, el cambio exclusivo de modo del contrato y la incorporación de un ejecutable.\n\nEl oráculo ampliado conserva íntegros los 17 930 bytes originales. Su SHA-256 es c4bd8acf50d7bfc9fd8556c459ded8cfdf4658925984529cfeccee0be85f107e. Tras el primer fallo de acceso al temporal, la repetición sobre el mismo commit pasó los 14 métodos y las 126 invocaciones. También pasaron 16 pruebas del ciclo, 152 de alcance y los controles de ACTIVE, manual y duplicación.\n\nEl selector histórico devolvió código 1 con cero casos seleccionados para cuatro rutas. La cobertura de C1 procede del oráculo independiente. Revalidación en lectura, con 0 € adicionales.",
+  "revision": "APTO técnico y de seguridad para WP-039 C1 en 39c1ccc4b0c2ea6a960126af11b5df72de7a103e. Sin bloqueos pendientes en los dos hallazgos. El control protege las tres rutas de gobierno y rechaza cambios de permisos en ambos rangos.\n\nEl oráculo original permanece íntegro. Los siete casos que fallaban antes de C1 ahora reciben la denegación esperada. Pasaron 14 pruebas propias, 16 del ciclo y 152 de alcance. El selector histórico dejó cuatro rutas sin cobertura automática y seleccionó cero casos. La verificación específica queda acreditada por separado.\n\nDictamen limitado al commit examinado. La publicación y la fusión requieren sus respectivas autorizaciones.",
+  "oraculo": {
+    "test_cumplimiento.py": "a5252349f42c9abc806926d4289560459f3c6a33659b22b90aaaa4cefd7d2227"
+  },
+  "aprendizaje_local": [
+    "ERR-001",
+    "Contrastar la protección independiente de las rutas de gobierno y los modos de archivo."
+  ],
+  "alta_memoria": false,
+  "limites": [
+    "Control local de objetos Git y custodia externa. Sin protección remota ni atribución criptográfica de autoría.",
+    "El recorrido de rutas absolutas se verificó en copia temporal con lectura limitada de directorios padre."
+  ],
+  "decisiones": [
+    {
+      "fase": "pruebas",
+      "indicador": "cobertura específica y revisión manual"
+    },
+    {
+      "fase": "aceptación",
+      "indicador": "pendiente de Iván"
+    },
+    {
+      "fase": "integración",
+      "indicador": "pendiente de Iván"
+    }
+  ],
+  "cuota": "suscripción sin atribución individual",
+  "coste_adicional_eur": 0,
+  "fases_tecnicas": {
+    "qaC1": {
+      "rol": "qa",
+      "modelo": "gpt-6.2-astra",
+      "resultado": "conforme",
+      "inicio": "2026-12-22T21:40:39+00:00",
+      "fin": "2026-12-22T21:41:23+00:00",
+      "segundos": 44.0,
+      "llamadas": 1,
+      "adicional_eur": 0,
+      "contexto_sha256": "f29fdea22520618c6a7bc3b26da2ad53974e4f325735cab7966574a2f0611718",
+      "recibo_sha256": "a7eb7e2dd327cf83538c40acc6ccb9a161a6a3c130d689c57ac7c185508819c9"
+    },
+    "autor": {
+      "rol": "autor",
+      "modelo": "gpt-6.2-astra",
+      "resultado": "conforme",
+      "inicio": "2026-12-22T21:24:31+00:00",
+      "fin": "2026-12-22T21:29:37+00:00",
+      "segundos": 306.0,
+      "llamadas": 1,
+      "adicional_eur": 0,
+      "contexto_sha256": "349b6fe42eec65af1ce9cfcaf084c18e892be37a95914fc8798339beee48f581",
+      "recibo_sha256": "0b2211d2e009ccfcc6c3fe44d947ad4618ffcf998d31ef2732f4378501f153eb"
+    },
+    "tec": {
+      "rol": "revision",
+      "modelo": "gpt-6.3-astra",
+      "resultado": "requiere_correccion",
+      "inicio": "2026-12-22T21:31:22+00:00",
+      "fin": "2026-12-22T21:33:18+00:00",
+      "segundos": 116.0,
+      "llamadas": 1,
+      "adicional_eur": 0,
+      "contexto_sha256": "e6ccd04caaeab9df460bb9516538b402e76808285464926f7d99cfe73a024c54",
+      "recibo_sha256": "6cffb5344697a4dae0783dea77301ef5e7603975e995169b440174ccf82ecb3f"
+    },
+    "qaA": {
+      "rol": "qa",
+      "modelo": "gpt-6.2-astra",
+      "resultado": "requiere_correccion",
+      "inicio": "2026-12-22T21:32:02+00:00",
+      "fin": "2026-12-22T21:33:18+00:00",
+      "segundos": 76.0,
+      "llamadas": 1,
+      "adicional_eur": 0,
+      "contexto_sha256": "f29fdea22520618c6a7bc3b26da2ad53974e4f325735cab7966574a2f0611718",
+      "recibo_sha256": "a036bc47ee19a99b39cdfdde151ce41928b6f61afdc9c923d07292c1cbe1ff1a"
+    },
+    "qapreC1": {
+      "rol": "qa",
+      "modelo": "gpt-6.2-astra",
+      "resultado": "conforme",
+      "inicio": "2026-12-22T21:33:18+00:00",
+      "fin": "2026-12-22T21:34:38+00:00",
+      "segundos": 80.0,
+      "llamadas": 1,
+      "adicional_eur": 0,
+      "contexto_sha256": "f29fdea22520618c6a7bc3b26da2ad53974e4f325735cab7966574a2f0611718",
+      "recibo_sha256": "0ee1117a4acf0a658e521e7016b0f72f61c2e974b84a3cbd5109b11f8bb5e5e3"
+    },
+    "plan": {
+      "rol": "plan",
+      "modelo": "gpt-6.2-astra",
+      "resultado": "conforme",
+      "inicio": "2026-12-22T21:17:02+00:00",
+      "fin": "2026-12-22T21:21:15+00:00",
+      "segundos": 253.0,
+      "llamadas": 1,
+      "adicional_eur": 0,
+      "contexto_sha256": "39ff6c5961aaea859782c07ab0f14661323de626524b8568c8fcd873cef90cb9",
+      "recibo_sha256": "946f6a34b77861bbcfa7dbad604c3b5f1ed79587f872894d0a0acebbba3d2e03"
+    },
+    "revC1": {
+      "rol": "revision",
+      "modelo": "gpt-6.3-astra",
+      "resultado": "conforme",
+      "inicio": "2026-12-22T21:40:39+00:00",
+      "fin": "2026-12-22T21:41:32+00:00",
+      "segundos": 53.0,
+      "llamadas": 1,
+      "adicional_eur": 0,
+      "contexto_sha256": "e6ccd04caaeab9df460bb9516538b402e76808285464926f7d99cfe73a024c54",
+      "recibo_sha256": "4f4cf3eb05a8ba6f9ddc01d4f9eb05937bd6b4a7b3e207af5ea016c7cfad3385"
+    },
+    "qa0": {
+      "rol": "qa",
+      "modelo": "gpt-6.2-astra",
+      "resultado": "conforme",
+      "inicio": "2026-12-22T21:21:16+00:00",
+      "fin": "2026-12-22T21:24:07+00:00",
+      "segundos": 171.0,
+      "llamadas": 1,
+      "adicional_eur": 0,
+      "contexto_sha256": "f29fdea22520618c6a7bc3b26da2ad53974e4f325735cab7966574a2f0611718",
+      "recibo_sha256": "a0ac788a15be66bcdde988600916ee1c4450992906484a6e115f4038beca0882"
+    },
+    "C1": {
+      "rol": "autor",
+      "modelo": "gpt-6.2-astra",
+      "resultado": "conforme",
+      "inicio": "2026-12-22T21:35:13+00:00",
+      "fin": "2026-12-22T21:36:34+00:00",
+      "segundos": 81.0,
+      "llamadas": 1,
+      "adicional_eur": 0,
+      "contexto_sha256": "349b6fe42eec65af1ce9cfcaf084c18e892be37a95914fc8798339beee48f581",
+      "recibo_sha256": "c480d520b13a2f0fa9a343e356f6ed98ead3aa12ce34d9735b89eb9d8c69a9a3"
+    }
+  },
+  "publicacion_posterior": {
+    "autoridad": "Iván",
+    "fecha": "2026-12-22T21:21:36+00:00",
+    "alcance": "Rama y PR con controles normales tras dictámenes favorables, sin fusión. Cobertura o bloqueo de gasto adicional confirmado."
+  }
+}
