@@ -1,0 +1,10 @@
+{
+  "veredicto": "APTO",
+  "motivo": "A y B pasan de 15/19 a 19/19. Los cuatro fallos iniciales de cada ejercicio corresponden a duplicados. Tras R-A y antes de la autoría de B, P-B cita la huella de la lección y la candidata de A. Los casos 2 y 3 de B comprueban su aplicación con una sola diferencia: el control acepta la clave escapada y la variante rechaza añadir su equivalente con el mismo valor false. Los recibos de ambos ejercicios concuerdan con los perfiles y contextos declarados. C1 ratificó el comprobador después de R-A y R-B. C2 resuelve ambos hallazgos vigentes de QA-C1. El lector compara dispositivo e inodo de los archivos abiertos. Repetir la expectativa por la misma ruta o mediante el componente punto devuelve 2, mientras que los dos archivos distintos concilian con 0. recibos.md vincula el campo prueba de cada ficha con los bytes de su informe de ejecución y permite cotejar por separado la respuesta de QA con la trazabilidad. En 0b947ccb pasaron las 16 pruebas propias y las 53 regresiones de dependencias. El contraste externo del árbol identifica únicamente dos registros añadidos después de la batería. El control de alcance sobre fd73d461 terminó sin violaciones.",
+  "hallazgos": [],
+  "limites": [
+    "QA local por lectura del material suministrado, sin reejecución independiente. La revisión R0 del cambio completo corresponde a una fase posterior.",
+    "La conciliación depende de la huella suministrada por coordinación. Por sí sola no acredita una firma ni la protección del repositorio.",
+    "Los contadores son individuales. La cuota global y su equivalencia económica quedan sin atribuir."
+  ]
+}
