@@ -1,0 +1,1 @@
+{"version": 1, "wp": "WP-900", "origen": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "procedencia": "local", "reglas": [{"ruta": ".github/workflows/test.yml", "riesgo": "alto", "casos": ["A"]}, {"ruta": "src/real.py", "riesgo": "alto", "casos": ["A", "B"]}]}

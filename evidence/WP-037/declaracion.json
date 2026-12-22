@@ -1,0 +1,1 @@
+{"version": 1, "wp": "WP-900", "origen": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "candidata": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "previstas": [".github/workflows/test.yml"], "reales": [".github/workflows/test.yml", "src/real.py"], "riesgo": "alto"}
