@@ -1,11 +1,15 @@
 """Avisos de duplicación de funciones Python entre dos commits. Manual 19."""
 import ast
 import json
+import os
 import re
+import selectors
 import subprocess
 import sys
+import time
 import warnings
 from collections import defaultdict
+from contextlib import closing
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -14,31 +18,102 @@ from diagnostico import SHA, WP, exigir, git  # noqa: E402
 
 
 LIMITE = 20
+MAX_BYTES_PADRE = 4_000_000
+
+
+def filas_acotadas(arbol, raices=()):
+    """Leer ls-tree -z por bloques, con un único plazo hasta la salida de Git."""
+    orden = ["git", "--no-replace-objects", "--no-pager", "--literal-pathspecs", "ls-tree"]
+    if raices:
+        orden.extend(("-r", "-l"))
+    orden.extend(("-z", "--full-tree", arbol))
+    if raices:
+        orden.extend(("--", *raices))
+    entorno = dict(PATH=os.defpath, LC_ALL="C", GIT_CONFIG_NOSYSTEM="1",
+                   GIT_CONFIG_GLOBAL=os.devnull, GIT_ALLOW_PROTOCOL="", GIT_OPTIONAL_LOCKS="0",
+                   GIT_NO_LAZY_FETCH="1", GIT_TERMINAL_PROMPT="0")
+    # El listado recursivo repite el prefijo en cada fila. Reservar espacio para
+    # 5000 rutas de 24 componentes de 255 bytes y sus metadatos de ls-tree -l.
+    limite = d.MAX_ENTRADAS * (24 * 256 + 128) if raices else MAX_BYTES_PADRE
+    plazo = time.monotonic() + 15
+    with subprocess.Popen(orden, env=entorno, shell=False, stdin=subprocess.DEVNULL,
+                          stdout=subprocess.PIPE, stderr=subprocess.DEVNULL) as proceso:
+        try:
+            recibidos = entradas = 0
+            pendiente = bytearray()
+            with selectors.DefaultSelector() as selector:
+                selector.register(proceso.stdout, selectors.EVENT_READ)
+                while True:
+                    restante = plazo - time.monotonic()
+                    exigir(restante > 0 and selector.select(restante))
+                    bloque = os.read(proceso.stdout.fileno(), min(65536, limite - recibidos + 1))
+                    if not bloque:
+                        break
+                    recibidos += len(bloque)
+                    completos = bloque.count(b"\0")
+                    exigir(recibidos <= limite and entradas + completos <= d.MAX_ENTRADAS)
+                    entradas += completos
+                    exigir(entradas < d.MAX_ENTRADAS or bloque.endswith(b"\0"))
+                    inicio = 0
+                    for _ in range(completos):
+                        fin = bloque.index(b"\0", inicio)
+                        pendiente.extend(bloque[inicio:fin])
+                        yield pendiente.decode("utf-8")
+                        pendiente.clear()
+                        inicio = fin + 1
+                    pendiente.extend(bloque[inicio:])
+            exigir(not pendiente)
+            restante = plazo - time.monotonic()
+            exigir(restante > 0 and proceso.wait(timeout=restante) == 0)
+        finally:
+            if proceso.poll() is None:
+                proceso.kill()
+
+
+def filas_fuentes(revision, raices, paquete):
+    if paquete is not None:
+        yield from filas_acotadas(revision, raices)
+        return
+    filas = git("ls-tree", "-r", "-l", "-z", "--full-tree", revision, "--", *raices)
+    exigir(not filas or filas.endswith("\0"))
+    entradas = filas.split("\0")[:-1]
+    exigir(len(entradas) <= d.MAX_ENTRADAS)
+    yield from entradas
+
+
+def subarbol_literal(arbol, parte):
+    encontrado = None
+    with closing(filas_acotadas(arbol)) as filas:
+        for fila in filas:
+            meta, nombre = fila.split("\t", 1)
+            if d.presente_literal(parte, (nombre,)):
+                modo, clase, oid = meta.split()
+                exigir(encontrado is None and modo == "040000" and clase == "tree"
+                       and re.fullmatch(SHA, oid))
+                encontrado = oid
+    return encontrado
 
 
 def fuentes(revision, raices, paquete=None):
     """Solo blobs de rutas autorizadas. Validar el inventario antes de abrirlos."""
     d.validar_raices(raices, paquete)
-    filas = git("ls-tree", "-r", "-l", "-z", "--full-tree", revision, "--", *raices)
-    exigir(not filas or filas.endswith("\0"))
-    entradas = filas.split("\0")[:-1]
-    exigir(len(entradas) <= 5000)
     seleccion, vistas = {}, set()
     total = 0
-    for fila in entradas:
-        meta, ruta = fila.split("\t", 1)
-        modo, clase, oid, tam = meta.split()
-        exigir(modo in ("100644", "100755") and clase == "blob" and re.fullmatch(SHA, oid))
-        exigir(ruta not in vistas and any(ruta.startswith(r + "/") for r in raices))
-        vistas.add(ruta)
-        partes = ruta.split("/")
-        exigir(len(partes) <= 24 and not set(partes) & {"", ".", ".."})
-        if not ruta.endswith(".py") or not all(d.permitido(n) for n in partes[:-1] + [partes[-1][:-3]]):
-            continue
-        exigir(tam.isascii() and tam.isdigit())
-        total += int(tam)
-        exigir(int(tam) <= d.MAX_ARCHIVO and total <= d.MAX_TOTAL and len(seleccion) < 400)
-        seleccion[ruta] = oid, int(tam)
+    with closing(filas_fuentes(revision, raices, paquete)) as filas:
+        for fila in filas:
+            meta, ruta = fila.split("\t", 1)
+            modo, clase, oid, tam = meta.split()
+            exigir(modo in ("100644", "100755") and clase == "blob" and re.fullmatch(SHA, oid))
+            exigir(ruta not in vistas and any(ruta.startswith(r + "/") for r in raices))
+            vistas.add(ruta)
+            partes = ruta.split("/")
+            exigir(len(partes) <= 24 and not set(partes) & {"", ".", ".."})
+            if not ruta.endswith(".py") or not all(d.permitido(n) for n in partes[:-1] + [partes[-1][:-3]]):
+                continue
+            exigir(tam.isascii() and tam.isdigit())
+            total += int(tam)
+            exigir(int(tam) <= d.MAX_ARCHIVO and total <= d.MAX_TOTAL and len(seleccion) < 400)
+            seleccion[ruta] = oid, int(tam)
     directorios = {}
     for raiz in raices:
         partes = raiz.split("/")
@@ -57,25 +132,18 @@ def fuentes(revision, raices, paquete=None):
         # Con permiso, comprobar también la grafía de cada componente y de la raíz.
         arbol = revision
         for parte in partes:
-            if arbol not in directorios:
-                listado = git("ls-tree", "-z", "--full-tree", arbol)
-                exigir(not listado or listado.endswith("\0"))
-                hijos = {}
-                for fila in listado.split("\0")[:-1]:
-                    meta, nombre = fila.split("\t", 1)
-                    hijos[nombre] = meta
-                directorios[arbol] = hijos
-            hijos = directorios[arbol]
-            if not d.presente_literal(parte, hijos):
+            clave = arbol, parte
+            if clave not in directorios:
+                directorios[clave] = subarbol_literal(arbol, parte)
+            arbol = directorios[clave]
+            if arbol is None:
                 break
-            modo, clase, arbol = hijos[parte].split()
-            exigir(modo == "040000" and clase == "tree" and re.fullmatch(SHA, arbol))
     archivos = {}
     for ruta, (oid, tam) in seleccion.items():
         texto = git("cat-file", "blob", oid)
         exigir(len(texto.encode("utf-8")) == tam)
         archivos[ruta] = texto.removeprefix("\ufeff")
-    return archivos, len(entradas) - len(archivos)
+    return archivos, len(vistas) - len(archivos)
 
 
 def normalizar(funcion):

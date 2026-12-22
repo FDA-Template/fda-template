@@ -2,6 +2,7 @@
 import ast
 import json
 import keyword
+import os
 import re
 import sys
 import warnings
@@ -16,6 +17,7 @@ import memoria_errores as memoria  # noqa: E402
 RAICES = {"app", "backend", "lib", "packages", "python", "scripts", "services", "src", "tests"}
 EXCLUIR = {"vendor", "venv", "node_modules", "dist", "build", "__pycache__", "private",
            "secret", "secrets", "credentials", "credenciales", "secretos", "settings"}
+MAX_ENTRADAS = 5000
 MAX_ARCHIVO = 256_000
 MAX_TOTAL = 4_000_000
 FUNCIONES = (ast.FunctionDef, ast.AsyncFunctionDef)
@@ -62,6 +64,13 @@ def validar_raices(raices, paquete=None):
         vistas.append(actual)
 
 
+def hijos_acotados(directorio):
+    with os.scandir(directorio) as hijos:
+        for numero, hijo in enumerate(hijos, 1):
+            cf.exigir(numero <= MAX_ENTRADAS)
+            yield directorio / hijo.name
+
+
 def recoger(raices, paquete=None):
     """Recorrer solo raíces declaradas de una copia estable, sin seguir enlaces."""
     validar_raices(raices, paquete)
@@ -70,7 +79,7 @@ def recoger(raices, paquete=None):
         ruta = Path()
         for parte in raiz.split("/"):
             if paquete is not None:
-                cf.exigir(presente_literal(parte, (hijo.name for hijo in ruta.iterdir())))
+                cf.exigir(presente_literal(parte, (hijo.name for hijo in hijos_acotados(ruta))))
             ruta /= parte
             cf.exigir(not ruta.is_symlink() and ruta.is_dir())
         pendientes.append(ruta)
@@ -78,9 +87,10 @@ def recoger(raices, paquete=None):
     total = entradas = excluidos = 0
     while pendientes:
         directorio = pendientes.pop()
-        for ruta in directorio.iterdir():
+        hijos = directorio.iterdir() if paquete is None else hijos_acotados(directorio)
+        for ruta in hijos:
             entradas += 1
-            cf.exigir(entradas <= 5000 and len(ruta.parts) <= 24)
+            cf.exigir(entradas <= MAX_ENTRADAS and len(ruta.parts) <= 24)
             if ruta.is_symlink():
                 raise ValueError
             if ruta.is_dir() and permitido(ruta.name):
