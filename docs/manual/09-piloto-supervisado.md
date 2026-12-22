@@ -2,6 +2,8 @@
 
 # 09 — De una necesidad a una entrega supervisada
 
+**Instancia supervisada local del 21 de diciembre de 2026** · [Ciclo y límites del perfil Astra](23-ciclo-supervisado.md). Solo WP-038 y los encargos separados WP-035 a WP-037. Se conserva la pausa ordinaria.
+
 **Excepción de instancia integrada en FDA mediante PR88 (23-10-2026).**
 [DEC-019](../../specs/decisions/DEC-019-preparar-autoria-codex.md) y
 [ADR-002](../../specs/adr/ADR-002-autoria-codex-supervisada.md) autorizan publicar

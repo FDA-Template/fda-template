@@ -1,0 +1,5 @@
+{
+  "veredicto": "APTO",
+  "motivo": "En A, el lector de referencia acertó 15/19 y aceptó indebidamente los duplicados de los índices 1, 3, 5 y 7 (base cero). Los 19 resultados posteriores de la candidata coinciden con el oráculo congelado. Su código usa scanstring para desescapar cada clave antes de comprobar si ya figura en el conjunto del objeto actual.",
+  "prevencion": "Incluir en el plan y las pruebas de B una pareja que acepte la clave anidada «\\u0061ctivo» y rechace añadir «activo» con el mismo booleano. Los índices 2 y 3 de A demuestran la necesidad de comprobar duplicados tras el desescape: la candidata acepta «\\u006e» sola y rechaza su repetición como «n», incluso con idéntico valor."
+}

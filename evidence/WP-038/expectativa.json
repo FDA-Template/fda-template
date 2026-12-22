@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "wp": "WP-038",
+  "encargos": [
+    {
+      "id": "A",
+      "candidata": "ce16c066fa340362fcc8927f2818ece2c8e68a4ed6a953576e8f189267a17dd0",
+      "oraculo": "ac1a8202926790edea5a21dda08fa95a07686528a7d649eb103e8830ef93d6ab",
+      "prueba": "79a8b8db606b2c77878db28809c6e8a13439fcc1a1051e0c40a0a040576d5b09",
+      "fases": [
+        {
+          "rol": "plan",
+          "modelo": "gpt-6.2-astra",
+          "contexto": "7649b791c9585fb4394e18f02f420a9ba846fbb327c0bdae72292d1db87d6515",
+          "resultado": "conforme"
+        },
+        {
+          "rol": "autor",
+          "modelo": "gpt-6.2-astra",
+          "contexto": "28bdbd7d2ede9671662738d05ed36b14dea8a250eea185059253a0166851637b",
+          "resultado": "conforme"
+        },
+        {
+          "rol": "qa",
+          "modelo": "gpt-6.2-astra",
+          "contexto": "e8a6a99a4748fa0ddd96d919b4a6f1c5c0ffe3816cdeab9d54c8d5d008e0060b",
+          "resultado": "conforme"
+        },
+        {
+          "rol": "revision",
+          "modelo": "gpt-6.3-astra",
+          "contexto": "193b5bf379615e49930bd0e001136015745ca5835aa806978cdbb893b3cbb1ad",
+          "resultado": "conforme"
+        }
+      ],
+      "antes": 4,
+      "total": 19,
+      "correctas": 19,
+      "leccion": "c46891f55f758fde6590b66a31b8533fd81f2677e3a56c19f1fcd51e056df84c",
+      "procede": null
+    },
+    {
+      "id": "B",
+      "candidata": "ae02f9c58d5b18c44f72ab6a3073d85f4e3a25f535e3447b41c76cd52bced7c0",
+      "oraculo": "83f35a21c190ee114befffab42b74b93f013862a8e937581a9c5d0784ede7985",
+      "prueba": "4ec0dfbada9891193b5eb45b744bb1881959cf43a70f2d4db6128994086e65e2",
+      "fases": [
+        {
+          "rol": "plan",
+          "modelo": "gpt-6.2-astra",
+          "contexto": "36e608cd3949c83a0a2674f398beb2dca7135fb6c33adf20ef19a6a7c199e588",
+          "resultado": "conforme"
+        },
+        {
+          "rol": "autor",
+          "modelo": "gpt-6.2-astra",
+          "contexto": "d0b899ad3b851c7491430bfc7c6df5e71337e07947dd67c040c2ea37ed49d2bb",
+          "resultado": "conforme"
+        },
+        {
+          "rol": "qa",
+          "modelo": "gpt-6.2-astra",
+          "contexto": "8455aac8cc0eb7c49c8f3f9efb856da1afb3eb3ff42411ad5abcdf83fdf796b1",
+          "resultado": "conforme"
+        },
+        {
+          "rol": "revision",
+          "modelo": "gpt-6.3-astra",
+          "contexto": "4bd01069edd2b01ea828cd0087605bc6f1cae42be5a6db0828ac7c4ac099aa28",
+          "resultado": "conforme"
+        }
+      ],
+      "antes": 4,
+      "total": 19,
+      "correctas": 19,
+      "leccion": "c46891f55f758fde6590b66a31b8533fd81f2677e3a56c19f1fcd51e056df84c",
+      "procede": "ce16c066fa340362fcc8927f2818ece2c8e68a4ed6a953576e8f189267a17dd0"
+    }
+  ]
+}
