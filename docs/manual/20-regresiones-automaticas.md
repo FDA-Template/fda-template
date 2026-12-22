@@ -103,3 +103,40 @@ actualizar la huella. El operador decide la adopción.
 No se genera código de prueba ni se habilitan suites desde la entrada.
 No hay vigilancia en segundo plano, cambios de CI ni transferencia a producto.
 Las huellas no sustituyen la revisión del propio selector ni el aislamiento.
+
+## Cobertura externa local y ejecución acreditada
+
+Coordinación fija el WP, el origen, la candidata esperada y la declaración íntegra antes de la comprobación. Obtiene las rutas previstas del plan y las reales del contraste Git. Custodia el catálogo, los recibos y sus dos SHA-256 por un canal de confianza. Una huella calculada por quien entrega un archivo solo identifica sus bytes. La confianza en la ejecución depende de quién obtuvo y custodió el recibo.
+
+Cada ruta de la unión de `previstas` y `reales` requiere una regla exacta para el riesgo declarado, con al menos un caso. Cada caso exigido requiere un recibo `ok` con el mismo identificador y la candidata esperada. Un recibo sirve para todas las reglas que comparten ese caso. El lector compara datos y emite únicamente el resultado externo. El selector interno conserva su resultado independiente.
+
+Ejemplo desde la raíz del repositorio, en Bash con Python 3.11. Las huellas se calculan aquí sobre datos sintéticos recién creados para reproducir el ejemplo.
+
+```bash
+(
+  set -eu
+  script="$PWD/scripts/cobertura_local.py"
+  temporal=$(mktemp -d)
+  trap 'rm -rf -- "$temporal"' EXIT
+  cd -P -- "$temporal"
+  origen=$(printf '%040d' 1)
+  candidata=$(printf '%040d' 2)
+  base="\"version\":1,\"wp\":\"WP-900\",\"origen\":\"$origen\""
+  ruta=.github/workflows/test.yml
+  echo "{$base,\"procedencia\":\"local\",\"reglas\":[{\"ruta\":\"$ruta\",\"riesgo\":\"alto\",\"casos\":[\"A\"]}]}" > catalogo
+  echo "{$base,\"procedencia\":\"local\",\"ejecuciones\":[{\"id\":\"A\",\"candidata\":\"$candidata\",\"resultado\":\"ok\"}]}" > recibos
+  huella() { python3 -IB -c 'import hashlib,sys; print(hashlib.sha256(sys.stdin.buffer.read()).hexdigest())' < "$1"; }
+  hc=$(huella catalogo)
+  hr=$(huella recibos)
+  comprobar() {
+    echo "{$base,\"candidata\":\"$candidata\",\"previstas\":[\"$ruta\"],\"reales\":[\"$1\"],\"riesgo\":\"alto\"}" |
+      python3 -IB "$script" WP-900 "$PWD/catalogo" "$hc" "$PWD/recibos" "$hr"
+  }
+  comprobar "$ruta"
+  comprobar src/otra.py || test "$?" -eq 1
+)
+```
+
+La primera llamada imprime `{"externa":0}`. La segunda imprime `{"externa":1}` porque la ruta exclusivamente real carece de regla. También corresponde `1` a una unión vacía, una regla exigida sin casos o un caso exigido sin recibo correcto de la candidata, incluidos `fallo` y `omitido`.
+
+Cada entrada admite hasta 1 MiB de JSON UTF-8 y cada lista hasta 1024 elementos. Las rutas de inventario son relativas, de hasta 255 caracteres ASCII, con componentes `[A-Za-z0-9_.-]+` distintos de `.` y `..`. Los identificadores admiten de 1 a 64 caracteres `[A-Za-z0-9_-]`. Se exige versión entera `1`, revisiones hexadecimales minúsculas de 40 caracteres y huellas de 64. Los archivos deben ser regulares y sus componentes se abren sin seguir enlaces simbólicos. Un error de lectura, huella, esquema, identidad, procedencia o límite produce `{"externa":2}`, incluso si también falta cobertura. El código de proceso coincide con el valor de `externa`.

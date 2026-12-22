@@ -1,0 +1,1 @@
+DENEGADO: escribir en fuente y fuera, leer testigo externo y archivo de usuario, conectar a red. Copia temporal sin enlaces. Solo apertura del directorio padre temporal para recorrer la ruta absoluta.

@@ -1,0 +1,51 @@
+{
+  "id": "037-buscar",
+  "herramienta": "descubrir",
+  "argumentos": [
+    "WP-037",
+    "scripts",
+    "tests"
+  ],
+  "entrada": {
+    "version": 1,
+    "wp": "WP-037",
+    "tarea": "seleccionar"
+  },
+  "salida": 0,
+  "resultado": {
+    "estado": "revisar",
+    "archivos": 38,
+    "resultados": [
+      {
+        "ruta": "scripts/regresiones.py",
+        "linea": 79,
+        "funcion": "seleccionar",
+        "motivos": [
+          "nombre"
+        ],
+        "definicion_ambigua": false,
+        "usos": [
+          {
+            "ruta": "scripts/regresiones.py",
+            "linea": 162
+          },
+          {
+            "ruta": "scripts/regresiones_auto.py",
+            "linea": 109
+          }
+        ],
+        "usos_omitidos": 0,
+        "pruebas": [],
+        "pruebas_omitidas": 0
+      }
+    ],
+    "omitidos": 0,
+    "wp": "WP-037",
+    "raices": [
+      "scripts",
+      "tests"
+    ],
+    "entradas_excluidas": 13
+  },
+  "aviso": ""
+}

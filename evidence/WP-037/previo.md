@@ -1,0 +1,19 @@
+# Comprobación previa
+
+Revisión bf28f16e2a8e47f39f87c7e0b50ee19b983179f1. Oráculo congelado en el árbol original antes de la implementación. SHA-256 de salida completa custodiada por coordinación f6028f0c5b55b8a7ed86b5666c74eb791587ab7b3f11cd3e90ce06c708d97138.
+
+```text
+test_archivos_locales_regulares (test_cobertura.CoberturaCLI.test_archivos_locales_regulares) ...
+test_bytes_json_y_huellas (test_cobertura.CoberturaCLI.test_bytes_json_y_huellas) ...
+test_bytes_json_y_huellas (test_cobertura.CoberturaCLI.test_bytes_json_y_huellas) ... ERROR
+test_esquemas_cerrados (test_cobertura.CoberturaCLI.test_esquemas_cerrados) ...
+test_limites_de_listas (test_cobertura.CoberturaCLI.test_limites_de_listas) ... FAIL
+test_reglas_por_riesgo (test_cobertura.CoberturaCLI.test_reglas_por_riesgo) ...
+test_rutas_e_identidades (test_cobertura.CoberturaCLI.test_rutas_e_identidades) ...
+test_rutas_e_identidades (test_cobertura.CoberturaCLI.test_rutas_e_identidades) ... FAIL
+test_tipos_y_dominios (test_cobertura.CoberturaCLI.test_tipos_y_dominios) ...
+test_tipos_y_dominios (test_cobertura.CoberturaCLI.test_tipos_y_dominios) ... ERROR
+test_union_y_ejecucion_exacta (test_cobertura.CoberturaCLI.test_union_y_ejecucion_exacta) ... FAIL
+Ran 8 tests in 5.968s
+FAILED (failures=9, errors=106)
+```

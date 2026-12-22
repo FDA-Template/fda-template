@@ -1,0 +1,9 @@
+{
+  "veredicto": "APTO",
+  "motivo": "Los ocho controles terminaron con código 0 en cb7f67f0. Pasaron las 8 pruebas de cobertura, las suites de 11 y 14 pruebas y las 53 regresiones de dependencias. El código exige una regla del riesgo declarado para cada ruta prevista o real y un recibo «ok» de la candidata para cada caso exigido. Las pruebas distinguen cobertura completa (0), incompleta (1) y datos inválidos (2), y comprueban que la salida contiene solo el resultado externo. C1 documentó en instancia.md la declaración del positivo y las huellas de catálogo y recibos. El cotejo externo confirmó la coincidencia del oráculo con el congelado y la identidad de código, pruebas y manuales entre cb7f67f0 y 52682e50. Solo se añadieron perimetro-1.txt y verificacion-C1.log. El control de alcance desde bf28f16e hasta la candidata exacta 52682e50 terminó sin violaciones.",
+  "hallazgos": [],
+  "limites": [
+    "Revisión documental sin herramientas ni reejecución independiente. La autenticidad de los recibos depende de la custodia de coordinación. La coincidencia de huellas acredita igualdad de bytes.",
+    "La cuota carece de atribución global y no permite un cierre económico."
+  ]
+}

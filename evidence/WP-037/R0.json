@@ -1,0 +1,10 @@
+{
+  "veredicto": "APTO",
+  "motivo": "La candidata cec976760ea31e1242eb96bc7b1a16e5b20cfa7c cumple el contrato local de WP-037. El cotejo externo acredita identidad de código, pruebas y manuales con cb7f67f0, donde finalizaron correctamente los ocho controles, las suites de 8, 11 y 14 pruebas y las 53 regresiones de dependencias. Los cuatro archivos posteriores pertenecen al expediente autorizado. El control de alcance sobre la cabeza exacta desde bf28f16e terminó sin violaciones. La huella del oráculo coincide con la congelada y custodiada externamente. La implementación valida esquemas cerrados, tipos, límites, duplicados, procedencia y huellas sobre los mismos bytes analizados. Abre los componentes sin seguir enlaces simbólicos, exige archivos regulares y trata el inventario exclusivamente como datos. Comprueba la unión de rutas, el riesgo exacto y los recibos correctos de la candidata, conservando la separación del selector interno y los códigos 0, 1 y 2. La secuencia P0, QA0 y A0 respeta la autoridad declarada. C1 subsana los hallazgos de trazabilidad de QA1 mediante la identificación del positivo custodiado, la explicación de C052 y el contraste de revisiones. El ajuste del aislamiento conserva las restricciones relevantes y cuenta con sondas posteriores satisfactorias. No identifico bloqueos vigentes.",
+  "hallazgos": [],
+  "limites": [
+    "Revisión documental independiente en solo lectura, sin herramientas ni reejecución propia. El cotejo Git y las huellas se sustentan en la evidencia externa suministrada.",
+    "La autenticidad de las expectativas y los recibos depende de la custodia de coordinación. Las huellas identifican contenido y no acreditan firmas ni protecciones.",
+    "La cuota carece de atribución global y no permite cierre económico. El dictamen se limita a la aceptación local de WP-037."
+  ]
+}
