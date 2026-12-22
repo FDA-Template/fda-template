@@ -354,3 +354,66 @@ class Cumplimiento(unittest.TestCase):
         with (copia / PERFIL["verificador"].split("/")[-1]).open("ab") as lector:
             lector.write(b"\n")
         self.cli(args, 1, "lector de confianza con un byte distinto", copia / CONTROL.name)
+
+    def test_c1_gobierno_permitido_por_contrato(self):
+        rutas = ("specs/adr/ADR-001.md", "specs/decisions/DEC-001.md",
+                 "work-packages/_TEMPLATE.md")
+        entradas = "".join("- " + ruta + "\n" for ruta in rutas).encode()
+        contrato = TEXTO.replace(b"## Archivos prohibidos", entradas + b"\n## Archivos prohibidos")
+
+        def instalar(exp):
+            escribir(exp.repo, CONTRATO, contrato)
+
+        control = self.crear(en_contrato=instalar)
+        control.manifiesto["contrato_sha256"] = huella(contrato)
+        self.comprobar(control, 0, "C1 contrato que permite las tres rutas sin cambiarlas")
+        for ruta in rutas:
+            with self.subTest(ruta=ruta):
+                exp = self.crear(en_contrato=instalar, en_candidata=lambda e:
+                                 escribir(e.repo, ruta, ("gobierno " + ruta + "\n").encode()))
+                exp.manifiesto["contrato_sha256"] = huella(contrato)
+                self.comprobar(exp, 1, "C1 gobierno permitido " + ruta)
+
+    def test_c1_transiciones_de_permiso(self):
+        # Una muestra existente en la base permite probar ambos sentidos sin
+        # introducir el ejecutable durante la instalación del contrato.
+        ruta_muestra = "entrega/permiso.txt"
+        casos = [(CONTRATO, "100644", "100755"),
+                 (ruta_muestra, "100644", "100755"),
+                 (ruta_muestra, "100755", "100644")]
+        for indice, (ruta, anterior, nuevo) in enumerate(casos):
+            with self.subTest(ruta=ruta, anterior=anterior, nuevo=nuevo):
+                class MuestraPreexistente(Expediente):
+                    def commit(instancia, nombre):
+                        if nombre == "base":
+                            escribir(instancia.repo, ruta_muestra, b"muestra de permisos\n")
+                            (instancia.repo / ruta_muestra).chmod(int(anterior[-3:], 8))
+                        return super().commit(nombre)
+
+                exp = MuestraPreexistente(self.raiz / ("permiso-" + str(indice)), self.entorno)
+                self.comprobar(exp, 0, "C1 control de modos originales " + anterior)
+                exp.git("checkout", "--quiet", "-B", RAMA, exp.contractual)
+                original = exp.git("ls-tree", "HEAD", "--", ruta).split()
+                self.assertEqual(original[0], anterior.encode())
+                bandera = "+x" if nuevo == "100755" else "-x"
+                exp.git("update-index", "--chmod=" + bandera, "--", ruta)
+                exp.git("commit", "--quiet", "-m", "solo permiso")
+                oid = exp.git("rev-parse", "HEAD").decode().strip()
+                final = exp.git("ls-tree", oid, "--", ruta).split()
+                self.assertEqual(final, [nuevo.encode(), *original[1:]])
+                self.assertEqual(exp.git("diff", "--name-only", "-z", exp.contractual, oid),
+                                 ruta.encode() + b"\0")
+                self.assertEqual(exp.git("show", oid + ":" + CONTRATO), TEXTO)
+                exp.pruebas = ("OK lectura del contrato " + oid + "\n").encode()
+                exp.qa["candidata"] = exp.revision["candidata"] = exp.manifiesto["candidata"] = oid
+                self.comprobar(exp, 1, f"C1 solo modo {ruta} {anterior} a {nuevo}")
+
+    def test_c1_ejecutable_nuevo(self):
+        def agregar(exp):
+            escribir(exp.repo, "entrega/nuevo.txt", b"texto del nuevo archivo\n")
+            (exp.repo / "entrega/nuevo.txt").chmod(0o755)
+
+        exp = self.crear(en_candidata=agregar)
+        entrada = exp.git("ls-tree", exp.candidata, "--", "entrega/nuevo.txt")
+        self.assertEqual(entrada.split()[0], b"100755")
+        self.comprobar(exp, 1, "C1 archivo nuevo con permiso de ejecucion")
