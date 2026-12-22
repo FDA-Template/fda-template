@@ -16,3 +16,11 @@ Resultado de QA-C2 y R0 en lectura sobre la revisión 69c8df617f6faab2041430d817
 - F2. La inspección del padre interpreta los nombres ajenos como UTF-8 obligatorio. Un hermano ajeno con un byte no UTF-8 impide analizar el paquete válido. La grafía y la detección de alias deben mantenerse.
 
 Se conserva la reproducción en git-C2.json. Las baterías verdes no anulan los hallazgos independientes. El oráculo inicial, el ejemplo de reutilización y las ramas de otros expedientes se mantienen intactos.
+
+## C3 excepcional · WP-035
+
+| Ciclo | Origen | Hallazgos | Apertura UTC | Estado | Techo |
+|---|---|---|---|---|---|
+| C3 | 57942f79f21f5f2daf0c797f29c885d2a37f9f51 | F1 y F2 de R0 | 2026-12-22T09:14:19+00:00 | abierto | 3 de 3, sin C4 |
+
+Decisión humana en c3/decision.md y copia externa de coordinación. Solo el lector Git con permiso de paquete y el expediente de las dos comprobaciones. Se preservan las dos correcciones consumidas.
