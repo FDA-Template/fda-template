@@ -1,0 +1,10 @@
+{
+  "veredicto": "APTO",
+  "motivo": "La excepción humana se versionó antes de congelar la prueba y de la única pasada del autor. Conserva el máximo ordinario de dos correcciones y autoriza solo C3 para F1 y F2, con 0 € adicionales y sin C4. La primera consulta de QA aclaró la sintaxis del control positivo. El recibo externo registra el ciclo 3 con la telemetría extraída por el capturador estable 0–2. Frente a C2, el único cambio de implementación está en scripts/duplicaciones.py. La cabeza f2f6011a añade únicamente evidencias a la revisión técnica 7d06ca54. La misma prueba congelada reprodujo ocho fallos en C2 y pasó los 20 casos en C3. Para F1, el lector suma archivos y directorios descendientes de todas las raíces por revisión, excluye las raíces y sus ancestros del cómputo, admite 5000 entradas y rechaza 5001 con código 2 y stdout vacío, incluso al añadir un árbol vacío solo en base o candidata. Para F2, surrogateescape preserva los bytes al inspeccionar cada padre. El hermano ajeno conserva el informe del control y los alias y ancestros enlazados siguen rechazándose en ambas revisiones. Pasaron las 64 pruebas de las cuatro suites y las 53 regresiones contractuales. Las tres comparaciones históricas de duplicaciones coincidieron byte a byte con C2.",
+  "hallazgos": [],
+  "limites": [
+    "Revisión documental sin ejecución propia. El contraste de orden, origen y huellas procede de coordinación externa. Los archivos aportados no constituyen firmas y la cuota global sigue sin atribuirse.",
+    "El selector sobre las cinco rutas Python devolvió 1 por tres rutas sin mapa. Las pruebas específicas de reutilización, raíces y C3 complementan esa cobertura parcial.",
+    "El veredicto se limita a este intento. R0 conserva su resultado desfavorable para C2. La transición a in_review o blocked queda pendiente de R-C3. La copia conjunta fue un ensayo separado, sin integración ni validación de producto."
+  ]
+}
