@@ -1,0 +1,20 @@
+{
+  "id": "036-memoria",
+  "herramienta": "memoria_errores",
+  "argumentos": [
+    "WP-036"
+  ],
+  "entrada": {
+    "version": 1,
+    "wp": "WP-036",
+    "tarea": "Revisar el contrato, la rama de una PR y el último ciclo de corrección"
+  },
+  "salida": 0,
+  "resultado": {
+    "wp": "WP-036",
+    "estado": "sin_coincidencias",
+    "avisos": [],
+    "omitidos": 0
+  },
+  "aviso": ""
+}

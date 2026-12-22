@@ -1,0 +1,11 @@
+{
+  "veredicto": "APTO",
+  "motivo": "La candidata d3009039aef4c25d78213aff2999ed4e0f74d0be cumple el contrato local de WP-036. El control externo confirma identidad de código, pruebas y manuales con e743114a56ad3c9c82bf5c268a5c858aef48bf3d, donde concluyeron correctamente los ocho mandatos, 10 pruebas de bases, 19 de diagnóstico, 18 de duplicaciones y 53 regresiones. El alcance final carece de violaciones y los cuatro archivos posteriores pertenecen al expediente autorizado. La huella del oráculo ejecutado coincide con la contractual y la custodia externa. P0 y QA0 preceden a A0, y consta una corrección versionada con revalidación independiente. C1 resuelve ambos hallazgos de QA1, preserva --rep y rechaza --base-esper. La implementación mantiene main por defecto, separa las expectativas de coordinación de los metadatos recibidos, valida ramas, identidad, estados y formatos, y comprueba el primer padre cuando se exige --base-sha. Git recibe argumentos separados y restringidos. La integración requiere ascendencia comprobada del commit de fusión en la revisión final. Se distingue la fusión intermedia, se conserva abierta la PR con merge provisional y se mantiene separada la aceptación humana. El squash y el título no acreditan ascendencia de la cabecera. La autoridad declarada, el reparto de funciones y el inventario son compatibles con la instancia local autorizada. No identifico bloqueos vigentes.",
+  "hallazgos": [],
+  "limites": [
+    "Revisión documental independiente en solo lectura, sin reejecución ni cálculo propio de huellas. Se consideran los controles externos aportados y el resumen de las 53 regresiones.",
+    "La correspondencia entre --revision y la rama final depende del custodio externo y de un clon completo de confianza.",
+    "Los recibos y archivos de perímetro no acreditan por sí mismos firmas, protección de ramas ni aislamiento integral del cliente.",
+    "La cuota carece de atribución global y no permite cierre económico. El dictamen se limita a la candidata local y no autoriza fusión, adopción ni reanudación de producto."
+  ]
+}

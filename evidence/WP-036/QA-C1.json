@@ -1,0 +1,9 @@
+{
+  "veredicto": "APTO",
+  "motivo": "Los dos hallazgos de QA1 están resueltos. En el control externo con la PR 90, --rep y --repo devolvieron 0 e informes idénticos byte a byte. La opción nueva truncada --base-esper devolvió 2 sin informe. El SHA-256 de tests/bases/test_bases.py en la revisión probada coincidió con el contrato y el oráculo custodiado. Los ocho mandatos terminaron con salida 0 en e743114a. Pasaron 10 pruebas de bases, 19 de diagnóstico, 18 de duplicaciones y 53 regresiones. El código y las pruebas distinguen la fusión declarada en la intermedia de su presencia por ascendencia en la final, conservan abierta la PR con merge provisional y contrastan --base-sha con el primer padre incluso en squash. El cotejo externo confirmó que c1109e4f conserva el código, las pruebas y los manuales de la revisión probada. Solo cambiaron dos archivos de evidencia y el control de alcance sobre esa cabeza terminó sin violaciones.",
+  "hallazgos": [],
+  "limites": [
+    "Revisión documental sin reejecución independiente. La correspondencia entre --revision y la rama final depende del custodio externo.",
+    "Los recibos registran consumo por fase. La cuota carece de atribución global para un cierre económico."
+  ]
+}

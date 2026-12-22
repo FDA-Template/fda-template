@@ -1,0 +1,10 @@
+# Decisión del operador · 21 de diciembre de 2026
+
+Ámbito local supervisado de WP-038 y los encargos separados WP-035, WP-036 y WP-037.
+El operador autoriza esta instancia con planificador, autor y QA en contextos distintos de GPT-6.2 Astra. Codex solo coordina. GPT-6.3 Astra en un contexto independiente revisa en lectura, incluida seguridad, y revalida las correcciones. No se delega la fusión. No se usa Claude ni se sustituye el modelo en caso de fallo.
+
+El operador pidió que la fábrica desarrolle el software y mejore con la experiencia antes de reanudar producto. Aprobó el alcance local con los perfiles indicados el 21 de diciembre. Afecta a la elección de runtime de ADR-001 y el reparto de DEC-010 y DEC-018 exclusivamente para estos encargos. Se mantienen los invariantes I1 a I4. La decisión general previa sigue vigente fuera de la instancia. Se conserva la pausa ordinaria. No se invocan agentes históricos ni complementos en cuarentena.
+
+Solo propuestas en ramas y commits locales, con contrato y evaluación congelados antes de implementar. Ningún agente de autoría edita la rama de entrega. Propone contenido. Coordinación coteja y transcribe los archivos autorizados sin aportar implementación. QA se verifica con pruebas independientes en copias sin red ni credenciales. Revisar la integridad del contrato y de las pruebas por fuera del candidato. La segregación de funciones no acredita por sí sola el aislamiento del cliente que llama al modelo.
+
+Máximo 0 EUR adicionales. Solo cuota de suscripción. Anotar los contadores disponibles y las lagunas como tales, sin cierre económico. Un pase inicial y como máximo dos correcciones por WP, abiertas antes de cada intento. Se detiene el trabajo afectado al cambiar alcance, autoridad o presupuesto, al detectar un problema de seguridad o al no poder ejecutar una prueba. Sin cambios en ACTIVE, permisos, CI, hooks, cuentas o despliegues. Sin push, PR ni fusión. La integración, adopción o vuelta a producto requieren su propia decisión.
