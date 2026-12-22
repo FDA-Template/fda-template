@@ -44,6 +44,31 @@ intento podía ocultar que la corrección seguía abierta.
    recoger omisiones, avisos inútiles y nuevas correcciones en la ficha
    existente. No elevar el alcance, el gasto ni los permisos por un aviso.
 
+## Consultar y reproducir los hallazgos de WP-039
+
+Desde la raíz de la FDA, consulta cada señal por separado. Ambos ejemplos usan un WP sintético.
+
+```bash
+printf '%s\n' '{"version":1,"wp":"WP-900","tarea":"rutas de gobierno"}' |
+  python3 -IB scripts/memoria_errores.py WP-900
+printf '%s\n' '{"version":1,"wp":"WP-900","tarea":"permiso ejecutable"}' |
+  python3 -IB scripts/memoria_errores.py WP-900
+```
+
+La primera consulta devuelve `revisar` con ERR-008 (H1). La segunda devuelve `revisar` con ERR-009 (H2). En cada aviso, `motivos` identifica la señal coincidente, `fuente` remite al informe de C1 y `prueba` identifica el método de origen. [Informe de C1](../../evidence/WP-039/ciclos.md) · [Pruebas de origen](../../tests/cumplimiento/test_cumplimiento.py)
+
+Para reproducir H1, compara el control con un contrato permisivo y las tres variantes que cambian una sola ruta de gobierno. El control debe dar `CONFORME` (0) y cada variante `DENEGADO` (1).
+
+```bash
+python3 -IB -m unittest discover -s tests/cumplimiento -p test_cumplimiento.py -k test_c1_gobierno_permitido_por_contrato -v
+```
+
+Para reproducir H2, ejecuta el método citado y el caso complementario del archivo nuevo. Los controles que conservan sus modos deben dar `CONFORME` (0). Los dos sentidos de cambio del permiso, el cambio exclusivo de modo del contrato y el archivo nuevo con modo `100755` deben dar `DENEGADO` (1).
+
+```bash
+python3 -IB -m unittest discover -s tests/cumplimiento -p test_cumplimiento.py -k test_c1_transiciones_de_permiso -k test_c1_ejecutable_nuevo -v
+```
+
 ## Qué devuelve
 
 La entrada UTF-8 admite hasta 16 384 bytes, sin claves duplicadas ni campos

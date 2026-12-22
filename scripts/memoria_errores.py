@@ -17,6 +17,7 @@ ORIGENES = {
     "WP-024": "tests/finops/test_captura_uso.py",
     "WP-025": "tests/regresiones/test_regresiones.py",
     "WP-027": "tests/aprendizaje/test_aprendizaje.py",
+    "WP-039": "tests/cumplimiento/test_cumplimiento.py",
 }
 RIESGOS = ("alto", "medio", "bajo")
 LIMITE = 3

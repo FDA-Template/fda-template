@@ -30,7 +30,7 @@ def origen(identificador):
     from regresiones_auto import leer_fijado
 
     texto = leer_fijado("memoria/errores.json",
-                        "cd3812c965bbb218d3bf745e4f88d3ba01edc8c25578e2ff760f6cc3795a7fac")
+                        "b5a6f0cd31ac4d39a0830414db820b48b1ab04f9632e1ac704bea56199f816a3")
     leer_fijado("evidence/WP-022/ciclos.md",
                 "c01572e3c562b0c4f004505f210a5282c8af59187ad166d908312e37bbbefaa9")
     leer_fijado("tests/finops/test_coste_fases.py",
