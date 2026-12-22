@@ -249,9 +249,16 @@ def informe(foto, wp, repo, pr, **opciones_pr):
                 avisos=list(avisos), decisiones=list(avisos.values()))
 
 
+class ParserDiagnostico(argparse.ArgumentParser):
+    def _get_option_tuples(self, option_string):
+        # argparse ya ha resuelto las coincidencias exactas, también con «=».
+        abreviables = {"--help", "--repo", "--revision", "--pr", "--estricto"}
+        return [opcion for opcion in super()._get_option_tuples(option_string)
+                if opcion[1] in abreviables]
+
+
 def main():
-    parser = argparse.ArgumentParser(description="Diagnóstico local de un WP en una revisión de Git",
-                                     allow_abbrev=False)
+    parser = ParserDiagnostico(description="Diagnóstico local de un WP en una revisión de Git")
     parser.add_argument("wp")
     parser.add_argument("--repo", action="append", required=True, help="propietario/repositorio")
     parser.add_argument("--revision", action="append", default=[], help="SHA completo, por defecto HEAD local")
