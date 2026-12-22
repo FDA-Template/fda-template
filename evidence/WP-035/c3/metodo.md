@@ -1,0 +1,7 @@
+# Evidencia de coordinación de C3
+
+La batería contractual se ejecutó sobre 7d06ca547cee565e9c5341ee6f91a588595e9fc3, sin red ni credenciales. El registro íntegro externo tiene SHA-256 02d6c06035f9475baefd41477c277ea8aa6af66d1d624a5cf07ac8dd452f0d38. En verificacion.log se han recortado espacios al final de línea y compactado la tabla común de 53 casos en una sola línea, comprobando la igualdad de los datos. No se ha tocado el selector.
+
+El contraste suplementario de QA se ejecutó con el mismo archivo antes y después. Se repitieron además los cinco casos de R0 con árboles Git independientes. Las tres comparaciones de la vía histórica de duplicaciones coinciden byte a byte con C2 en idénticas revisiones. También se repitieron el contraste de la huella histórica y el límite de inventario del directorio padre.
+
+La selección de impacto original pasa. La de las cuatro rutas técnicas previas devuelve 1 por falta de mapa para las posiciones 2 y 4. Al incluir las cinco rutas Python reales se añade la posición 5 por la nueva prueba del expediente. Las tres rutas sin mapa son scripts/reutilizacion.py, tests/raices/test_raices.py y evidence/WP-035/c3/probar.py. Se ejecutaron aparte sus pruebas específicas de reutilización, raíces y C3. Las 53 seleccionadas pasan en las tres ejecuciones, sin afirmar cobertura automática completa. La copia conjunta temporal incorporó los archivos verificados de WP-035 a WP-038 y las referencias de ensayo, sin crear una fusión. Las baterías pueden solaparse y no se suman como casos únicos.

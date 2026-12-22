@@ -1,0 +1,13 @@
+{
+  "veredicto": "NO APTO",
+  "motivo": "En 05795ff6 pasaron las cuatro suites (10, 16, 20 y 18 pruebas) y las 53 regresiones seleccionadas. El cotejo externo confirma que c3ea5894 conserva el código, las pruebas y los manuales verificados, y que cumple el alcance. También confirma la huella histórica y el rechazo de padres con más de 5000 entradas. Persisten dos fallos en el lector Git con permiso de paquete.",
+  "hallazgos": [
+    "En scripts/duplicaciones.py, filas_acotadas usa ls-tree -r sin incluir las filas de directorio. Un paquete con 2501 subdirectorios que contienen un archivo cada uno suma 5002 entradas dentro de la raíz. Si solo uno de los archivos es Python, Git cuenta 2501 filas y puede aceptar el inventario. test_limites_inventario solo ejercita descubrir. Contabilizar también los directorios del recorrido autorizado y verificar en duplicaciones la aceptación de 5000 entradas y el rechazo de 5001 repartidas entre archivos y directorios.",
+    "En scripts/duplicaciones.py, filas_acotadas decodifica cada fila completa como UTF-8 antes de que subarbol_literal compruebe el nombre. Un hermano de paquete_demo con un nombre válido para Git que contenga un byte no UTF-8 provoca código 2 aunque el paquete solicitado tenga grafía exacta y fuentes válidas. Procesar los nombres del directorio padre preservando esos bytes, por ejemplo con surrogateescape, y verificar que un hermano ajeno no invalida el paquete y que un alias por mayúsculas sigue rechazándose."
+  ],
+  "limites": [
+    "Revisión documental sin herramientas. Los dos hallazgos se deducen del código. C2 agotó las correcciones autorizadas.",
+    "El selector sobre el cambio completo devolvió 1 por dos rutas sin mapa. Ambas tienen suites propias superadas.",
+    "La cuota carece de atribución global. Los archivos del expediente no acreditan por sí solos una firma ni una protección efectiva."
+  ]
+}

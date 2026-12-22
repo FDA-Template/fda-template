@@ -1,0 +1,234 @@
+[
+  {
+    "wp": "WP-035",
+    "id": "A0",
+    "fase": "implementacion",
+    "capa": "fabrica",
+    "ciclo": 0,
+    "instrumento": "codex",
+    "version_cli": "0.167.0-alpha.3.2",
+    "fecha_utc": "2026-12-21T23:57:51Z",
+    "sesion_sha256": "6c34f94652dcd0894b550933792500629ab107ebe0753a8428fca88e678e4213",
+    "resultado": "ok",
+    "turnos": 1,
+    "duracion_ms": null,
+    "subtipo": "turn.completed",
+    "usd": null,
+    "parcial": false,
+    "modelos": {
+      "gpt-6.2-astra": {
+        "entrada": 28024,
+        "cache": 14464,
+        "creacion": 0,
+        "salida": 5201,
+        "razonamiento": 1946,
+        "usd": null
+      }
+    },
+    "entrada_sha256": "89063811c0420ac8d7e99746faad9cbe5e745600013e36c5a7268087bd8137cd",
+    "salida_sha256": "8020f1987604a2d6603bd4534d5bae716d049d1f6e348af0b739a5f82c2e3dc0"
+  },
+  {
+    "wp": "WP-035",
+    "id": "C1-autor",
+    "fase": "implementacion",
+    "capa": "fabrica",
+    "ciclo": 1,
+    "instrumento": "codex",
+    "version_cli": "0.167.0-alpha.3.2",
+    "fecha_utc": "2026-12-22T00:02:46Z",
+    "sesion_sha256": "bbcfe74dc1d1af4f26aadb0bed59954ba7903f06615c86d0b3feaa9f5fe399b8",
+    "resultado": "ok",
+    "turnos": 1,
+    "duracion_ms": null,
+    "subtipo": "turn.completed",
+    "usd": null,
+    "parcial": false,
+    "modelos": {
+      "gpt-6.2-astra": {
+        "entrada": 34695,
+        "cache": 14464,
+        "creacion": 0,
+        "salida": 1527,
+        "razonamiento": 1027,
+        "usd": null
+      }
+    },
+    "entrada_sha256": "ccf7ebdde00ad9db7a0ffc485b3431b6d59270fec3cd9414ee45a27430a3564c",
+    "salida_sha256": "60afdb64dc0233abbf73775c0ec3a043fc09946a8610fbeb0065050970cac216"
+  },
+  {
+    "wp": "WP-035",
+    "id": "C2-autor",
+    "fase": "implementacion",
+    "capa": "fabrica",
+    "ciclo": 2,
+    "instrumento": "codex",
+    "version_cli": "0.167.0-alpha.3.2",
+    "fecha_utc": "2026-12-22T00:08:17Z",
+    "sesion_sha256": "e573f606d44824657c53fe7ab7dfc123aaa96e913241614af4269256474378d9",
+    "resultado": "ok",
+    "turnos": 1,
+    "duracion_ms": null,
+    "subtipo": "turn.completed",
+    "usd": null,
+    "parcial": false,
+    "modelos": {
+      "gpt-6.2-astra": {
+        "entrada": 26993,
+        "cache": 14464,
+        "creacion": 0,
+        "salida": 6093,
+        "razonamiento": 3691,
+        "usd": null
+      }
+    },
+    "entrada_sha256": "880c840b214f3f096a4002369d35a0c2ecb30e38859d0c4649b5c7319f74ba7d",
+    "salida_sha256": "d1358fa3977c01388fdb34348da155ab90145c5ab71e42d6200b418934d1a7e5"
+  },
+  {
+    "wp": "WP-035",
+    "id": "P0",
+    "fase": "plan",
+    "capa": "fabrica",
+    "ciclo": 0,
+    "instrumento": "codex",
+    "version_cli": "0.167.0-alpha.3.2",
+    "fecha_utc": "2026-12-21T23:52:29Z",
+    "sesion_sha256": "6c1a08c999e6e92f24ab17f096cf6ecc9130c59cfc2728e714435a9249cae314",
+    "resultado": "ok",
+    "turnos": 1,
+    "duracion_ms": null,
+    "subtipo": "turn.completed",
+    "usd": null,
+    "parcial": false,
+    "modelos": {
+      "gpt-6.2-astra": {
+        "entrada": 21552,
+        "cache": 0,
+        "creacion": 0,
+        "salida": 857,
+        "razonamiento": 35,
+        "usd": null
+      }
+    },
+    "entrada_sha256": "36a0c6817cd923252960f6699dc366ce41bd981031f7e17150e10deba6aa09f0",
+    "salida_sha256": "53fcb409223019eef9ea6d392dcb3708f99c7c4b19a942e40cb9e9764506e931"
+  },
+  {
+    "wp": "WP-035",
+    "id": "QA-C1",
+    "fase": "qa",
+    "capa": "fabrica",
+    "ciclo": 1,
+    "instrumento": "codex",
+    "version_cli": "0.167.0-alpha.3.2",
+    "fecha_utc": "2026-12-22T00:05:31Z",
+    "sesion_sha256": "44d08c78321261d8c426552ae00a767efbadd2bcabdb3ab3a4c6dca452ec1c62",
+    "resultado": "ok",
+    "turnos": 1,
+    "duracion_ms": null,
+    "subtipo": "turn.completed",
+    "usd": null,
+    "parcial": false,
+    "modelos": {
+      "gpt-6.2-astra": {
+        "entrada": 46410,
+        "cache": 14464,
+        "creacion": 0,
+        "salida": 731,
+        "razonamiento": 276,
+        "usd": null
+      }
+    },
+    "entrada_sha256": "2faab2386dcb8f0979400c310c52e79bf2d99fdea93437a976f2f697058815f0",
+    "salida_sha256": "5e4273461df2ee670d21f8427b40b464e56ceb0abef487a49cea3f07f37bc07d"
+  },
+  {
+    "wp": "WP-035",
+    "id": "QA-C2",
+    "fase": "qa",
+    "capa": "fabrica",
+    "ciclo": 2,
+    "instrumento": "codex",
+    "version_cli": "0.167.0-alpha.3.2",
+    "fecha_utc": "2026-12-22T00:14:25Z",
+    "sesion_sha256": "30539baa2d652aefe05f415cbe9f02795638356ff5fdaba90cb75d06d2801eeb",
+    "resultado": "ok",
+    "turnos": 1,
+    "duracion_ms": null,
+    "subtipo": "turn.completed",
+    "usd": null,
+    "parcial": false,
+    "modelos": {
+      "gpt-6.2-astra": {
+        "entrada": 56844,
+        "cache": 14464,
+        "creacion": 0,
+        "salida": 1601,
+        "razonamiento": 1142,
+        "usd": null
+      }
+    },
+    "entrada_sha256": "0d8a26b9503305f38c54db9a0ba5fe721db0f77b320091677d0da0e3175d80b0",
+    "salida_sha256": "3d41c969a8fb69febf68ef082152bc8e4baee01c3544f51f82b933bd0fff95ef"
+  },
+  {
+    "wp": "WP-035",
+    "id": "QA0",
+    "fase": "qa",
+    "capa": "fabrica",
+    "ciclo": 0,
+    "instrumento": "codex",
+    "version_cli": "0.167.0-alpha.3.2",
+    "fecha_utc": "2026-12-21T23:54:21Z",
+    "sesion_sha256": "61b24c1be14a444def0415db2db5fd6d10a579f7374fb006924041b9f7e167d7",
+    "resultado": "ok",
+    "turnos": 1,
+    "duracion_ms": null,
+    "subtipo": "turn.completed",
+    "usd": null,
+    "parcial": false,
+    "modelos": {
+      "gpt-6.2-astra": {
+        "entrada": 25342,
+        "cache": 14464,
+        "creacion": 0,
+        "salida": 3319,
+        "razonamiento": 376,
+        "usd": null
+      }
+    },
+    "entrada_sha256": "a0f5588dd5f8b6e8db5a5bbf19d0b488519032e41e5a9a2acecf3dcc3ee5fb4e",
+    "salida_sha256": "5748316b1e0a6a22a08324a3701aac9dc7958c47f5ea4e7efee61f61981a4b7f"
+  },
+  {
+    "wp": "WP-035",
+    "id": "R0",
+    "fase": "revision_final",
+    "capa": "fabrica",
+    "ciclo": 2,
+    "instrumento": "codex",
+    "version_cli": "0.167.0-alpha.3.2",
+    "fecha_utc": "2026-12-22T00:15:50Z",
+    "sesion_sha256": "a3c0be9a38f21dcf5b378e26c8fc8385b17b1e89afc98badd4ca57f8850a5781",
+    "resultado": "ok",
+    "turnos": 1,
+    "duracion_ms": null,
+    "subtipo": "turn.completed",
+    "usd": null,
+    "parcial": false,
+    "modelos": {
+      "gpt-6.3-astra": {
+        "entrada": 53507,
+        "cache": 0,
+        "creacion": 0,
+        "salida": 557,
+        "razonamiento": 71,
+        "usd": null
+      }
+    },
+    "entrada_sha256": "d2e37fe88bd70592dd956f4708f91ea5e345dfa9372facb82639af114c13a881",
+    "salida_sha256": "f679611c92e847f3aa72590cbf1f54c5f426db26e4ac326f1d041930b69310d3"
+  }
+]

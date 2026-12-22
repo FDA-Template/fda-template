@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "wp": "WP-035",
+  "riesgo": "alto",
+  "cambios": [
+    "scripts/descubrir.py",
+    "scripts/reutilizacion.py",
+    "scripts/duplicaciones.py",
+    "tests/raices/test_raices.py"
+  ]
+}
