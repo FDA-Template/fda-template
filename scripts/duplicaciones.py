@@ -24,8 +24,13 @@ MAX_BYTES_PADRE = 4_000_000
 def filas_acotadas(arbol, raices=()):
     """Leer ls-tree -z por bloques, con un único plazo hasta la salida de Git."""
     orden = ["git", "--no-replace-objects", "--no-pager", "--literal-pathspecs", "ls-tree"]
+    prefijos = set()
     if raices:
-        orden.extend(("-r", "-l"))
+        orden.extend(("-r", "-t", "-l"))
+        for raiz in raices:
+            partes = raiz.split("/")
+            prefijos.update("/".join(partes[:i]) for i in range(1, len(partes) + 1))
+    errores = "strict" if raices else "surrogateescape"
     orden.extend(("-z", "--full-tree", arbol))
     if raices:
         orden.extend(("--", *raices))
@@ -51,17 +56,26 @@ def filas_acotadas(arbol, raices=()):
                         break
                     recibidos += len(bloque)
                     completos = bloque.count(b"\0")
-                    exigir(recibidos <= limite and entradas + completos <= d.MAX_ENTRADAS)
-                    entradas += completos
-                    exigir(entradas < d.MAX_ENTRADAS or bloque.endswith(b"\0"))
+                    exigir(recibidos <= limite and entradas + completos <= d.MAX_ENTRADAS + len(prefijos))
                     inicio = 0
                     for _ in range(completos):
                         fin = bloque.index(b"\0", inicio)
                         pendiente.extend(bloque[inicio:fin])
-                        yield pendiente.decode("utf-8")
+                        fila = pendiente.decode("utf-8", errors=errores)
                         pendiente.clear()
                         inicio = fin + 1
+                        if prefijos:
+                            meta, ruta = fila.split("\t", 1)
+                            if ruta in prefijos:
+                                modo, clase, oid, tam = meta.split()
+                                exigir(modo == "040000" and clase == "tree" and re.fullmatch(SHA, oid) and tam == "-")
+                                prefijos.remove(ruta)
+                                continue
+                        entradas += 1
+                        exigir(entradas <= d.MAX_ENTRADAS)
+                        yield fila
                     pendiente.extend(bloque[inicio:])
+                    exigir(not pendiente or entradas < d.MAX_ENTRADAS or prefijos)
             exigir(not pendiente)
             restante = plazo - time.monotonic()
             exigir(restante > 0 and proceso.wait(timeout=restante) == 0)
@@ -98,16 +112,21 @@ def fuentes(revision, raices, paquete=None):
     """Solo blobs de rutas autorizadas. Validar el inventario antes de abrirlos."""
     d.validar_raices(raices, paquete)
     seleccion, vistas = {}, set()
-    total = 0
+    total = arboles = 0
     with closing(filas_fuentes(revision, raices, paquete)) as filas:
         for fila in filas:
             meta, ruta = fila.split("\t", 1)
             modo, clase, oid, tam = meta.split()
-            exigir(modo in ("100644", "100755") and clase == "blob" and re.fullmatch(SHA, oid))
+            exigir(re.fullmatch(SHA, oid))
             exigir(ruta not in vistas and any(ruta.startswith(r + "/") for r in raices))
             vistas.add(ruta)
             partes = ruta.split("/")
             exigir(len(partes) <= 24 and not set(partes) & {"", ".", ".."})
+            if paquete is not None and clase == "tree":
+                exigir(modo == "040000" and tam == "-")
+                arboles += 1
+                continue
+            exigir(modo in ("100644", "100755") and clase == "blob")
             if not ruta.endswith(".py") or not all(d.permitido(n) for n in partes[:-1] + [partes[-1][:-3]]):
                 continue
             exigir(tam.isascii() and tam.isdigit())
@@ -143,7 +162,7 @@ def fuentes(revision, raices, paquete=None):
         texto = git("cat-file", "blob", oid)
         exigir(len(texto.encode("utf-8")) == tam)
         archivos[ruta] = texto.removeprefix("\ufeff")
-    return archivos, len(vistas) - len(archivos)
+    return archivos, len(vistas) - arboles - len(archivos)
 
 
 def normalizar(funcion):
