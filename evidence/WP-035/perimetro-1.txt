@@ -1,0 +1,1 @@
+DENEGADO: escritura interna y externa, lectura ajena y conexión de red
