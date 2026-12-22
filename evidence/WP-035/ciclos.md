@@ -21,6 +21,8 @@ Se conserva la reproducción en git-C2.json. Las baterías verdes no anulan los 
 
 | Ciclo | Origen | Hallazgos | Apertura UTC | Estado | Techo |
 |---|---|---|---|---|---|
-| C3 | 57942f79f21f5f2daf0c797f29c885d2a37f9f51 | F1 y F2 de R0 | 2026-12-22T09:14:19+00:00 | abierto | 3 de 3, sin C4 |
+| C3 | 57942f79f21f5f2daf0c797f29c885d2a37f9f51 | F1 y F2 de R0 | 2026-12-22T09:14:19+00:00 | cerrado | 3 de 3, sin C4 |
 
 Decisión humana en c3/decision.md y copia externa de coordinación. Solo el lector Git con permiso de paquete y el expediente de las dos comprobaciones. Se preservan las dos correcciones consumidas.
+
+Cierre de C3 el 2026-12-22T09:24:24+00:00. La única propuesta de autor quedó en 7d06ca547cee565e9c5341ee6f91a588595e9fc3. QA-C3 emitió APTO y R-C3 emitió APTO en revisión independiente de lectura y seguridad sobre 4c0dc01ab6bd1fe6f8d53e07c341cc52c44e6299. Se agota el techo de tres. No hay C4, publicación ni fusión autorizadas. Dictamen y evidencia en c3/.
