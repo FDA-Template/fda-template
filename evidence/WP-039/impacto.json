@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "wp": "WP-039",
+  "riesgo": "alto",
+  "cambios": [
+    "scripts/cumplimiento.py",
+    "tests/cumplimiento/test_cumplimiento.py",
+    "docs/manual/MANUAL.md",
+    "docs/manual/24-cumplimiento.md"
+  ]
+}
