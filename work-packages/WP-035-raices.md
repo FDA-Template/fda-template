@@ -24,6 +24,7 @@ Solo el objetivo anterior en una copia íntegra de la base. El plan P0 y las pru
 
 ## Archivos permitidos
 
+- docs/manual/ejemplos/reutilizacion-fda.json
 - work-packages/WP-035-raices.md
 - evidence/WP-035/**
 - scripts/descubrir.py
@@ -55,6 +56,8 @@ Preservar las interfaces por defecto. Rechazar errores en lugar de declarar éxi
 Python 3.11 estándar, Git y bash en copias aisladas sin red, sin credenciales ni datos de usuario. La llamada de modelo se realiza separadamente en lectura con material seleccionado. Autoría solo propone contenido para rutas técnicas y documentación. Las pruebas fijas y la aceptación pertenecen a coordinación y QA.
 
 El plan de aceptación fijado en evidence/WP-035/plan.md y evidence/WP-035/criterios.md forma parte del contrato. Oráculo externo de QA congelado con SHA-256 09160dd3437a657089fc84a4a527722d1e64383a690bccbd2b38c3e85f66b188.
+
+Enmienda humana incorporada antes de C1 en evidence/WP-035/enmienda.md. Solo renovar la huella comprobada del ejemplo.
 
 ## Verificación
 

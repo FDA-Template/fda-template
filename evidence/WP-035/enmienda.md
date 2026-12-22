@@ -1,0 +1,5 @@
+# Enmienda humana del 22 de diciembre de 2026 antes de C1
+
+Iván autorizó añadir solo docs/manual/ejemplos/reutilizacion-fda.json para actualizar su huella tras verificar la permanencia de la función y sus referencias, sin modificar pruebas, presupuesto ni ciclos. Base contractual original 7e19e5b2f62453db61bc293e783d5baaf203a4d1. El contrato posterior añade esta única ruta. El diff previo completo conserva el control original. Se mantiene la misma rama y el mismo oráculo.
+
+Coordinación cotejó entre la introducción del ejemplo en 784d1f2 y la base de este WP el texto íntegro de validar_catalogo en la línea 54, la llamada de la línea 89 y el objeto Git completo de tests/regresiones/test_regresiones.py. Coinciden. Cambiaron otras funciones del archivo en WP-032. La preparación nueva devuelve la misma candidata y la referencia de prueba ya fijada. La nueva huella es f2f9a17668d25b5f496093f52d660186a8b3a6586bb83d4e3ca8972b88d76c05. El control en memoria con esta única variación devolvió coherente.
