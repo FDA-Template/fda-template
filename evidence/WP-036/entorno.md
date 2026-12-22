@@ -1,0 +1,1 @@
+En el mismo control de PR 90 con la revisión de fusión, --rep y --repo devuelven 0 y el mismo informe byte a byte. La opción nueva truncada --base-esper devuelve 2 sin informe. Se contrastó la huella completa del oráculo sobre el commit probado contra el depósito externo.

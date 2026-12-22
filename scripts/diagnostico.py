@@ -63,6 +63,8 @@ class Git:
     def contiene(self, sha):
         exigir(re.fullmatch(SHA, sha))
         try:
+            if git("cat-file", "-t", sha) != "commit\n":
+                return False
             return git("merge-base", self.revision, sha).strip() == sha
         except subprocess.CalledProcessError:
             return False  # Objeto ausente o sin ancestro común. No acredita integración.
@@ -147,11 +149,19 @@ def pruebas(foto, carpeta, texto, avisar):
     return None if ultimo is None else f"C{ultimo}", datos
 
 
-def integrar(foto, pr, repo, wp):
+def integrar(foto, pr, repo, wp, *, base_esperada=None, rama_final=None, base_sha=None):
+    ampliado = any(valor is not None for valor in (base_esperada, rama_final, base_sha))
+    exigir(rama_final in (None, "main") or base_esperada is not None)
+    for rama in (base_esperada, rama_final):
+        if rama is not None:
+            exigir(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._/-]{0,254}", rama))
+            git("check-ref-format", f"refs/heads/{rama}")
+    base_esperada = base_esperada or "main"
+    rama_final = rama_final or "main"
     exigir(isinstance(pr, dict) and set(pr) == {
         "repo", "head_repo_full_name", "number", "base", "head", "head_sha",
         "state", "merged", "merge_commit_sha"})
-    exigir(pr["repo"] == pr["head_repo_full_name"] == repo and pr["base"] == "main")
+    exigir(pr["repo"] == pr["head_repo_full_name"] == repo and pr["base"] == base_esperada)
     exigir(type(pr["number"]) is int and 0 < pr["number"] <= 10**10)
     exigir(re.fullmatch(fr"wp/{wp}-[a-z0-9][a-z0-9-]*", pr["head"]))
     exigir(re.fullmatch(SHA, pr["head_sha"]) and type(pr["merged"]) is bool)
@@ -159,15 +169,26 @@ def integrar(foto, pr, repo, wp):
     merge = pr["merge_commit_sha"]
     exigir(merge is None or re.fullmatch(SHA, merge))
     estado = "abierta" if pr["state"] == "open" else "cerrada_sin_fusion"
+    presente = None
+    if base_sha is not None:
+        exigir(pr["merged"] and pr["state"] == "closed" and merge and re.fullmatch(SHA, base_sha))
+        exigir(git("cat-file", "-t", merge) == "commit\n")
+        exigir(git("cat-file", "-t", base_sha) == "commit\n")
+        exigir(git("rev-parse", "--verify", merge + "^1").strip() == base_sha)
     if pr["merged"]:
         exigir(pr["state"] == "closed" and merge)
-        estado = "integrada" if foto.contiene(merge) else "fusion_no_acreditada_en_revision"
+        presente = foto.contiene(merge)
+        estado = "integrada" if presente else "fusion_no_acreditada_en_revision"
     detalle = dict(numero=pr["number"], head=pr["head_sha"], merge=merge if pr["merged"] else None,
                    url=f"https://github.com/{repo}/pull/{pr['number']}")
+    if ampliado:
+        detalle.update(base_esperada=base_esperada, rama_final=rama_final,
+                       fusion_en_base=pr["merged"], presente_en_final=presente)
     return detalle, estado
 
 
-def informe(foto, wp, repo, pr):
+def informe(foto, wp, repo, pr, **opciones_pr):
+    exigir(pr is not None or not opciones_pr)
     exigir(re.fullmatch(WP, wp) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9][\w.-]*", repo))
     ruta, estado, base, texto = contrato(foto, wp)
     carpeta = f"evidence/{wp}/"
@@ -193,7 +214,7 @@ def informe(foto, wp, repo, pr):
     referencia = foto.referencia(ruta)
     detalle, integracion = None, "desconocida"
     if pr is not None:
-        detalle, integracion = integrar(foto, pr, repo, wp)
+        detalle, integracion = integrar(foto, pr, repo, wp, **opciones_pr)
         if referencia and referencia != detalle["numero"]:
             avisar("pr_distinta_del_alta", "Contrastar la PR del alta del contrato y la de entrega.")
         if evidencia["revision"] and evidencia["revision"] != detalle["head"]:
@@ -228,16 +249,34 @@ def informe(foto, wp, repo, pr):
                 avisos=list(avisos), decisiones=list(avisos.values()))
 
 
+class ParserDiagnostico(argparse.ArgumentParser):
+    def _get_option_tuples(self, option_string):
+        # argparse ya ha resuelto las coincidencias exactas, también con «=».
+        abreviables = {"--help", "--repo", "--revision", "--pr", "--estricto"}
+        return [opcion for opcion in super()._get_option_tuples(option_string)
+                if opcion[1] in abreviables]
+
+
 def main():
-    parser = argparse.ArgumentParser(description="Diagnóstico local de un WP en una revisión de Git")
+    parser = ParserDiagnostico(description="Diagnóstico local de un WP en una revisión de Git")
     parser.add_argument("wp")
     parser.add_argument("--repo", action="append", required=True, help="propietario/repositorio")
     parser.add_argument("--revision", action="append", default=[], help="SHA completo, por defecto HEAD local")
     parser.add_argument("--pr", action="store_true", help="recibir metadatos de PR por stdin")
+    parser.add_argument("--base-esperada", action="append", metavar="RAMA", help="destino esperado de la PR")
+    parser.add_argument("--rama-final", action="append", metavar="RAMA", help="rama representada por la revisión")
+    parser.add_argument("--base-sha", action="append", metavar="SHA", help="primer padre esperado de la fusión")
     parser.add_argument("--estricto", action="store_true", help="devolver 3 si hay avisos")
     args = parser.parse_args()
     if len(args.repo) != 1 or len(args.revision) > 1:
         parser.error("Indique una sola vez el repositorio y la revisión.")
+    opciones_pr = {}
+    for nombre in ("base_esperada", "rama_final", "base_sha"):
+        valores = getattr(args, nombre)
+        if valores:
+            if len(valores) != 1 or not args.pr:
+                parser.error("Las opciones de base y rama final requieren --pr y se indican una sola vez.")
+            opciones_pr[nombre] = valores[0]
     revision = args.revision[0] if args.revision else None
     try:
         pr = None
@@ -245,7 +284,7 @@ def main():
             entrada = sys.stdin.buffer.read(65537)
             exigir(len(entrada) <= 65536)
             pr = leer_json(entrada.decode("utf-8"))
-        resultado = informe(Git(revision, args.wp), args.wp, args.repo[0], pr)
+        resultado = informe(Git(revision, args.wp), args.wp, args.repo[0], pr, **opciones_pr)
     except (ValueError, TypeError, RecursionError, OSError, subprocess.SubprocessError):
         print("No se pudo diagnosticar. Revise el clon, WP, revisión y formato de datos.", file=sys.stderr)
         return 2

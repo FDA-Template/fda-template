@@ -1,0 +1,12 @@
+{
+  "veredicto": "NO APTO",
+  "motivo": "Los ocho mandatos terminaron con salida 0 en abf3e44c. Pasaron 10 pruebas de bases, 19 de diagnóstico, 18 de duplicaciones y 53 regresiones. El control externo confirmó que código, pruebas y manuales son idénticos en e84b5a4e y que el alcance es correcto. Los casos de promoción, squash, primer padre y PR abierta concuerdan con el contrato. Quedan dos impedimentos para aceptar la candidata.",
+  "hallazgos": [
+    "En scripts/diagnostico.py, main cambia el parser histórico a allow_abbrev=False. La invocación con --rep en lugar de --repo era inequívoca y válida en la base. Ahora devuelve 2 incluso sin opciones nuevas. El contrato exige conservar la interfaz predeterminada y restringe las abreviaturas de las tres opciones nuevas. Conservar las abreviaturas históricas inequívocas y comprobar que --rep produce el mismo informe mientras --base-esper sigue devolviendo 2 sin informe.",
+    "Falta el cotejo externo entre la prueba ejecutada y el oráculo congelado. El contrato fija el SHA-256 505d5ebe52af828f06f06f7d8846a413506f35d873c5789bfd2357cb0e45b261. previo.md registra un hash de la salida y el control final compara los árboles posteriores a la implementación. Para cerrar la trazabilidad, registrar desde fuera de la candidata el SHA-256 de tests/bases/test_bases.py en la revisión probada y su coincidencia con el valor custodiado."
+  ],
+  "limites": [
+    "Revisión documental sin herramientas ni reejecución. La correspondencia entre --revision y la rama final depende del custodio externo.",
+    "Los recibos permiten observar consumo por fase. La cuota carece de atribución global para un cierre económico."
+  ]
+}
