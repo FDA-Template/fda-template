@@ -124,7 +124,9 @@ class Objetos:
             texto = datos.decode("utf-8").replace("\r\n", "\n")
         except UnicodeDecodeError:
             return None
-        if any(c != "\n" and not c.isprintable() for c in texto):
+        # Los espacios Unicode se conservan literalmente durante la comparación.
+        if any(c != "\n" and not c.isprintable() and unicodedata.category(c) != "Zs"
+               for c in texto):
             return None
         return unicodedata.normalize("NFC", texto)
 
@@ -177,7 +179,8 @@ def main(args):
     try:
         exigir(len(args) == 7)
         via, codigo = clasificar(*args)
-    except (ValueError, KeyError, TypeError, RecursionError, OSError, subprocess.SubprocessError):
+    # En Python 3.11, Path.resolve puede dar RuntimeError ante un ciclo de enlaces.
+    except (ValueError, KeyError, TypeError, RuntimeError, OSError, subprocess.SubprocessError):
         via, codigo = "detenida", 2
     print(json.dumps({"via": via}, separators=(",", ":")))
     return codigo
