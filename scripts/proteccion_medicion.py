@@ -2,6 +2,7 @@
 import json
 import re
 import sys
+from decimal import Context, Decimal
 
 
 LIMITE = 128 * 1024
@@ -51,18 +52,22 @@ def medir(datos):
     ids, historial = set(), set()
     completos = True
     incidencias = recurrencias = 0
-    medidas = dict.fromkeys(MEDIDAS, 0)
+    # Cada entero del documento tiene a lo sumo LIMITE cifras. Al sumar
+    # hasta 100 lotes, el acarreo puede añadir a lo sumo dos cifras.
+    suma_exacta = Context(prec=LIMITE + 2)
+    medidas = dict.fromkeys(MEDIDAS, Decimal(0))
     for lote in lotes:
         campos(lote, ("id", *MEDIDAS, "incidencias"))
         exigir(codigo(lote["id"]) and lote["id"] not in ids)
         ids.add(lote["id"])
         for nombre in MEDIDAS:
             valor = lote[nombre]
-            exigir(valor is None or (type(valor) is int and valor >= 0))
+            # Solo el token JSON entero se decodifica como Decimal.
+            exigir(valor is None or (type(valor) in (int, Decimal) and valor >= 0))
             if valor is None:
                 medidas[nombre] = None
             elif medidas[nombre] is not None:
-                medidas[nombre] += valor
+                medidas[nombre] = suma_exacta.add(medidas[nombre], valor)
         causas = lote["incidencias"]
         if causas is None:
             completos = False
@@ -84,10 +89,16 @@ def main(argumentos):
         exigir(re.fullmatch(r"WP-[0-9]{3}", wp) and modo in ("politica", "medir"))
         bruto = sys.stdin.buffer.read(LIMITE + 1)
         exigir(len(bruto) <= LIMITE)
-        datos = json.loads(bruto.decode("utf-8"), object_pairs_hook=unicas)
+        datos = json.loads(bruto.decode("utf-8"), object_pairs_hook=unicas, parse_int=Decimal)
         exigir(isinstance(datos, dict) and datos.get("wp") == wp)
         resultado = politica(datos) if modo == "politica" else medir(datos)
-        salida = json.dumps(resultado)
+        # La salida es un objeto plano. Solo los totales enteros exactos
+        # necesitan escritura decimal directa como número JSON sin comillas.
+        partes = []
+        for clave, valor in resultado.items():
+            literal = format(valor, "f") if isinstance(valor, Decimal) else json.dumps(valor)
+            partes.append(json.dumps(clave) + ":" + literal)
+        salida = "{" + ",".join(partes) + "}"
     except (ValueError, KeyError, TypeError, RecursionError, OSError):
         print('{"estado":"invalido"}')
         return 2
