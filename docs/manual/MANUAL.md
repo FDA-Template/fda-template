@@ -84,6 +84,7 @@ práctica obligatoria; no demuestra una barrera automática de integración.
 | [21 — Transferencia de aprendizajes](21-transferencia.md) | Al evaluar si una lección puede aplicarse de forma segura en otro proyecto |
 | [22 — Recurrencia, reutilización y ahorro](22-metricas.md) | Al fijar una referencia y comparar resultados y consumo de entregas semejantes |
 | [24 — Cumplimiento de una entrega](24-cumplimiento.md) | Antes de presentar una candidata local, para cotejar su alcance, perfil y recibos independientes |
+| [26 — Prevención antes de presentar](26-prevencion.md) | Al contrastar la memoria vigente, las regresiones ejecutadas y las pruebas directas de la candidata |
 
 ## Documentos fundacionales
 
