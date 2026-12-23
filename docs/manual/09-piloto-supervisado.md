@@ -322,3 +322,12 @@ permiten retirar el borrador. Un nuevo hallazgo exige parar, no extender el
 ignore. C3 se consume aunque falle; no hay C4 documental automática. Cuota
 Codex desconocida y sin facturación adicional. La C4 privada continúa esperando
 fusión humana y sus gates; esta corrección no ejecuta producto.
+
+## Comprobación previa a la presentación en la instancia WP-043
+
+Antes de presentar la candidata, coordinación fija su OID y el impacto de los dos
+tramos. QA ejecuta las pruebas directas y vincula cada ruta sin cobertura a
+sus casos en esa revisión. Coordinación exige el resultado `apto` del
+[control de prevención](26-prevencion.md), incluidas la consulta de memoria
+vigente, las tres pruebas de las lecciones y la ejecución del selector. Conserva
+los dictámenes originales y remite la misma revisión a los controles de la instancia.

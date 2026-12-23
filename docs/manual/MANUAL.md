@@ -84,6 +84,11 @@ práctica obligatoria; no demuestra una barrera automática de integración.
 | [21 — Transferencia de aprendizajes](21-transferencia.md) | Al evaluar si una lección puede aplicarse de forma segura en otro proyecto |
 | [22 — Recurrencia, reutilización y ahorro](22-metricas.md) | Al fijar una referencia y comparar resultados y consumo de entregas semejantes |
 | [24 — Cumplimiento de una entrega](24-cumplimiento.md) | Antes de presentar una candidata local, para cotejar su alcance, perfil y recibos independientes |
+| [25 — Reanudar desde el diario](25-reanudacion.md) | Al recuperar un intento interrumpido y reconciliar sus recibos |
+| [26 — Prevención antes de presentar](26-prevencion.md) | Al contrastar la memoria vigente, las regresiones ejecutadas y las pruebas directas de la candidata |
+| [27 — Clasificar una corrección documental](27-via-documental.md) | Al decidir si un cambio de formato reúne las condiciones de la vía breve |
+| [28 — Protección y medición](28-proteccion-medicion.md) | Al comparar políticas de rama y medir intervención, incidencias y recurrencia entre lotes |
+| [29 — Coordinación en observación](29-coordinacion-observacion.md) | Al comparar propuestas de coordinación con un oráculo y una referencia trazable |
 
 ## Documentos fundacionales
 
