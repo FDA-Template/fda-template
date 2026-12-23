@@ -270,10 +270,10 @@ class Reanudacion(unittest.TestCase):
         self.leer(h, "invalido")
 
     def test_enlaces_del_entregable(self):
-        capitulo = "25-reanudacion.md"
+        archivo = "25-reanudacion.md"
         manual = RAIZ / "docs/manual"
-        self.assertTrue((manual / capitulo).read_text(encoding="utf-8").strip())
+        self.assertTrue((manual / archivo).read_text(encoding="utf-8").strip())
         filas = (manual / "MANUAL.md").read_text(encoding="utf-8").splitlines()
-        self.assertEqual(sum(f.startswith("|") and f"]({capitulo})" in f for f in filas), 1)
+        self.assertEqual(sum(f.startswith("|") and f"]({archivo})" in f for f in filas), 1)
         for ruta in ("work-packages/WP-042-reanudacion.md", "evidence/WP-042/instancia.md"):
-            self.assertIn("docs/manual/" + capitulo, (RAIZ / ruta).read_text(encoding="utf-8"))
+            self.assertIn("docs/manual/" + archivo, (RAIZ / ruta).read_text(encoding="utf-8"))

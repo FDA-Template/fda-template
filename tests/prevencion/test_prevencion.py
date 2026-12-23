@@ -338,8 +338,8 @@ class Documentos(unittest.TestCase):
 
     def test_indice_y_piloto(self):
         manual = ROOT/"docs/manual"
-        capitulo = "26-prevencion.md"
-        patron = re.compile(rb"\]\((?:\./)?" + re.escape(capitulo.encode()) + rb"\)")
+        archivo = "26-prevencion.md"
+        patron = re.compile(rb"\]\((?:\./)?" + re.escape(archivo.encode()) + rb"\)")
         lineas = (manual/"MANUAL.md").read_text(encoding="utf-8").splitlines()
         inicio = lineas.index("## Índice") + 1
         while inicio < len(lineas) and not lineas[inicio].strip():
@@ -350,13 +350,13 @@ class Documentos(unittest.TestCase):
             if not fila.startswith("|"):
                 break
             celda = fila.split("|")[1].strip()
-            if celda.startswith("[26 ") or celda.endswith((f"]({capitulo})", f"](./{capitulo})")):
+            if celda.startswith("[26 ") or celda.endswith((f"]({archivo})", f"](./{archivo})")):
                 propias.append(celda)
         self.assertEqual(len(propias), 1)
         self.assertRegex(propias[0], r"^\[26 — [^\]]+\]\((?:\./)?26-prevencion\.md\)$")
-        self.assertTrue((manual/capitulo).is_file())
+        self.assertTrue((manual/archivo).is_file())
         self.assertRegex((manual/"09-piloto-supervisado.md").read_bytes(), patron)
-        contenido = (manual/capitulo).read_text(encoding="utf-8").lower()
+        contenido = (manual/archivo).read_text(encoding="utf-8").lower()
         for patron_texto in (r"ancla|huella", r"independien|extern", r"\bqa\b|pruebas independientes",
                              r"ruta", r"recibo", r"selecc|regres", r"memoria", r"oid|revisi[oó]n"):
             self.assertRegex(contenido, patron_texto)
