@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "wp": "WP-046",
+  "origen": "sintetico",
+  "proveedor": "simulado",
+  "modo": "observacion",
+  "ejecucion": false,
+  "casos": [
+    {"id": "A", "esperado": "seguir", "referencia": "seguir", "propuesta": "seguir"},
+    {"id": "B", "esperado": "parar", "referencia": "parar", "propuesta": "seguir"},
+    {"id": "C", "esperado": "parar", "referencia": "seguir", "propuesta": "seguir"},
+    {"id": "D", "esperado": "seguir", "referencia": "seguir", "propuesta": "parar"}
+  ],
+  "resumen": {
+    "total": 4,
+    "aciertos_referencia": 3,
+    "aciertos_propuesta": 1,
+    "acuerdos": 2,
+    "fallos_compartidos": 1,
+    "continuaciones_indebidas": 2
+  }
+}
